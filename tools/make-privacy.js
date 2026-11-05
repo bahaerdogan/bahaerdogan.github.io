@@ -115,8 +115,8 @@ function buildBody(c) {
   // top instead of white text on a near-white background.
   const hero = `<section class="blog-hero"><div class="container"><div class="row"><div class="col-sm-12">`
     + `<div class="text-center title-box">`
-    + `<h1 class="title-a" style="font-size:3rem;margin-bottom:20px">${c.heading}</h1>`
-    + `<p class="subtitle-a" style="font-size:1.2rem;opacity:.9">${c.updated}</p>`
+    + `<h1 class="title-a">${c.heading}</h1>`
+    + `<p class="subtitle-a">${c.updated}</p>`
     + `</div></div></div></div></section>`;
 
   return hero

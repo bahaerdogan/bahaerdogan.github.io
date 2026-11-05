@@ -1183,7 +1183,7 @@ footer .credits a {
 }
 
 .button-a {
-  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  background: var(--brand-ink);
   color: #04140f;
   border-color: transparent;
 }
@@ -1663,7 +1663,7 @@ footer .credits a {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #48abec, #667eea);
+  background: none;
   transform: scaleX(0);
   transition: transform 0.3s ease;
 }
@@ -1674,7 +1674,7 @@ footer .credits a {
 
 .blog-preview-header {
   height: 60px;
-  background: linear-gradient(135deg, #48abec, #667eea);
+  background: none;
   position: relative;
   display: flex;
   align-items: center;
@@ -1689,7 +1689,6 @@ footer .credits a {
   border-radius: 20px;
   font-size: 12px;
   font-weight: 700;
-  backdrop-filter: blur(15px);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.3);
   text-transform: uppercase;
@@ -1816,7 +1815,6 @@ footer .credits a {
   
   .navbar-collapse {
     background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
     border-radius: 10px;
     margin-top: 10px;
     padding: 20px;
@@ -2353,7 +2351,6 @@ footer .credits a {
   padding: 14px 0;
   margin-bottom: 30px;
   background: rgba(255, 255, 255, .88);
-  backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid #e6eaef;
 }
 
@@ -2449,25 +2446,6 @@ footer .credits a {
 /* --- Statistics strip --- */
 
 .stats-container .stat-number { color: var(--brand-ink); }
-
-/* Staggered reveal. Runs on a CSS animation with no JS and no observer; the
-   cards are in the DOM and readable from the first paint either way. */
-@media (prefers-reduced-motion: no-preference) {
-  .post-grid > .post-card {
-    animation: post-card-in .5s cubic-bezier(.22, .61, .36, 1) both;
-  }
-  .post-grid > .post-card:nth-child(1) { animation-delay: .02s; }
-  .post-grid > .post-card:nth-child(2) { animation-delay: .07s; }
-  .post-grid > .post-card:nth-child(3) { animation-delay: .12s; }
-  .post-grid > .post-card:nth-child(4) { animation-delay: .17s; }
-  .post-grid > .post-card:nth-child(5) { animation-delay: .22s; }
-  .post-grid > .post-card:nth-child(6) { animation-delay: .27s; }
-}
-
-@keyframes post-card-in {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: none; }
-}
 
 /*======================================
 //--//-->   ARTICLE EXTRAS (TOC / SHARE / NAV / RELATED)
@@ -2640,76 +2618,121 @@ a.post-nav__link:hover {
 //  #16202a on titles, so no amount of toggling would have worked.
 ======================================================================*/
 
-/* Self-hosted Inter. Two subsets: `latin` covers English and German (ü ö ä ß),
-   `latin-ext` carries the Turkish ı ğ ş İ. The unicode-range split means an
-   English page never downloads the 74 KB Turkish file. Self-hosted rather than
-   CDN because font-src is 'self' and a third-party font is a render-blocking
-   request to someone else's uptime. */
+/* Self-hosted type, two families.
+
+   Source Serif 4 sets everything a reader reads: headings, prose, navigation.
+   IBM Plex Mono is only for small metadata (dates, reading time, breadcrumbs,
+   sidebar labels), where an engineer's site can afford to look like one.
+   Inter, which every template ships with, is gone.
+
+   Each family is split into `latin` (English, German) and `latin-ext`
+   (Turkish ı ğ ş İ), so an English page never downloads the Turkish file. */
 @font-face {
-  font-family: 'InterVar';
+  font-family: 'Source Serif 4';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 200 900;
   font-display: swap;
-  src: url('../lib/fonts/inter-latin-wght.woff2') format('woff2');
+  src: url('../lib/fonts/source-serif-4-latin-wght-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
                  U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC,
                  U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'InterVar';
+  font-family: 'Source Serif 4';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 200 900;
   font-display: swap;
-  src: url('../lib/fonts/inter-latin-ext-wght.woff2') format('woff2');
+  src: url('../lib/fonts/source-serif-4-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+                 U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+                 U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('../lib/fonts/source-serif-4-latin-wght-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC,
+                 U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('../lib/fonts/source-serif-4-latin-ext-wght-italic.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+                 U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+                 U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../lib/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC,
+                 U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../lib/fonts/ibm-plex-mono-latin-ext-400-normal.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
                  U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
                  U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 :root {
-  /* Neutral ramp — cool grey, so the brand blue reads as intentional. */
-  --surface:        #ffffff;
-  --surface-page:   #f6f8fb;
-  --surface-sunken: #eef2f7;
-  --surface-raised: #ffffff;
+  /* Paper and ink. A warm off-white and a warm near-black, so the page reads
+     like a page rather than a dashboard. One accent colour, defined in the
+     identity block below. */
+  --surface:        #f7f5f0;
+  --surface-page:   #f7f5f0;
+  --surface-sunken: #eeebe3;
+  --surface-raised: #fbfaf7;
 
-  --text:           #0f172a;
-  --text-muted:     #475569;
-  --text-subtle:    #64748b;
-  --text-inverse:   #ffffff;
+  --text:           #1c1b18;
+  --text-muted:     #46433c;
+  --text-subtle:    #6a665c;
+  --text-inverse:   #f7f5f0;
 
-  --border:         #e3e8ef;
-  --border-strong:  #cbd5e1;
+  --border:         #dcd7cb;
+  --border-strong:  #b8b1a2;
 
-  /* --brand is the identity colour (fills, rules, decorative).
-     --brand-ink is the text-safe variant: 6.09:1 on white.
-     --brand-wash backs badges and subtle highlights. */
-  --brand:          #48abec;
-  --brand-ink:      #0a5fc4;
-  --brand-wash:     #eaf2fd;
-  --brand-contrast: #ffffff;
+  /* No elevation. Surfaces are separated by hairlines and space, not shadows;
+     the tokens stay so old rules that reference them resolve to nothing. */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
 
-  /* Layered shadows. Two stacked shadows read as depth; one reads as a border. */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
-  --shadow-md: 0 1px 2px rgba(15, 23, 42, .06), 0 8px 24px rgba(15, 23, 42, .07);
-  --shadow-lg: 0 2px 4px rgba(15, 23, 42, .07), 0 18px 40px rgba(15, 23, 42, .12);
-  --shadow-xl: 0 2px 4px rgba(15, 23, 42, .08), 0 28px 60px rgba(15, 23, 42, .16);
-
-  /* Spacing scale. The template used ad-hoc rem values; these give the layout
-     room to breathe and keep vertical rhythm consistent between sections. */
   --space-2xs: .375rem;
   --space-xs:  .75rem;
   --space-sm:  1.25rem;
   --space-md:  2rem;
-  --space-lg:  3.25rem;
-  --space-xl:  5rem;
-  --space-2xl: 7.5rem;
+  --space-lg:  3rem;
+  --space-xl:  4.5rem;
+  --space-2xl: 6rem;
 
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-pill: 999px;
+  /* Barely-there corners. Nothing on the site is a pill or a bubble. */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-pill: 3px;
+
+  --font-text: 'Source Serif 4', 'Iowan Old Style', 'Charter', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   --ease: cubic-bezier(.22, .61, .36, 1);
 
@@ -2718,64 +2741,38 @@ a.post-nav__link:hover {
 
 /* Dark theme. Declared twice on purpose: once behind prefers-color-scheme so a
    first-time visitor gets their OS preference with no JS, and once behind an
-   explicit [data-theme] so the toggle can override it in either direction.
-   The :root[data-theme="light"] block has to exist too, otherwise a user on a
-   dark OS could never choose light. */
+   explicit [data-theme] so the toggle can override it in either direction. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --surface:        #131a24;
-    --surface-page:   #0b1017;
-    --surface-sunken: #1c2530;
-    --surface-raised: #182029;
+    --surface:        #151513;
+    --surface-page:   #151513;
+    --surface-sunken: #1f1e1b;
+    --surface-raised: #1b1a18;
 
-    --text:           #e8edf4;
-    --text-muted:     #a3b0c2;
-    --text-subtle:    #8695aa;
-    --text-inverse:   #0b1017;
+    --text:           #ece8df;
+    --text-muted:     #c3beb2;
+    --text-subtle:    #9a9488;
+    --text-inverse:   #151513;
 
-    --border:         #243040;
-    --border-strong:  #35455a;
-
-    /* Inverted: a 6:1-on-white blue is unreadable on near-black. This is
-       9.06:1 on --surface-page. */
-    --brand:          #58b4f0;
-    --brand-ink:      #7ab8f5;
-    --brand-wash:     #16283c;
-    --brand-contrast: #08111c;
-
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5);
-    --shadow-md: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px rgba(0, 0, 0, .45);
-    --shadow-lg: 0 2px 4px rgba(0, 0, 0, .55), 0 18px 40px rgba(0, 0, 0, .5);
-    --shadow-xl: 0 2px 4px rgba(0, 0, 0, .6), 0 28px 60px rgba(0, 0, 0, .55);
-
+    --border:         #2f2d29;
+    --border-strong:  #4a463f;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --surface:        #131a24;
-  --surface-page:   #0b1017;
-  --surface-sunken: #1c2530;
-  --surface-raised: #182029;
+  --surface:        #151513;
+  --surface-page:   #151513;
+  --surface-sunken: #1f1e1b;
+  --surface-raised: #1b1a18;
 
-  --text:           #e8edf4;
-  --text-muted:     #a3b0c2;
-  --text-subtle:    #8695aa;
-  --text-inverse:   #0b1017;
+  --text:           #ece8df;
+  --text-muted:     #c3beb2;
+  --text-subtle:    #9a9488;
+  --text-inverse:   #151513;
 
-  --border:         #243040;
-  --border-strong:  #35455a;
-
-  --brand:          #58b4f0;
-  --brand-ink:      #7ab8f5;
-  --brand-wash:     #16283c;
-  --brand-contrast: #08111c;
-
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5);
-  --shadow-md: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px rgba(0, 0, 0, .45);
-  --shadow-lg: 0 2px 4px rgba(0, 0, 0, .55), 0 18px 40px rgba(0, 0, 0, .5);
-  --shadow-xl: 0 2px 4px rgba(0, 0, 0, .6), 0 28px 60px rgba(0, 0, 0, .55);
-
+  --border:         #2f2d29;
+  --border-strong:  #4a463f;
   color-scheme: dark;
 }
 
@@ -2784,11 +2781,10 @@ a.post-nav__link:hover {
 --------------------------------------*/
 
 body {
-  font-family: 'InterVar', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-text);
   background-color: var(--surface-page);
   color: var(--text);
-  font-feature-settings: 'cv02' 1, 'cv03' 1, 'cv04' 1, 'ss01' 1;
-  letter-spacing: -0.005em;
+  font-size: 1.0625rem;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -2898,7 +2894,7 @@ footer .credits a { color: var(--brand-ink); }
    it forces a repaint on every scroll frame. */
 .intro .overlay-mf,
 .intro-single .overlay-mf {
-  background: linear-gradient(135deg, rgba(9, 16, 26, .93) 0%, rgba(12, 32, 58, .86) 55%, rgba(10, 95, 196, .72) 100%);
+  background: none;
 }
 
 .bg-image { background-attachment: scroll; }
@@ -3026,7 +3022,7 @@ footer .credits a { color: var(--brand-ink); }
 .blog-hero .title-a,
 .blog-hero .subtitle-a { color: #fff; }
 
-.blog-hero { background: linear-gradient(135deg, #0f2744 0%, #143a63 55%, #0a5fc4 100%); }
+.blog-hero { background: none; }
 
 /* Article prose inherits the token text colour rather than the template's
    near-black, which is unreadable on a dark surface. */
@@ -3074,32 +3070,35 @@ footer .credits a { color: var(--brand-ink); }
 ======================================================================*/
 
 :root {
-  --brand:          #10b981;  /* emerald 500 — fills, rules, decoration */
-  --brand-2:        #14b8a6;  /* turquoise 500 — gradient partner */
-  --brand-ink:      #047857;  /* emerald 700 — text on light, 5.55:1 */
-  --brand-wash:     #e7f7f1;
-  --brand-contrast: #ffffff;
-  --brand-glow:     rgba(16, 185, 129, .28);
+  /* One accent: a deep bottle green, 7.8:1 on the paper. It marks links and
+     the active state, and nothing else. There is no second colour to blend
+     it with, so there are no gradients. */
+  --brand:          #24563f;
+  --brand-2:        #24563f;
+  --brand-ink:      #24563f;
+  --brand-wash:     #e4e9e0;
+  --brand-contrast: #f7f5f0;
+  --brand-glow:     transparent;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --brand:          #2dd4bf;
-    --brand-2:        #34d399;
-    --brand-ink:      #34d399;  /* 9.95:1 on --surface-page */
-    --brand-wash:     #0d2b26;
-    --brand-contrast: #04140f;
-    --brand-glow:     rgba(45, 212, 191, .22);
+    --brand:          #8fc1a4;
+    --brand-2:        #8fc1a4;
+    --brand-ink:      #8fc1a4;  /* 9.0:1 on the dark page */
+    --brand-wash:     #1f2a23;
+    --brand-contrast: #151513;
+    --brand-glow:     transparent;
   }
 }
 
 :root[data-theme="dark"] {
-  --brand:          #2dd4bf;
-  --brand-2:        #34d399;
-  --brand-ink:      #34d399;
-  --brand-wash:     #0d2b26;
-  --brand-contrast: #04140f;
-  --brand-glow:     rgba(45, 212, 191, .22);
+  --brand:          #8fc1a4;
+  --brand-2:        #8fc1a4;
+  --brand-ink:      #8fc1a4;
+  --brand-wash:     #1f2a23;
+  --brand-contrast: #151513;
+  --brand-glow:     transparent;
 }
 
 /* Every literal the 2018 template hardcoded, re-pointed at the tokens. Without
@@ -3131,7 +3130,7 @@ footer .credits a { color: var(--brand-ink); }
 :focus-visible { outline-color: var(--brand-ink) !important; }
 .intro-single .breadcrumb, .intro-single .breadcrumb a { color: var(--brand); }
 .box-shadow-a, .button:hover { box-shadow: 0 0 0 4px var(--brand-glow); }
-.blog-hero { background: linear-gradient(135deg, #04211c 0%, #065f46 55%, var(--brand-2) 100%); }
+.blog-hero { background: none; }
 
 /*----------------------------------------------------------------------
   Breathing room
@@ -3195,8 +3194,6 @@ section.route, .sect-4, .sect-pt4 { padding-top: var(--space-2xl); padding-botto
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--surface) 88%, transparent);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-          backdrop-filter: saturate(180%) blur(20px);
   box-shadow: var(--shadow-xl);
   color: var(--text);
 }
@@ -3231,7 +3228,7 @@ section.route, .sect-4, .sect-pt4 { padding-top: var(--space-2xl); padding-botto
 /* Accept is the only filled control. Decline stays a peer, not a warning — no
    red anywhere, per the palette rules. */
 .cookie-btn.accept, .cookie-btn[data-action="accept"], .cookie-btn--primary {
-  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  background: var(--brand-ink);
   border-color: transparent;
   color: #04140f;
   box-shadow: 0 6px 18px var(--brand-glow);
@@ -3290,8 +3287,6 @@ section.route, .sect-4, .sect-pt4 { padding-top: var(--space-2xl); padding-botto
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background: var(--surface);
-    -webkit-backdrop-filter: none;
-            backdrop-filter: none;
     box-shadow: var(--shadow-lg);
     max-height: calc(100vh - 96px);
     overflow-y: auto;
@@ -3528,7 +3523,12 @@ section.route, .sect-4, .sect-pt4 { padding-top: var(--space-2xl); padding-botto
 }
 
 /*----------------------------------------------------------------------
-  3. Cohesive Dark-Glass Form Inputs & Search Boxes
+  3. Form inputs and search boxes
+
+  These used to be hard-coded dark (#111a1e) unless the page carried an
+  explicit data-theme="light", so a visitor on a light OS who had never
+  touched the toggle got black boxes on a white page. They now follow the
+  tokens in every case.
 ----------------------------------------------------------------------*/
 
 .form-control,
@@ -3537,15 +3537,12 @@ section.route, .sect-4, .sect-pt4 { padding-top: var(--space-2xl); padding-botto
 .blog-search__input,
 .search-input,
 #search-input {
-  background-color: #111a1e;
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  color: #e5e7eb;
-  border-radius: 10px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-.blog-search__input {
-  border-radius: 999px;
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-text);
+  box-shadow: none;
 }
 
 .form-control::placeholder,
@@ -3553,7 +3550,7 @@ section.route, .sect-4, .sect-pt4 { padding-top: var(--space-2xl); padding-botto
 .blog-search__input::placeholder,
 .search-input::placeholder,
 #search-input::placeholder {
-  color: #6b7280;
+  color: var(--text-subtle);
   opacity: 1;
 }
 
@@ -3563,59 +3560,24 @@ section.route, .sect-4, .sect-pt4 { padding-top: var(--space-2xl); padding-botto
 .blog-search__input:focus,
 .search-input:focus,
 #search-input:focus {
-  background-color: #111a1e;
-  color: #e5e7eb;
-  border-color: #10b981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+  background-color: var(--surface-raised);
+  color: var(--text);
+  border-color: var(--text);
+  box-shadow: none;
   outline: none;
 }
 
-:root[data-theme="light"] .form-control,
-:root[data-theme="light"] .input-mf,
-:root[data-theme="light"] .comment-system .input-mf,
-:root[data-theme="light"] .blog-search__input,
-:root[data-theme="light"] .search-input,
-:root[data-theme="light"] #search-input {
-  background-color: var(--surface-sunken);
-  border-color: rgba(16, 185, 129, 0.3);
-  color: var(--text);
-}
-
-:root[data-theme="light"] .form-control:focus,
-:root[data-theme="light"] .input-mf:focus,
-:root[data-theme="light"] .comment-system .input-mf:focus,
-:root[data-theme="light"] .blog-search__input:focus,
-:root[data-theme="light"] .search-input:focus,
-:root[data-theme="light"] #search-input:focus {
-  background-color: var(--surface);
-  color: var(--text);
-  border-color: #10b981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
-}
-
-.sidebar-search .input-group {
-  display: flex;
-  gap: 8px;
-}
-
-.sidebar-search #search-input {
-  border-radius: 10px;
-}
+.sidebar-search .input-group { display: flex; gap: 6px; }
 
 .sidebar-search .btn-search {
-  background-color: rgba(16, 185, 129, 0.16);
-  border: 1px solid rgba(16, 185, 129, 0.28);
-  color: var(--brand-ink);
-  border-radius: 10px;
-  padding: 0.5rem 0.9rem;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  padding: .45rem .8rem;
 }
 
-.sidebar-search .btn-search:hover {
-  background-color: var(--brand);
-  border-color: var(--brand);
-  color: #04140f;
-}
+.sidebar-search .btn-search:hover { border-color: var(--text); color: var(--text); }
 
 /*----------------------------------------------------------------------
   4. Explore More Blog Posts Cards (Subtle Dark Emerald Gradient)
@@ -3623,7 +3585,7 @@ section.route, .sect-4, .sect-pt4 { padding-top: var(--space-2xl); padding-botto
 
 .blog-preview-header {
   height: 58px;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(6, 78, 59, 0.35));
+  background: none;
   border-bottom: 1px solid rgba(16, 185, 129, 0.2);
 }
 
@@ -3641,7 +3603,7 @@ section.route, .sect-4, .sect-pt4 { padding-top: var(--space-2xl); padding-botto
 }
 
 .blog-preview-box::before {
-  background: linear-gradient(90deg, var(--brand), var(--brand-2));
+  background: none;
 }
 
 /*----------------------------------------------------------------------
@@ -4034,4 +3996,727 @@ section.route, .sect-4, .sect-pt4 { padding-top: var(--space-2xl); padding-botto
     text-align: center;
     transform: translateY(-50%);
   }
+}
+
+/*======================================================================
+//--//-->   EDITORIAL LAYER (November 2026)
+//
+//  Declared last so it settles every earlier layer. What it removes:
+//  a card with a shadow around every section, a full-screen photo hero,
+//  a translucent blurred navbar, pill badges, hover lifts, uppercase nav
+//  labels and staggered entrance animations. What is left: paper, ink,
+//  one accent colour, hairline rules and a serif made for reading.
+======================================================================*/
+
+html { scroll-padding-top: 5rem; }
+
+body { line-height: 1.6; }
+
+h1, h2, h3, h4, h5, h6,
+.title-a, .title-left, .article-title {
+  font-family: var(--font-text);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--text);
+  text-transform: none;
+}
+
+a { transition: none; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--text); opacity: 1; }
+
+/* Small metadata is the one place the mono face appears. */
+.post-card__meta,
+.post-meta__line,
+.intro-single .breadcrumb,
+.sidebar-title,
+.widget-sidebar .w-title,
+.post-share__label,
+.post-nav__dir,
+.blog-filter__count,
+.section-head__more,
+.copyright,
+.legal-link,
+.home-head__links {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Nothing on the site floats, lifts or glows. */
+.box-shadow, .box-shadow-a, .box-shadow-full, .button:hover,
+.card, .card-blog, .blog-preview-box, .widget-sidebar, .post-box {
+  box-shadow: none;
+}
+
+.card-blog:hover, .blog-preview-box:hover, a.post-nav__link:hover,
+.post-card:hover, .post-card:active, .post-featured:hover { transform: none; box-shadow: none; }
+
+/*--------------------------------------
+  Navigation: solid page colour, one hairline, sentence case
+--------------------------------------*/
+
+#mainNav,
+#mainNav.navbar-trans,
+#mainNav.navbar-reduce {
+  position: sticky;
+  top: 0;
+  padding: .65rem 0;
+  background: var(--surface-page);
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+  transition: none;
+}
+
+#mainNav .navbar-brand {
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+#mainNav .nav-link {
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 400;
+  text-transform: none;
+  transition: none;
+}
+
+#mainNav .nav-link:hover { color: var(--text); }
+#mainNav .nav-link:before { display: none; }
+
+#mainNav .nav-link.active,
+#mainNav .active > .nav-link {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--brand);
+  text-underline-offset: .45em;
+}
+
+#mainNav .navbar-toggler span { background-color: var(--text); }
+
+#mainNav .theme-toggle {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+}
+
+#mainNav .theme-toggle:hover { color: var(--text); border-color: var(--text); background: transparent; }
+
+#mainNav .dropdown-menu {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-page);
+  box-shadow: none;
+}
+
+#mainNav .dropdown-menu .dropdown-item { border-radius: 0; color: var(--text-muted); transition: none; }
+#mainNav .dropdown-menu .dropdown-item:hover,
+#mainNav .dropdown-menu .dropdown-item:focus { background: var(--surface-sunken); color: var(--text); }
+#mainNav .dropdown-menu .dropdown-item.active { background: transparent; color: var(--text); font-weight: 600; }
+
+@media (max-width: 1199.98px) {
+  #mainNav .navbar-collapse {
+    margin-top: .65rem;
+    padding: .25rem 0 .5rem;
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    background: var(--surface-page);
+    box-shadow: none;
+  }
+
+  #mainNav .navbar-collapse .nav-link { padding: .7rem 0; border-radius: 0; }
+  #mainNav .navbar-collapse .nav-link:hover { background: transparent; }
+}
+
+/*--------------------------------------
+  Sections: each one opens on an ink rule
+--------------------------------------*/
+
+section.route, .sect-4, .sect-pt4 { padding-top: var(--space-xl); padding-bottom: 0; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--text);
+}
+
+.section-head .title-a,
+.title-left,
+.post-related__title {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem);
+}
+
+.section-head .title-a { margin: 0; }
+.section-head__more { font-size: .85rem; white-space: nowrap; }
+
+.title-left:before, .line-mf { display: none; }
+.title-box, .title-box-2 { margin-bottom: 1.25rem; }
+
+/*--------------------------------------
+  Homepage header
+--------------------------------------*/
+
+.home-head { padding: clamp(2.75rem, 7vw, 6rem) 0 0; }
+
+.home-head__name {
+  margin: 0 0 1.1rem;
+  font-size: clamp(2.6rem, 1.7rem + 4.2vw, 5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.home-head__lede {
+  max-width: 42ch;
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.2rem, 1.05rem + .65vw, 1.55rem);
+  line-height: 1.42;
+  color: var(--text);
+}
+
+.home-head__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.5rem;
+  margin: 0;
+  font-size: .875rem;
+}
+
+.home-head__links a { color: var(--text-muted); text-decoration: underline; text-decoration-color: var(--border-strong); }
+.home-head__links a:hover { color: var(--brand-ink); text-decoration-color: currentColor; }
+
+.home-band {
+  height: clamp(140px, 24vw, 320px);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+}
+
+.home-band img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 64%;
+}
+
+/*--------------------------------------
+  Post list (home, blog index, related)
+
+  The same markup that used to be a three-column grid of shadowed cards is
+  now a list: date line, title, one-paragraph excerpt, small picture.
+--------------------------------------*/
+
+.post-grid,
+.post-grid--related { display: block; margin: 0; }
+
+.post-card {
+  display: block;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  transition: none;
+  will-change: auto;
+  animation: none;
+}
+
+.post-card__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 208px;
+  gap: 2rem;
+  align-items: start;
+  padding: 1.6rem 0;
+  overflow: visible;
+  border-radius: 0;
+}
+
+.post-card__body { display: block; padding: 0; }
+
+.post-card__media { background: var(--surface-sunken); border-radius: var(--radius-sm); }
+
+.post-card__img,
+.post-featured__img { aspect-ratio: 3 / 2; transition: none; }
+
+.post-card:hover .post-card__img,
+.post-featured:hover .post-featured__img { transform: none; }
+
+.post-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: 0 0 .45rem;
+  font-size: .78rem;
+  color: var(--text-subtle);
+}
+
+.post-card__dot { opacity: 1; color: var(--border-strong); }
+
+.post-card__title {
+  margin: 0 0 .45rem;
+  font-size: clamp(1.2rem, 1.08rem + .5vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.post-card__link:hover .post-card__title,
+.post-featured__link:hover .post-featured__title {
+  color: var(--brand-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
+}
+
+.post-card__excerpt {
+  display: block;
+  max-width: 62ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .post-card__link { grid-template-columns: minmax(0, 1fr) 84px; gap: 1rem; padding: 1.25rem 0; }
+  .post-card__excerpt {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: .95rem;
+  }
+}
+
+/* Newest post on the blog index: same parts, set larger. */
+.post-featured {
+  margin: 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.post-featured__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  padding: 0 0 2.25rem;
+  overflow: visible;
+  border-radius: 0;
+}
+
+.post-featured__media { border-radius: var(--radius-sm); }
+.post-featured__body { display: block; padding: 0; }
+
+.post-featured__title {
+  margin: 0 0 .7rem;
+  font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.5rem);
+  line-height: 1.12;
+  color: var(--text);
+}
+
+.post-featured__excerpt { display: block; font-size: 1.1rem; line-height: 1.55; color: var(--text-muted); }
+
+@media (max-width: 860px) {
+  .post-featured__link { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+}
+
+/*--------------------------------------
+  Blog index
+--------------------------------------*/
+
+.blog-hero { padding: var(--space-xl) 0 var(--space-md); background: none; }
+.blog-hero .title-box { margin: 0; text-align: left; }
+.blog-hero .title-a { margin: 0 0 .5rem; font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem); color: var(--text); }
+.blog-hero .subtitle-a { margin: 0; font-size: 1.15rem; color: var(--text-muted); }
+
+.blog-grid { padding: 0 0 var(--space-lg); background: none; }
+
+.blog-toolbar {
+  margin: 1.5rem 0 0;
+  padding: .75rem 0;
+  background: var(--surface-page);
+  border-top: 1px solid var(--text);
+  border-bottom: 1px solid var(--border);
+}
+
+.blog-filter__btn,
+.blog-filter__btn.is-active {
+  margin: 0 1.1rem 0 0;
+  padding: .3rem 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.blog-filter__btn:hover { color: var(--text); background: none; }
+
+.blog-filter__btn.is-active {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--brand);
+  text-underline-offset: .4em;
+}
+
+.blog-filter__count { margin-left: .3rem; padding: 0; background: none; font-size: .75rem; color: var(--text-subtle); }
+
+.blog-search__input { border-radius: var(--radius-sm); }
+
+.blog-loadmore { margin-top: 2rem; }
+
+/*--------------------------------------
+  Buttons: one solid style, ink on paper
+--------------------------------------*/
+
+.button.button-a,
+.blog-loadmore__btn,
+.view-all-posts .btn,
+.comment-system .btn,
+#comment-form button[type="submit"] {
+  padding: .7rem 1.35rem;
+  border: 1px solid var(--text);
+  border-radius: var(--radius-sm);
+  background: var(--text);
+  color: var(--surface-page);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: none;
+  transition: none;
+}
+
+.button.button-a:hover,
+.blog-loadmore__btn:hover,
+.view-all-posts .btn:hover,
+.comment-system .btn:hover,
+#comment-form button[type="submit"]:hover {
+  background: var(--brand-ink);
+  border-color: var(--brand-ink);
+  color: var(--surface-page);
+  box-shadow: none;
+}
+
+/*--------------------------------------
+  About and contact (homepage)
+--------------------------------------*/
+
+.about-grid,
+.contact-grid {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--text);
+}
+
+.about-grid { grid-template-columns: 168px minmax(0, 1fr); align-items: start; }
+
+.about-photo {
+  display: block;
+  width: 168px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.about-me { max-width: 66ch; padding: 0; }
+.about-me p { font-size: 1.075rem; line-height: 1.7; color: var(--text-muted); }
+
+.contact-section { padding-bottom: 0; background: none; }
+
+.contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+.contact-intro p { max-width: 34ch; font-size: 1.075rem; color: var(--text-muted); }
+
+.contactForm .form-control { height: auto; padding: .7rem .8rem; font-size: 1rem; }
+
+@media (max-width: 767.98px) {
+  .about-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .about-photo { width: 112px; }
+}
+
+/*--------------------------------------
+  Footer and back-to-top
+--------------------------------------*/
+
+footer {
+  margin-top: var(--space-xl);
+  padding: 1.25rem 0 2rem;
+  border-top: 1px solid var(--border);
+  background: none;
+}
+
+.copyright-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+  text-align: left;
+}
+
+.copyright, .legal-link { margin: 0; font-size: .8rem; color: var(--text-subtle); }
+.copyright strong { font-weight: 400; }
+.legal-link a { color: var(--text-muted); }
+
+.footer-paralax, .footer-paralax.sect-mt4 { padding-top: 0; background: none !important; }
+.footer-paralax .overlay-mf { display: none; }
+
+.back-to-top {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-page);
+  color: var(--text);
+  transition: none;
+}
+
+.back-to-top .icon { margin-top: 11px; color: var(--text); }
+.back-to-top:hover { border-color: var(--text); background: var(--surface-page); }
+
+/*--------------------------------------
+  Article page
+--------------------------------------*/
+
+.intro-single {
+  height: auto;
+  padding: 1.25rem 0 0;
+  background: none;
+}
+
+.intro-single .breadcrumb {
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0;
+  background: none;
+  font-size: .8rem;
+}
+
+.intro-single .breadcrumb a { color: var(--text-subtle); }
+.intro-single .breadcrumb a:hover { color: var(--brand-ink); }
+.intro-single .breadcrumb-item + .breadcrumb-item::before { color: var(--border-strong); }
+/* The current page's crumb repeats the <h1> right below it. It stays in the
+   markup for screen readers and is hidden from the eye. */
+.intro-single .breadcrumb-item.active { display: none; }
+
+.blog-wrapper.sect-pt4 { padding-top: 1.5rem; }
+
+.post-box,
+.blog-content .post-box {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.post-meta { margin: 0 0 1.75rem; padding: 0; border: 0; }
+
+.post-meta .article-title {
+  margin: 0 0 .9rem;
+  font-size: clamp(2rem, 1.35rem + 2.7vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.post-meta__line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: 0;
+  font-size: .82rem;
+  color: var(--text-subtle);
+}
+
+.post-meta__line a { color: var(--text-muted); }
+
+.post-thumb { margin: 0 0 2.25rem; }
+.post-thumb img { width: 100%; height: auto; border-radius: var(--radius-sm); }
+
+.article-content p,
+.article-content li { font-size: 1.15rem; line-height: 1.72; }
+
+.article-content h2 { margin: 2.75rem 0 1rem; font-size: clamp(1.5rem, 1.25rem + .9vw, 1.95rem); }
+.article-content h3 { margin: 2rem 0 .75rem; font-size: 1.3rem; }
+
+.post-box blockquote,
+.article-content blockquote {
+  margin: 1.75rem 0;
+  padding: 0 0 0 1.25rem;
+  border-left: 2px solid var(--brand);
+  font-style: italic;
+  background: none;
+}
+
+.post-box code,
+.article-content code {
+  padding: .1em .3em;
+  font-family: var(--font-mono);
+  font-size: .88em;
+  border-radius: var(--radius-sm);
+}
+
+.post-box pre,
+.article-content pre {
+  padding: 1rem;
+  font-family: var(--font-mono);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.post-box pre code { padding: 0; background: none; }
+
+.table { color: var(--text); font-size: .98rem; }
+.table-bordered,
+.table-bordered th,
+.table-bordered td { border-color: var(--border); }
+.table-striped tbody tr:nth-of-type(odd) { background: color-mix(in srgb, var(--surface-sunken) 55%, transparent); }
+.table .thead-dark th,
+.thead-dark th {
+  background: var(--surface-sunken);
+  color: var(--text);
+  border-color: var(--border);
+  font-weight: 600;
+}
+
+.article-diagram { border-radius: var(--radius-sm); }
+.dg-chips > span, .dg-rag__device-label { border-radius: var(--radius-sm); }
+
+/* Sidebar: labelled lists under a rule, not boxes. */
+.widget-sidebar {
+  margin-bottom: 2.25rem;
+  padding: .85rem 0 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--text);
+  border-radius: 0;
+}
+
+.sidebar-title,
+.widget-sidebar .w-title {
+  margin: 0 0 .85rem;
+  padding: 0;
+  font-size: .78rem;
+  color: var(--text-subtle);
+}
+
+.sidebar-title:before, .sidebar-title:after,
+.widget-sidebar .w-title:before, .widget-sidebar .w-title:after { display: none; }
+
+.list-sidebar li { padding: .35rem 0; border: 0; }
+.list-sidebar a { color: var(--text-muted); font-size: 1rem; line-height: 1.4; }
+.list-sidebar a:hover { color: var(--text); }
+
+.widget-sidebar .badge {
+  padding: 0;
+  background: none;
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 400;
+}
+
+/* Tags are labels (they link nowhere), so they read as a plain list. */
+.widget-tags ul { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin: 0; padding: 0; list-style: none; }
+
+.widget-tags ul li .tag,
+.widget-tags ul li .tag:hover {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-size: .98rem;
+  color: var(--text-muted);
+}
+
+.toc-item a { font-size: .95rem; }
+
+/* On a phone the sidebar lands after the article, where "On this page" can
+   only point back up a page the reader has finished. */
+@media (max-width: 767.98px) {
+  .widget-toc { display: none; }
+}
+
+.post-share { margin-top: 2.5rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+
+.post-share__btn {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-muted);
+  box-shadow: none;
+  transition: none;
+}
+
+.post-share__btn:hover { background: none; border-color: var(--text); color: var(--text); }
+
+.post-nav__link {
+  padding: 1rem 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.post-nav__dir { font-size: .78rem; color: var(--text-subtle); }
+
+.post-related { margin-top: var(--space-lg); padding-top: .9rem; border-top: 1px solid var(--text); }
+
+/*--------------------------------------
+  Cookie banner and dialog
+--------------------------------------*/
+
+#cookie-banner, .cookie-banner {
+  background: var(--surface-page);
+  border: 1px solid var(--text);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+
+.cookie-btn { border-radius: var(--radius-sm); font-family: var(--font-text); transition: none; }
+.cookie-btn:hover { transform: none; }
+
+.cookie-btn.accept,
+.cookie-btn[data-action="accept"],
+.cookie-btn--primary,
+.cookie-btn.accept:hover,
+.cookie-btn[data-action="accept"]:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--surface-page);
+  box-shadow: none;
+}
+
+.cookie-modal-content { border-radius: var(--radius-sm); box-shadow: none; }
+
+/* Blog index and privacy pages: the header reads left to right like every
+   other page. Bootstrap's .text-center is !important, so this has to be. */
+.blog-hero .title-box.text-center { text-align: left !important; }
+.blog-hero:before, .blog-hero::before { display: none; }
+
+/* Phones. Bootstrap drops the navbar container's side padding below 576px,
+   which put the brand against the screen edge; and a 2018 rule indented
+   article text 16px past its own title. Both now sit on the 15px gutter. */
+#mainNav > .container { padding-left: 15px; padding-right: 15px; }
+.post-box .article-content { padding-left: 0; padding-right: 0; }
+@media (max-width: 1199.98px) {
+  #mainNav .navbar-collapse .navbar-nav { align-items: flex-start; text-align: left; }
 }

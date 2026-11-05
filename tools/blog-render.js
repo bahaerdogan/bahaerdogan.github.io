@@ -208,28 +208,33 @@ function renderCard(post, lang, { dims, eager = false } = {}) {
   const responsive = d.srcset ? ` srcset="${esc(d.srcset)}" sizes="${esc(CARD_SIZES)}"` : '';
   // data-tags feeds the client-side search haystack. Tags live in the sidebar
   // widget, not in the card, so without this a query for a tag term like
-  // "orchestration" matched nothing.
+  // "orchestration" matched nothing. data-cat feeds the category filter; it
+  // used to ride on a badge, but a badge that says "AI" on nine cards in a row
+  // tells the reader nothing, so the category is plain text in the meta line.
   const tagAttr = (post.tags && post.tags.length) ? ` data-tags="${esc(post.tags.join(' '))}"` : '';
-  return `<article class="post-card"${tagAttr}>` +
+  return `<article class="post-card" data-cat="${esc(post.category)}"${tagAttr}>` +
     `<a class="post-card__link" href="${esc(post.file)}">` +
-      `<span class="post-card__media">` +
-        `<img class="post-card__img" src="${esc(src)}" alt="${esc(post.title)}" width="${d.width}" height="${d.height}"${responsive}${loading}${priority} decoding="async">` +
-      `</span>` +
       `<span class="post-card__body">` +
-        `<span class="post-card__badge" data-cat="${esc(post.category)}">${esc(categoryLabel(post.category, lang))}</span>` +
+        renderMeta(post, lang) +
         `<h3 class="post-card__title">${esc(displayTitle(post))}</h3>` +
         `<span class="post-card__excerpt">${esc(excerptOf(post))}</span>` +
-        `<span class="post-card__meta">` +
-          `<time datetime="${esc(post.datePublished)}">${esc(fmtDate(post.datePublished, lang))}</time>` +
-          `<span class="post-card__dot" aria-hidden="true">·</span>` +
-          `<span>${post.readingTime} ${esc(t(lang, 'min'))}</span>` +
-        `</span>` +
-        `<span class="post-card__cta">${esc(t(lang, 'read'))}` +
-          `<svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg>` +
-        `</span>` +
+      `</span>` +
+      `<span class="post-card__media">` +
+        `<img class="post-card__img" src="${esc(src)}" alt="" width="${d.width}" height="${d.height}"${responsive}${loading}${priority} decoding="async">` +
       `</span>` +
     `</a>` +
   `</article>`;
+}
+
+/** Date · category · reading time, as one plain line. */
+function renderMeta(post, lang) {
+  return `<span class="post-card__meta">` +
+    `<time datetime="${esc(post.datePublished)}">${esc(fmtDate(post.datePublished, lang))}</time>` +
+    `<span class="post-card__dot" aria-hidden="true">·</span>` +
+    `<span>${esc(categoryLabel(post.category, lang))}</span>` +
+    `<span class="post-card__dot" aria-hidden="true">·</span>` +
+    `<span>${post.readingTime} ${esc(t(lang, 'min'))}</span>` +
+  `</span>`;
 }
 
 /** The newest N articles, for the home page (below the fold, so lazy-loaded). */
@@ -239,31 +244,20 @@ function renderHomeGrid(posts, lang, dims, limit = 6) {
   `</div>`;
 }
 
-/** Large hero treatment for the newest article on the blog index. */
+/** The newest article on the blog index, set larger than the rest. */
 function renderFeatured(post, lang, dims) {
   const d = dims[post.file] || { width: 1600, height: 900, srcset: '' };
   const src = String(post.image).replace(/^https?:\/\/[^/]+\//, '');
   const responsive = d.srcset ? ` srcset="${esc(d.srcset)}" sizes="${esc(FEATURED_SIZES)}"` : '';
-  return `<article class="post-featured">` +
+  return `<article class="post-featured" data-cat="${esc(post.category)}">` +
     `<a class="post-featured__link" href="${esc(post.file)}">` +
       `<span class="post-featured__media">` +
-        `<img class="post-featured__img" src="${esc(src)}" alt="${esc(post.title)}" width="${d.width}" height="${d.height}"${responsive} fetchpriority="high" decoding="async">` +
+        `<img class="post-featured__img" src="${esc(src)}" alt="" width="${d.width}" height="${d.height}"${responsive} fetchpriority="high" decoding="async">` +
       `</span>` +
       `<span class="post-featured__body">` +
-        `<span class="post-featured__badges">` +
-          `<span class="post-card__badge post-card__badge--solid">${esc(t(lang, 'featured'))}</span>` +
-          `<span class="post-card__badge" data-cat="${esc(post.category)}">${esc(categoryLabel(post.category, lang))}</span>` +
-        `</span>` +
+        renderMeta(post, lang) +
         `<h2 class="post-featured__title">${esc(displayTitle(post))}</h2>` +
         `<span class="post-featured__excerpt">${esc(excerptOf(post))}</span>` +
-        `<span class="post-card__meta">` +
-          `<time datetime="${esc(post.datePublished)}">${esc(fmtDate(post.datePublished, lang))}</time>` +
-          `<span class="post-card__dot" aria-hidden="true">·</span>` +
-          `<span>${post.readingTime} ${esc(t(lang, 'min'))}</span>` +
-        `</span>` +
-        `<span class="post-card__cta post-card__cta--lg">${esc(t(lang, 'read'))}` +
-          `<svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg>` +
-        `</span>` +
       `</span>` +
     `</a>` +
   `</article>`;

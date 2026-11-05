@@ -257,16 +257,10 @@ async function renderBlogSurfaces() {
         const dims = await B.probeDims(posts);
         const stats = B.statsFor(posts);
 
-        // Statistics, derived. The markup keeps its ids so any external link or
-        // style targeting them still resolves.
-        const setStat = (id, n) => {
-            const el = root.querySelector(`#${id}`);
-            if (el) el.set_content(String(n));
-        };
-        setStat('totalPosts', stats.total);
-        setStat('aiPosts', stats.AI);
-        setStat('techPosts', stats.Technology);
-        setStat('historyPosts', stats.History);
+        // The four-tile post-count strip is gone: "20 Total Posts" answered a
+        // question no reader asks. The filter buttons still carry live counts.
+        root.querySelectorAll('.stats-container').forEach((n) => n.remove());
+        root.querySelectorAll('.blog-hero [style]').forEach((n) => n.removeAttribute('style'));
 
         // The hero's hand-written search box and category buttons are replaced by
         // the generated toolbar, whose labels carry live counts and whose
@@ -385,25 +379,24 @@ async function unifyBlogTemplates() {
             else navContainer.insertAdjacentHTML('beforeend', togglerHtml);
         }
 
-        // Unify .intro-single header banner: replace generic "BLOG DETAILS" or
-        // duplicate <h1> with a subtle eyebrow badge + accurate breadcrumb.
+        // .intro-single used to be a 280px photo banner (the same artwork on
+        // every article) with a "Blog · AI" badge, and on phones it filled the
+        // whole first screen without the article title. It is now a one-line
+        // breadcrumb, so the <h1> is the first thing a reader sees.
         const introSingle = root.querySelector('.intro-single');
         const homeLabel = HOME_LBL[meta.lang] || HOME_LBL.en;
-        const eyebrow = meta.categoryLabel ? `Blog · ${meta.categoryLabel}` : 'Blog';
         const introInner =
-            `<div class="overlay-mf"></div>` +
-            `<div class="display-table intro-content"><div class="table-cell"><div class="container">` +
-                `<span class="intro-eyebrow">${B.esc(eyebrow)}</span>` +
-                `<ol class="breadcrumb d-flex justify-content-center">` +
+            `<div class="container">` +
+                `<ol class="breadcrumb">` +
                     `<li class="breadcrumb-item"><a href="index.html">${B.esc(homeLabel)}</a></li>` +
                     `<li class="breadcrumb-item"><a href="BlogPosts.html">Blog</a></li>` +
-                    `<li class="breadcrumb-item active">${B.esc(meta.title)}</li>` +
+                    `<li class="breadcrumb-item active" aria-current="page">${B.esc(meta.title)}</li>` +
                 `</ol>` +
-            `</div></div></div>`;
+            `</div>`;
 
         if (introSingle) {
-            introSingle.setAttribute('class', 'bg-image route intro intro-single');
-            introSingle.setAttribute('style', "background-image:url('img/hero-article.webp')");
+            introSingle.setAttribute('class', 'intro-single');
+            introSingle.removeAttribute('style');
             introSingle.set_content(introInner);
         }
 
@@ -461,6 +454,19 @@ async function unifyBlogTemplates() {
                             img.setAttribute('width', String(dim.width));
                             img.setAttribute('height', String(dim.height));
                         }
+                    }
+                }
+
+                // Title first, picture second: the reader should know what the
+                // page is before scrolling past a 1536px illustration.
+                const metaNode = box.querySelector('.post-meta');
+                const thumbNode = box.querySelector('.post-thumb');
+                if (metaNode && thumbNode) {
+                    const kids = box.childNodes;
+                    if (kids.indexOf(thumbNode) < kids.indexOf(metaNode)) {
+                        const thumbHtml = thumbNode.toString();
+                        thumbNode.remove();
+                        metaNode.insertAdjacentHTML('afterend', thumbHtml);
                     }
                 }
             }
@@ -582,8 +588,6 @@ async function localiseArticleChrome() {
         byGroup.set(`${groupKeyOf(file)}:${meta.lang}`, meta);
     }
 
-    const ICON_USER = '<svg aria-hidden="true" class="icon" fill="none" focusable="false" height="1em" viewBox="0 0 24 24" width="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>';
-    const ICON_TAG = '<svg aria-hidden="true" class="icon" fill="none" focusable="false" height="1em" viewBox="0 0 24 24" width="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" x2="7.01" y1="7" y2="7"></line></svg>';
 
     let touched = 0;
     for (const [file, meta] of pages) {
@@ -592,13 +596,19 @@ async function localiseArticleChrome() {
         const root = parse(await readFileAsync(file, 'utf8'));
         const set = (sel, text) => root.querySelectorAll(sel).forEach((n) => n.set_content(B.esc(text)));
 
+        // Byline as one line of text: author, date, reading time. It used to be
+        // a person icon and a tag icon around "Baha Erdoğan" and "AI", with no
+        // date at all.
         const postMeta = root.querySelector('.post-meta');
         if (postMeta) {
-            postMeta.querySelectorAll('ul').forEach((n) => n.remove());
+            postMeta.querySelectorAll('ul, .post-meta__line').forEach((n) => n.remove());
+            const parts = [`<a href="index.html#about">Baha Erdoğan</a>`];
+            if (meta.datePublished) {
+                parts.push(`<time datetime="${B.esc(meta.datePublished)}">${B.esc(B.fmtDate(meta.datePublished, meta.lang))}</time>`);
+            }
+            if (meta.readingTime) parts.push(`<span>${meta.readingTime} ${B.esc(B.t(meta.lang, 'min'))}</span>`);
             postMeta.insertAdjacentHTML('beforeend',
-                `<ul><li>${ICON_USER} <a href="index.html#about">Baha Erdoğan</a></li>` +
-                (meta.categoryLabel ? `<li>${ICON_TAG} <span class="tag">${B.esc(meta.categoryLabel)}</span></li>` : '') +
-                `</ul>`);
+                `<p class="post-meta__line">${parts.join('<span class="post-card__dot" aria-hidden="true">·</span>')}</p>`);
         }
 
         set('.sidebar-search .sidebar-title', l.search);
@@ -882,9 +892,16 @@ async function applyThemeSystem() {
         // Preload only the latin subset. latin-ext is Turkish-only and is
         // fetched on demand by unicode-range; preloading it would download
         // 74 KB that an English page never draws a glyph from.
-        if (!root.querySelector('link[href*="inter-latin-wght"]')) {
+        // Inter was replaced by Source Serif 4 (text) and IBM Plex Mono (dates
+        // and labels). Only the serif's latin file is preloaded: it is the one
+        // every page paints its first line with.
+        root.querySelectorAll('link[rel="preload"][href*="lib/fonts/inter-"]').forEach((l) => {
+            l.remove();
+            changed = true;
+        });
+        if (!root.querySelector('link[href*="source-serif-4-latin-wght-normal"]')) {
             head.insertAdjacentHTML('afterbegin',
-                '<link rel="preload" href="lib/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>');
+                '<link rel="preload" href="lib/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>');
             changed = true;
         }
 
@@ -953,81 +970,62 @@ async function applyThemeSystem() {
 }
 
 /**
- * Photo hero: full-screen landscape, dark overlay, Typed.js cycling the roles.
+ * Homepage header: name, one sentence, contact links, then the artwork as a
+ * short band.
  *
- * Between 2026-10-11 and 2026-10-20 the homepage used a typography-only
- * `.hero-modern` instead. The photo version is the preferred look, so this
- * rewrites either variant back to it, keeping what the rework fixed:
- *   - the comma-joined roles stay hidden until Typed.js runs (.text-slider-items
- *     is display:none), and main.js reads them from that markup;
- *   - reduced-motion users get the roles as static text (main.js);
- *   - the hero image is preloaded per breakpoint, so phones fetch only the
- *     portrait crop the stylesheet swaps in below 769px instead of both.
+ * The page used to open on a full-screen copy of the artwork with the name in
+ * the middle and Typed.js cycling "Computer Engineer, AI/ML Engineer, Problem
+ * Solver". On a phone that was a whole screen with no words on it. Now the
+ * first thing on the page is text, and the latest posts follow it.
  *
- * Idempotent: re-running rebuilds the hero and its preloads from the same
- * source values rather than appending.
+ * Idempotent: once `.home-head` exists the step does nothing.
  */
-const HERO_DESKTOP_IMG = 'img/hero-home.webp';
-const HERO_MOBILE_IMG = 'img/mainphotomobile.webp'; // set in style.css @media (max-width: 768px)
+const HOME_BAND_IMG = { src: 'img/hero-home.webp', width: 1536, height: 1024 };
 
-async function restorePhotoHero() {
+async function renderHomeHeader() {
     const { parse } = require('node-html-parser');
-    let touched = 0;
+    const file = 'index.html';
+    if (!fs.existsSync(file)) return;
 
-    for (const file of glob.sync('*.html')) {
-        const html = await readFileAsync(file, 'utf8');
-        const root = parse(html);
-        const intro = root.querySelector('.intro');
-        if (!intro || !root.querySelector('.text-slider-items, .hero-modern')) continue;
+    const root = parse(await readFileAsync(file, 'utf8'));
+    if (root.querySelector('.home-head')) return;
+    const intro = root.querySelector('.intro');
+    if (!intro) return;
 
-        const name = (root.querySelector('.intro-title')?.text || 'Baha Erdoğan').trim();
+    intro.replaceWith(parse(
+        '<header class="home-head" id="home"><div class="container">' +
+            '<h1 class="home-head__name">Baha Erdoğan</h1>' +
+            "<p class=\"home-head__lede\">I'm a computer engineer building applied AI systems. " +
+            'I write here about AI, technology, history and economics, in English, Turkish and German.</p>' +
+            '<p class="home-head__links">' +
+                '<a href="mailto:baha@bahaerdogan.com">baha@bahaerdogan.com</a>' +
+                '<a href="https://www.linkedin.com/in/bahaerdogan/" rel="noopener noreferrer" target="_blank">LinkedIn</a>' +
+                '<a href="https://github.com/bahaerdogan" rel="noopener noreferrer" target="_blank">GitHub</a>' +
+                '<a href="https://www.youtube.com/@bahaerdogan" rel="noopener noreferrer" target="_blank">YouTube</a>' +
+            '</p>' +
+            '<div class="home-band">' +
+                `<img src="${HOME_BAND_IMG.src}" alt="" width="${HOME_BAND_IMG.width}" height="${HOME_BAND_IMG.height}" fetchpriority="high" decoding="async">` +
+            '</div>' +
+        '</div></header>'
+    ));
 
-        const sliderText = root.querySelector('.text-slider-items')?.text
-            || root.querySelector('.hero-modern__roles')?.getAttribute('data-roles')
-            || 'Computer Engineer,AI/ML Engineer,Problem Solver';
-        const roles = sliderText.split(',').map((r) => r.trim()).filter(Boolean);
+    // The full-screen hero needed its image preloaded; a band below the text
+    // does not, and the mobile portrait crop is no longer used at all.
+    root.querySelectorAll('link[rel="preload"][as="image"]')
+        .filter((l) => /hero-home\.webp|mainphotomobile/.test(l.getAttribute('href') || ''))
+        .forEach((l) => l.remove());
 
-        const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-        intro.setAttribute('class', 'route bg-image intro');
-        intro.setAttribute('style', `background-image:url('${HERO_DESKTOP_IMG}')`);
-
-        intro.set_content(
-            '<div class="overlay-itro"></div>' +
-            '<div class="display-table intro-content"><div class="table-cell"><div class="container">' +
-                `<h1 class="intro-title mb-4">${esc(name)}</h1>` +
-                '<p class="intro-subtitle">' +
-                    `<span class="text-slider-items">${esc(roles.join(','))}</span>` +
-                    '<span class="text-slider"></span>' +
-                '</p>' +
-            '</div></div></div>'
-        );
-
-        // A CSS background is invisible to the preload scanner, so without these
-        // the LCP image would only start downloading once style.min.css parsed.
-        root.querySelectorAll('link[rel="preload"][as="image"]')
-            .filter((l) => /hero-home\.webp|mainphotomobile/.test(l.getAttribute('href') || ''))
-            .forEach((l) => l.remove());
-        const firstSheet = root.querySelector('head link[rel="stylesheet"]');
-        const preloads =
-            `<link rel="preload" as="image" href="${HERO_DESKTOP_IMG}" media="(min-width: 769px)" fetchpriority="high">` +
-            `<link rel="preload" as="image" href="${HERO_MOBILE_IMG}" media="(max-width: 768px)" fetchpriority="high">`;
-        if (firstSheet) firstSheet.insertAdjacentHTML('beforebegin', preloads);
-        else root.querySelector('head')?.insertAdjacentHTML('beforeend', preloads);
-
-        let out = root.toString();
-        // Typed.js drives the hero; main.js must load after it.
-        if (!/lib\/typed\/typed\.min\.js/.test(out)) {
-            out = out.replace(/(<script[^>]*src=["']js\/main\.min\.js["'])/i,
-                '<script defer="defer" src="lib/typed/typed.min.js"></script>$1');
-        }
-
-        await writeFileAsync(file, out, 'utf8');
-        touched++;
+    // Latest writing comes straight after the header, before "About".
+    const blog = root.querySelector('#blog');
+    const about = root.querySelector('#about');
+    if (blog && about) {
+        const html = blog.toString();
+        blog.remove();
+        about.insertAdjacentHTML('beforebegin', html);
     }
 
-    console.log(`  photo hero on ${touched} page(s)`);
+    await writeFileAsync(file, root.toString(), 'utf8');
+    console.log('  homepage header rendered');
 }
 
 // Optimize and minify HTML files
@@ -1049,6 +1047,12 @@ async function optimizeHTML() {
             const usesLightbox = /data-lightbox=|class=["'][^"']*lightbox[^"']*["']/.test(html);
             if (!usesLightbox) {
                 html = html.replace(/\n?\s*<script[^>]*src=["']lib\/lightbox\/js\/lightbox\.min\.js["'][^>]*><\/script>/gi, '');
+            }
+            // Count-up animation for statistics. No page has a .counter any
+            // more, so waypoints + counterup were loading for nothing.
+            const usesCounter = /class=["'][^"']*\bcounter\b[^"']*["']/.test(html);
+            if (!usesCounter) {
+                html = html.replace(/\n?\s*<script[^>]*src=["']lib\/counterup\/(?:jquery\.waypoints|jquery\.counterup)(?:\.min)?\.js["'][^>]*><\/script>/gi, '');
             }
             const usesTyped = /class=["'][^"']*text-slider[^"']*["']/.test(html);
             if (!usesTyped) {
@@ -2178,7 +2182,7 @@ async function build() {
         await enhanceArticlePages();
 
         console.log('Restoring photo hero...');
-        await restorePhotoHero();
+        await renderHomeHeader();
 
         console.log('Applying theme system (font preload, theme bootstrap, toggle)...');
         await applyThemeSystem();

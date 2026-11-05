@@ -40,9 +40,8 @@
     // Cache each card's searchable text once rather than re-reading the DOM on
     // every keystroke.
     cards.concat(featured ? [featured] : []).forEach(function (card) {
-      // [data-cat]: the featured card's first badge is "Featured", not its category.
-      var badge = card.querySelector('.post-card__badge[data-cat]');
-      card.setAttribute('data-category', badge ? (badge.getAttribute('data-cat') || '') : '');
+      // The build writes the category on the card itself as data-cat.
+      card.setAttribute('data-category', card.getAttribute('data-cat') || '');
       // Tags live in the article's sidebar widget, not in the card, so the
       // visible text alone never matched a tag query — "orchestration" returned
       // nothing despite being a tag on two posts. The build emits them as

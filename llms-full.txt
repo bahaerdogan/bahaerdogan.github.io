@@ -20,8 +20,7 @@ Published: 2026-10-21
 Modified: 2026-10-21
 
 Verdienen wir dank KI Geld, das uns nicht zusteht?
-Baha Erdoğan
-Wirtschaft
+Baha Erdoğan·21. Okt. 2026·3 Min. Lesezeit
 KI verändert, wie gearbeitet wird, und das verunsichert Menschen, die jahrelang überzeugt waren, dass harte Arbeit und gerechter Lohn zusammengehören. Wenn eine Aufgabe, die früher einen Nachmittag gedauert hat, mit einem KI-Werkzeug in zehn Minuten erledigt ist, taucht leise eine Frage auf: Verdiene ich das Geld, das ich bekomme, eigentlich noch?
 Ein zweischneidiges Schwert
 Als Informatikingenieur lese ich viel über KI und arbeite selbst damit. Die meisten Diskussionen drehen sich darum, was die Modelle können, wo ihre Grenzen liegen, wie man sie integriert und aus welchen Daten sie lernen. Ein großer Teil des Rests ist Angst: Wird KI uns die Jobs wegnehmen? In beiden Debatten geht etwas unter, das für Menschen schon immer galt. Wir passen uns an, und wir prägen unsere Werkzeuge genauso, wie sie uns prägen.
@@ -49,8 +48,7 @@ Published: 2026-10-21
 Modified: 2026-10-21
 
 Das Ergenekon-Epos
-Baha Erdoğan
-Geschichte
+Baha Erdoğan·21. Okt. 2026·5 Min. Lesezeit
 Vorweg: Ich bin kein Turkologe. Ich habe diesen Text geschrieben, weil ich Freunden, die kein Türkisch sprechen und nach Ergenekon fragten, nie eine gut lesbare Quelle nennen konnte. Was folgt, ist die Geschichte so, wie sie in der Türkei meist erzählt wird, mit einer kurzen Anmerkung am Ende dazu, woher sie stammt.
 Die Niederlage
 Viele Jahre lang tobte ein erbitterter Krieg zwischen den Türken und den Tataren. Die Türken, bekannt für ihren Mut und ihr Geschick im Kampf, gewannen eine Schlacht nach der anderen. In der alten Erzählung heißt es: „Es gab kein Land im Reich der Türken, in das kein türkischer Pfeil flog, das die türkische Macht nicht erreichte und dessen Volk sich nicht vor den Türken verneigte.“ Die Türken führte İl Han, die Tataren Sevinç Han.
@@ -85,8 +83,7 @@ Published: 2026-10-21
 Modified: 2026-10-21
 
 Mac-Tastenkürzel
-Baha Erdoğan
-Technologie
+Baha Erdoğan·21. Okt. 2026·4 Min. Lesezeit
 Der Umstieg von Windows auf macOS ist meistens schmerzlos, bis die Finger nach Strg greifen und nichts passiert. Diese Liste habe ich zusammengestellt, damit der Wechsel schneller geht. Sie enthält nicht jedes Kürzel, das macOS kennt, sondern die, die im Alltag am meisten Zeit sparen. Wenn dir ein Fehler auffällt, schreib mir eine E-Mail, dann korrigiere ich ihn.
 Zuerst die Tasten
 Die meisten Windows-Kürzel funktionieren auch auf dem Mac, wenn man eine Taste austauscht: Wo Windows Strg verwendet, nimmt der Mac ⌘ Command. Der Windows-Taste Alt entspricht ⌥ Option (auf deutschen Tastaturen oft mit „alt“ beschriftet). Daneben gibt es auf dem Mac eine eigene ⌃ Control-Taste, die viel seltener gebraucht wird, vor allem im Terminal und für einige Systemfunktionen.
@@ -176,8 +173,7 @@ Published: 2026-10-21
 Modified: 2026-10-21
 
 Das Oğuz-Kağan-Epos
-Baha Erdoğan
-Geschichte
+Baha Erdoğan·21. Okt. 2026·5 Min. Lesezeit
 Das Oğuz-Kağan-Epos gehört zu den Gründungsgeschichten der türkischen Welt. Seine bekannteste Fassung ist in einer einzigen Handschrift in uigurischer Schrift erhalten, die heute in der Französischen Nationalbibliothek in Paris aufbewahrt wird. Was folgt, ist meine eigene Nacherzählung dieser Geschichte in einfachen Worten, für Freunde, die kein Türkisch lesen.
 Ein Kind wie kein anderes
 Eines Tages brachte Ay Kağan einen Sohn zur Welt. Sein Gesicht war blau, sein Mund feuerrot, seine Augen rötlich, Haare und Brauen schwarz; er war schöner als die schönsten Feen. Das Kind trank die erste Milch seiner Mutter nur ein einziges Mal und wollte danach keine mehr. Stattdessen verlangte es rohes Fleisch, Speise und Wein, und es begann zu sprechen.
@@ -210,8 +206,7 @@ Published: 2026-10-21
 Modified: 2026-10-21
 
 Eines der Edelmetalle unserer Zeit: Daten
-Baha Erdoğan
-Technologie
+Baha Erdoğan·21. Okt. 2026·5 Min. Lesezeit
 Wer heute einen Fernseher kauft, erfährt aus dem Datenblatt einiges über Panel, Bildwiederholrate und Prozessor. Was dort vermutlich nicht steht: Viele Smart-TVs können erkennen, was auf dem Bildschirm läuft, und das zurückmelden. 2017 erklärte sich der US-Hersteller Vizio bereit, 2,2 Millionen Dollar zu zahlen, um Vorwürfe beizulegen, er habe von Millionen Geräten ohne Zustimmung der Besitzer Sehdaten gesammelt. Für einen Hersteller kann das Wissen, was Menschen schauen, wie lange und wann sie abschalten, mehr wert sein als die Marge auf die Hardware.
 Dasselbe Geschäft steckt unter den meisten Technologien, die wir nutzen. Handy, Auto, Fitnessuhr und smarter Lautsprecher können sehr gut, was sie können sollen, und fast alle erzeugen nebenbei einen stetigen Strom von Daten über die Person, die sie benutzt. Um diesen Strom geht es hier.
 Warum Daten so wertvoll geworden sind
@@ -245,8 +240,7 @@ Published: 2026-10-21
 Modified: 2026-10-21
 
 Von der Vorhersage zur Wirkung: Was künstliche Intelligenz wirklich für dich bedeutet
-Baha Erdoğan
-KI
+Baha Erdoğan·21. Okt. 2026·5 Min. Lesezeit
 Du musst KI nicht verstehen, damit sie dich betrifft. Wenn du sie verstehst, merkst du nur eher, wann sie es tut.
 Öffnest du eine Karten-App, ist die angezeigte Ankunftszeit eine Vorhersage. Scrollst du durch einen Feed, ist die Reihenfolge der Beiträge eine Vorhersage darüber, was deine Aufmerksamkeit hält. Zahlst du mit Karte, hat ein Modell in Sekundenbruchteilen geschätzt, wie wahrscheinlich es sich um Betrug handelt. Die meiste KI um dich herum ist kein Chatbot. Sie ist ein ständiger Strom kleiner Vorhersagen im Hintergrund, und zusammen entscheiden sie über einen großen Teil dessen, wie die digitale Welt mit dir umgeht.
 Von Regeln zu Vorhersagen
@@ -299,8 +293,7 @@ Published: 2026-10-21
 Modified: 2026-10-21
 
 Warum es so schwer ist, ein KI-Start-up aufzubauen
-Baha Erdoğan
-KI
+Baha Erdoğan·21. Okt. 2026·6 Min. Lesezeit
 KI-Systeme und KI-Start-ups sind inzwischen überall. Ich wette sogar, dass du, während du das liest, schon einmal mit dem Gedanken gespielt hast, ein KI-Start-up zu gründen und das große Geld zu machen. Seit einem Jahr unterstütze ich als Berater junge Start-ups dabei, ans Ziel zu kommen. Das klarste Bild, das ich dabei gewonnen habe: Die meisten Probleme, auf die wir stoßen, haben nicht mehr nur damit zu tun, ob man Code schreiben kann. Sie liegen in der technischen Architektur hinter dem Produkt und in der Realität des Betriebs.
 Weil KI-Werkzeuge und Code heute so leicht zugänglich sind, halten viele das Ganze für eine mühelose Gelegenheit. Die meisten Gründerinnen und Gründer, die ich treffe, haben ihre Idee schon mit einem großen Sprachmodell ausgefeilt, mit ihrem Umfeld diskutiert und kommen mit einem Plan zu mir, von dem sie überzeugt sind, dass er auf dem Papier funktioniert. Dort enden die Probleme aber nicht. Dort fangen sie an.
 1) Überhaupt kein technisches Wissen und die „Vibe Coding“-Illusion
@@ -341,8 +334,7 @@ Published: 2026-10-21
 Modified: 2026-10-21
 
 Warum ist es wichtig, Geschichte zu kennen?
-Baha Erdoğan
-Geschichte
+Baha Erdoğan·21. Okt. 2026·4 Min. Lesezeit
 Wir sind von mehr Informationen umgeben, als wir verarbeiten können. Eine schnelle Suche erklärt dir, zumindest oberflächlich, wie man einen Reifen wechselt, was man zum Abendessen kochen könnte oder was gerade in der Weltpolitik passiert. Aber eine Antwort schnell zu finden, ist nicht dasselbe, wie Wissen gut zu nutzen.
 Man verwechselt leicht, Zugang zu Informationen zu haben und etwas wirklich zu wissen. Der Unterschied ist fein, aber wichtig. Echtes Wissen bleibt im Kopf und prägt deine Entscheidungen, oft ohne dass du es merkst.
 Wenn es darauf ankommt, es schon vorher zu wissen
@@ -373,8 +365,7 @@ Published: 2026-10-21
 Modified: 2026-10-21
 
 Wird künstliche Intelligenz meinen Job übernehmen?
-Baha Erdoğan
-KI
+Baha Erdoğan·21. Okt. 2026·5 Min. Lesezeit
 Wenn ich mich mit Freunden über KI unterhalte, landet das Gespräch früher oder später immer an derselben Stelle. KI kann enorm viel, und ihre Wirkung auf Arbeitsplätze ist nur eine der Veränderungen, die sie bringen wird. Trotzdem ist das die Frage, die ich am häufigsten höre, ob ich nun mitrede oder ein Gespräch nur zufällig mitbekomme.
 Das Thema ist sehr schnell zum Hype geworden. Ich habe lange bevor es ChatGPT gab in internationalen Projekten mit KI-Engineering angefangen und versuche, bei der Sichtweise von damals zu bleiben, ohne mich vom heutigen Hype oder von der heutigen Ablehnung mitreißen zu lassen. Das ist nicht immer leicht, aber so gehe ich an solche Fragen heran. Meine Methode ist einfach: Was lassen Wirtschaftlichkeit und Technik tatsächlich zu? Vielleicht ist das eine Berufskrankheit als Ingenieur.
 Bei jedem Beruf gehen mir sofort zwei Fragen durch den Kopf:
@@ -424,8 +415,7 @@ Published: 2026-10-21
 Modified: 2026-10-21
 
 Wenn KI kein Dienst mehr ist: Notizen eines Ingenieurs zu On-Device-KI
-Baha Erdoğan
-KI
+Baha Erdoğan·21. Okt. 2026·14 Min. Lesezeit
 Vielleicht schauen wir in ein paar Jahren auf diese Zeit zurück und sagen: Da hat alles angefangen. Mit On-Device-Modellen können große Firmen genauso wie Einzelentwickler Produkte bauen, ohne die Datenschutzsorgen, die entstehen, sobald Nutzerdaten auf einen Server wandern.
 Ich sage gleich vorweg: Ganz so weit sind wir meiner Meinung nach noch nicht. Aber ich glaube nicht, dass man falsch liegt, wenn man in den nächsten Jahren eine Welle von Apps für ganz bestimmte Aufgaben erwartet. Was Kosten und dezentrale KI angeht, erleben wir gerade wichtige Tage.
 Je seltener sich On-Device-Modelle etwas ausdenken, desto eher könnte sich KI nicht mehr wie ein „Dienst“ anfühlen, sondern wie gewöhnliche „Software“, die einfach auf deinem Rechner installiert ist. Dieser Gedanke ist mir in den letzten Wochen klarer geworden, während ich mit den neuen kleinen offenen Modellen herumprobiert und die Übersichtsarbeit von Wang und Kollegen zu On-Device-KI gelesen habe. Dieser Beitrag liegt irgendwo dazwischen: ein bisschen Literatur, ein bisschen Notizen aus der Praxis.
@@ -576,8 +566,7 @@ Published: 2026-10-21
 Modified: 2026-10-21
 
 Yapay Zekâ Servis Olmaktan Çıkarken: On-Device AI Üzerine Bir Mühendis Notu
-Baha Erdoğan
-Yapay Zekâ
+Baha Erdoğan·21 Eki 2026·11 dk okuma
 Bugünler, birkaç yıl sonra dönüp baktığımızda "aslında her şey o zaman başlamıştı" diyeceğimiz bir dönüşümün ilk günleri olabilir. On-device modeller sayesinde hem büyük firmalar hem de tek başına uygulama geliştiren biri, kullanıcı verisini bir sunucuya taşımanın getirdiği gizlilik kaygısını yaşamadan ürün geliştirebilir hale geliyor.
 Tam olarak yeterli noktada olduğumuza henüz inanmıyorum, bunu baştan söyleyeyim. Ama spesifik görevler için özelleştirilmiş uygulamaların önümüzdeki dönemde patlama yapmasını beklemek bence hata olmaz. Hem maliyet hem de merkeziyetsiz AI açısından önemli günlerden geçiyoruz.
 On-device modeller daha az saçmaladıkça yapay zekâ bir "servis" olmaktan çıkıp bilgisayarımızda kurulu duran sıradan bir "yazılım" gibi algılanmaya başlayabilir. Bu fikir son haftalarda hem yeni çıkan küçük açık modelleri kurcalarken hem de Wang ve arkadaşlarının on-device AI üzerine hazırladığı kapsamlı derlemeyi okurken kafamda iyice netleşti. Bu yazı o ikisinin arasında bir yerde duruyor: biraz literatür, biraz sahadan not.
@@ -728,8 +717,7 @@ Published: 2026-10-21
 Modified: 2026-10-21
 
 When AI Stops Being a Service: An Engineer's Notes on On-Device AI
-Baha Erdoğan
-AI
+Baha Erdoğan·21 Oct 2026·14 min read
 A few years from now we may look back at this period and say that this is where it all started. With on-device models, a large company and a solo developer alike can build products without the privacy worries that come with sending user data to a server.
 Let me say up front that I don't think we're quite there yet. But I don't think it's wrong to expect a wave of apps built for specific tasks over the next few years. When it comes to cost and to decentralised AI, these are important days.
 Once on-device models stop making things up so often, AI may stop feeling like a "service" and start feeling like ordinary "software" that simply sits installed on your computer. That idea became much clearer to me over the past few weeks, while I was playing with the new small open models and reading the survey on on-device AI by Wang and colleagues. This post sits somewhere between the two: a bit of literature, a bit of notes from the field.
@@ -878,8 +866,7 @@ Published: 2026-10-20
 Modified: 2026-10-21
 
 Why Building an AI Startup Is So Hard: Production Reality
-Baha Erdoğan
-AI
+Baha Erdoğan·20 Oct 2026·7 min read
 Because I don't want you to get hurt…
 AI products and AI startups are everywhere now. I'd even bet that you, reading this, have at least played with the idea of starting an AI company and striking it rich. For the past year I have been helping early-stage startups through consulting work, trying to get them over the line. The clearest thing I've seen from the inside is this: most of the problems we run into are no longer about being able to write code. They are about the engineering architecture behind the product and the operational reality of running it.
 Because AI tools and code have become so easy to get hold of, many people see this as an effortless opportunity. Most founders I meet have already polished their idea with a large language model, talked it over with the people around them, and come to me with a plan they are convinced works on paper. That is not where the problems end. It is where they start.
@@ -919,8 +906,7 @@ Published: 2026-10-20
 Modified: 2026-10-21
 
 Bir Yapay Zekâ Start-up'ı Kurmak Neden Zor?
-Baha Erdoğan
-Yapay Zekâ
+Baha Erdoğan·20 Eki 2026·5 dk okuma
 Yapay zekâ sistemleri ve girişimleri artık her yerde; hatta eminim bunu okuyan senin de bir yapay zekâ girişimi kurup parayı vurmak gibi bir niyetin vardır. Son bir yıldır verdiğim danışmanlıklar vesilesiyle ben de girişimlerin başarıya ulaşması için çaba gösteriyorum. Bu süreçte sahada gördüğüm en net tablo şu: karşılaştığımız sorunların büyük bölümü artık sadece "kod yazabilmek" değil; işin arkasındaki mühendislik mimarisi ve operasyonel gerçeklik.
 Yapay zekâ araçlarına ve koda erişim çok kolaylaştığı için insanlar bunu zahmetsiz bir fırsat olarak görebiliyor. Karşılaştığım insanların büyük bölümü fikrini zaten bir büyük dil modeliyle olgunlaştırmış, çevresiyle tartışmış ve kâğıt üzerinde "yapılabilir" olduğuna inandığı bir planla karşıma geliyor. Fakat sorunlar burada bitmiyor; tam aksine burada başlıyor.
 1) Teknik bilginin HİÇ olmaması ve "vibe coding" yanılgısı
@@ -961,8 +947,7 @@ Published: 2025-08-10
 Modified: 2026-10-21
 
 Die Rolle der künstlichen Intelligenz in Verteidigungstechnologien
-Baha Erdoğan
-KI
+Baha Erdoğan·10. Aug. 2025·4 Min. Lesezeit
 Als Informatikingenieur kann ich mit einiger Überzeugung sagen, dass Verteidigungssysteme zu den robustesten und am sorgfältigsten geschützten Softwareumgebungen überhaupt gehören. Von außen wirken sie mit ihren vielen Verschlüsselungsschichten, abgeschotteten Netzen und streng kontrollierter Hardware nahezu undurchdringlich. Die eigentliche Frage ist, ob sie es wirklich sind, und ob sie es bleiben, sobald künstliche Intelligenz ins Spiel kommt.
 Fangen wir bei den Grundlagen an: Passwörter und Schlüssel
 Technisch gesehen ist ein Passwort nur eine Kombination aus Buchstaben, Ziffern und Symbolen. Angenommen, du wählst ein Passwort aus 3 Zeichen aus einem Vorrat von 17 Zeichen: A, B, C, D, E, 0, 1, 2, 3, 4, 5, *, ?, !, #, % und &. Das ergibt 17 × 17 × 17 = 4.913 Möglichkeiten, die ein Computer in einem Sekundenbruchteil durchprobiert. Das Beispiel ist winzig, zeigt aber das Prinzip: Die Stärke eines Geheimnisses kommt aus seiner Länge und daraus, wie viele verschiedene Zeichen es enthalten kann.
@@ -996,8 +981,7 @@ Published: 2025-08-10
 Modified: 2026-10-21
 
 Was sind KI-Agenten oder Agentic AI?
-Baha Erdoğan
-KI
+Baha Erdoğan·10. Aug. 2025·4 Min. Lesezeit
 Vom Antworten zum Handeln
 Bittest du einen Chatbot, einen Besprechungsraum zu buchen, erklärt er dir, wie man einen Besprechungsraum bucht. Bittest du einen Agenten darum, schaut er in den Kalender, findet einen freien Termin, bucht den Raum und verschickt die Einladung. Genau dieser Unterschied zwischen einem Text über eine Aufgabe und der tatsächlich erledigten Aufgabe ist gemeint, wenn von Agentic AI die Rede ist.
 Das Sprachmodell dahinter kann in beiden Fällen dasselbe sein. Was sich ändert, ist die Software drumherum: eine Schleife, in der das Modell einen Schritt wählt, ihn ausführt, sich das Ergebnis ansieht und neu entscheidet.
@@ -1040,8 +1024,7 @@ Published: 2025-08-10
 Modified: 2026-10-21
 
 Agentic AI im Detail: Technische Strukturen, Planungsmodelle und autonome Orchestrierung
-Baha Erdoğan
-KI
+Baha Erdoğan·10. Aug. 2025·8 Min. Lesezeit
 An einem Agenten ist nichts Magisches. Er besteht aus einem Planer, ein paar Werkzeugen, etwas Gedächtnis und einem Scheduler, und jedes dieser Teile ist ein technisches Problem, über das man nachdenken kann.
 Die ersten beiden Teile dieser Serie haben erklärt, was ein Agent ist und worin er sich von reiner generativer KI unterscheidet. Hier öffne ich die Kiste: Ich gehe die Bausteine eines agentischen Systems durch, die wichtigsten Architekturen, mit denen sie verbunden werden, und die Designentscheidungen, die darüber bestimmen, ob das Ergebnis auch außerhalb einer Demo funktioniert.
 Planung: der Kern jedes Agenten
@@ -1094,8 +1077,7 @@ Published: 2025-08-10
 Modified: 2026-10-21
 
 Agentic AI vs. generative KI: Architektur-Unterschiede und was sie für Chatbots bedeuten
-Baha Erdoğan
-KI
+Baha Erdoğan·10. Aug. 2025·4 Min. Lesezeit
 Der Schritt von generativer KI zu Agentic AI hat weniger mit einem besseren Modell zu tun als mit dem, was man drumherum baut: Zustand, Werkzeuge und eine Schleife, die weiß, wann sie aufhören muss.
 Gleiches Modell, andere Aufgabe
 Die meisten agentischen Systeme laufen auf denselben großen Sprachmodellen wie gewöhnliche generative KI. Der Unterschied steckt nicht in den Gewichten, sondern darin, wie das Modell eingesetzt wird.
@@ -1155,8 +1137,7 @@ Published: 2025-08-10
 Modified: 2026-10-21
 
 Von Netflix bis TikTok: Wie KI weiß, was du magst
-Baha Erdoğan
-Technologie
+Baha Erdoğan·10. Aug. 2025·5 Min. Lesezeit
 Es fühlt sich an wie Magie, ist aber keine
 Du öffnest Netflix, und die erste Reihe ist genau das, worauf du gerade Lust hattest. Zehn Minuten TikTok, und die Videos treffen deinen Humor fast ein bisschen zu gut. Man ist versucht zu glauben, die App kenne dich. Was sie tatsächlich hat, ist eine riesige Aufzeichnung dessen, was Menschen wie du getan haben, und ein System, das darin sehr gut Muster findet.
 Solche Empfehlungssysteme entscheiden, was du auf YouTube, Spotify, Amazon, Instagram und in den meisten Nachrichten-Apps siehst. So funktionieren sie, in einfachen Worten.
@@ -1200,8 +1181,7 @@ Published: 2025-08-10
 Modified: 2026-10-21
 
 Wie man die Geschwindigkeit eines Objekts aus einem Video schätzt, ganz ohne Vorwissen
-Baha Erdoğan
-Technologie
+Baha Erdoğan·10. Aug. 2025·6 Min. Lesezeit
 Hast du dir beim Anschauen eines Videos schon einmal gefragt, wie schnell sich etwas darin bewegt? Ein Auto, das auf der Autobahn beschleunigt, ein Sprinter beim Start, ein Vogel, der durchs Bild fliegt. Ohne kalibrierte Kamera, ohne Objekt bekannter Größe und ohne Referenzmessung klingt es wie aus einem Krimi, aus solchem Material eine Zahl herauszuholen.
 Es ist schwieriger, als es aussieht, aber nicht unmöglich. Moderne Computer Vision kann aus gewöhnlichen Videos erstaunlich brauchbare Geschwindigkeitsschätzungen gewinnen, solange man versteht, woher die fehlende Information kommen muss.
 Das Problem: Geschwindigkeit ohne Lineal
@@ -1266,8 +1246,7 @@ Published: 2025-08-10
 Modified: 2026-10-21
 
 Was ist Machine Learning wirklich?
-Baha Erdoğan
-KI
+Baha Erdoğan·10. Aug. 2025·5 Min. Lesezeit
 Netflix schlägt dir eine Serie vor, dein Postfach fängt Spam ab, ein Auto erkennt ein Stoppschild: In allen drei Fällen ist Machine Learning am Werk. Der Name klingt nach einer Maschine, die so lernt wie wir. Das tut sie nicht, und wenn man versteht, warum, kann man viel besser einschätzen, was solche Systeme können und was nicht.
 Maschinen lernen nicht, sie passen an
 Wenn Menschen lernen, nehmen sie Informationen auf, verknüpfen sie mit ihrem Vorwissen und wenden sie auf Situationen an, die sie noch nie erlebt haben. Ein Machine-Learning-Modell macht etwas viel Engeres. Man zeigt ihm sehr viele Beispiele, und es sucht eine mathematische Funktion, die die Eingaben möglichst oft in die richtigen Ausgaben übersetzt.
@@ -1313,8 +1292,7 @@ Published: 2025-08-10
 Modified: 2026-10-21
 
 Anomalieerkennung im Machine Learning: Ein technischer Überblick
-Baha Erdoğan
-KI
+Baha Erdoğan·10. Aug. 2025·6 Min. Lesezeit
 Einleitung
 Eine Kreditkarte, die das ganze Jahr über in Istanbul benutzt wurde, bezahlt plötzlich innerhalb von zehn Minuten drei Laptops in einem anderen Land. Ein Lager in einem Fabrikmotor beginnt mit einer leicht veränderten Frequenz zu vibrieren. Ein Server, der normalerweise ein paar Megabyte pro Stunde verschickt, sendet auf einmal Gigabytes. Jedes Mal ist das interessante Ereignis das, was nicht zum Rest passt, und es automatisch zu finden, nennt man Anomalieerkennung.
 Eingesetzt wird sie bei der Betrugserkennung, in der IT-Sicherheit, in der Qualitätskontrolle und in der vorausschauenden Wartung. Was sie von gewöhnlicher Klassifikation unterscheidet, ist das Ungleichgewicht: Anomalien sind selten, oft deutlich unter einem Prozent der Daten, und häufig gibt es überhaupt keine gelabelten Beispiele. Das erfordert eigene Methoden. Dieser Überblick stützt sich teilweise auf Andriy Burkovs The Hundred-Page Machine Learning Book.
@@ -1380,8 +1358,7 @@ Published: 2025-08-10
 Modified: 2026-10-21
 
 Arten von Agentic AI und wie du deinen ersten Agenten baust
-Baha Erdoğan
-KI
+Baha Erdoğan·10. Aug. 2025·6 Min. Lesezeit
 Agentische Systeme sind kein Monolith. Sie bestehen aus Bausteinen, und die Art, für die du dich entscheidest, bestimmt, was im Betrieb zuerst kaputtgeht.
 Das ist der letzte Teil der Serie. In den ersten drei ging es darum, was Agenten sind, wie sie sich von generativer KI unterscheiden und wie sie im Inneren funktionieren. Dieser Teil ist praktisch: Welche Arten von Agenten gibt es, wofür taugt jede, wo scheitert sie typischerweise, und wie gehst du beim Bau deines ersten Agenten vor?
 Fünf Arten von Agenten
@@ -1461,8 +1438,7 @@ Published: 2025-08-10
 Modified: 2026-10-21
 
 Warum Exporte mit hohem Wert pro Kilogramm der Schlüssel zum Wohlstand sind
-Baha Erdoğan
-Wirtschaft
+Baha Erdoğan·10. Aug. 2025·6 Min. Lesezeit
 In den letzten Jahren bin ich fast besessen von einer einzigen Zahl: dem Exporterlös pro Kilogramm. Nicht nur als Wirtschaftsstatistik, sondern als tieferer Hinweis darauf, wie gut es einem Land wirklich geht. Es geht nicht bloß darum, Arbeitnehmern und Unternehmern mehr Geld in die Tasche zu stecken. Wenn ein Land den Stückwert seiner Exporte erhöht, also Waren mit mehr Wertschöpfung herstellt und verkauft, breiten sich die Folgen in Wirtschaft, Gesellschaft und sogar Umwelt aus.
 Ich erkläre das an einem bewusst alltäglichen Beispiel: Käse.
 Was man eigentlich verkauft, wenn man Käse verkauft
@@ -1503,8 +1479,7 @@ Published: 2025-08-09
 Modified: 2026-10-21
 
 Yapay Zekâ İşimi Elimden Alacak mı?
-Baha Erdoğan
-Yapay Zekâ
+Baha Erdoğan·9 Ağu 2025·4 dk okuma
 Arkadaşlarımla konuşurken konunun ister istemez buraya geldiğini fark ettim. Yapay zekânın kullanım alanları ve gelişme kabiliyeti çok geniş; hayatımıza getireceği değişikliklerden yalnızca biri bu olmasına rağmen, sohbetlerde ya da başkalarının konuşmalarına kulak misafiri olduğumda en çok karşılaştığım soru hep aynı.
 Bu mesele çok hızlı bir şekilde hype'a dönüştü. Ben ChatGPT ortada yokken uluslararası projelerde yapay zekâ mühendisliğine başlamış biri olarak, bugünün abartılarına ya da yermelerine kapılmadan o günkü vizyonumla ilerlemeye çalışıyorum. Bazen zor oluyor ama bu tür sorulara böyle yaklaşıyorum. Ana tekniğim şu: "Bu işin ekonomisi ve tekniği neye izin veriyor?" Belki de mühendislikten kalma bir meslek hastalığı.
 Herhangi bir iş için kafamda önce şu iki soru dönmeye başlar:
@@ -1554,8 +1529,7 @@ Published: 2025-08-09
 Modified: 2026-10-21
 
 Will Artificial Intelligence Replace My Job?
-Baha Erdoğan
-AI
+Baha Erdoğan·9 Aug 2025·5 min read
 Whenever I talk about AI with friends, the conversation drifts to the same place sooner or later. AI can do a huge range of things, and its effect on jobs is only one of the changes it will bring, yet this is the question I hear most, whether I'm part of the conversation or just overhearing one.
 The topic turned into hype very quickly. I started working in AI engineering on international projects long before ChatGPT existed, and I try to stick to the view I had back then, without getting carried away by today's hype or today's backlash. That isn't always easy, but it's how I approach questions like this one. My method is simple: what do the economics and the technology actually allow? Maybe that's an occupational hazard of being an engineer.
 For any job, two questions start running through my head:
@@ -1603,8 +1577,7 @@ Published: 2025-07-29
 Modified: 2026-10-21
 
 Types of Agentic AI and How to Build Your First Agent
-Baha Erdoğan
-AI
+Baha Erdoğan·29 Jul 2025·6 min read
 Agentic systems aren't one big thing. They are built from parts, and the type you choose decides what breaks first in production.
 This is the last part of the series. The first three covered what agents are, how they differ from generative AI and how they work on the inside. This one is practical: what kinds of agents exist, what each is good for, where each tends to fail, and how to go about building your first one.
 Five types of agents
@@ -1682,8 +1655,7 @@ Published: 2025-07-29
 Modified: 2026-10-21
 
 Agentic AI Türleri ve İlk Ajanınızı Nasıl Kurarsınız
-Baha Erdoğan
-Yapay Zekâ
+Baha Erdoğan·29 Tem 2025·6 dk okuma
 Agentic sistemler tek parça değil. Parçalardan kuruluyorlar ve seçtiğiniz tür, üretimde ilk neyin bozulacağını belirliyor.
 Serinin son bölümüne geldik. İlk üç bölümde ajanların ne olduğunu, üretken yapay zekâdan nasıl ayrıldıklarını ve içeride nasıl çalıştıklarını anlattım. Bu bölüm pratik: hangi tür ajanlar var, her biri neye yarıyor, genellikle nerede tökezliyor ve ilk ajanınızı kurmaya nasıl başlamalısınız?
 Beş tür ajan
@@ -1763,8 +1735,7 @@ Published: 2025-07-27
 Modified: 2026-10-21
 
 What Are AI Agents or Agentic AI?
-Baha Erdoğan
-AI
+Baha Erdoğan·27 Jul 2025·4 min read
 From answering to doing
 Ask a chatbot to book a meeting room and it will tell you how to book a meeting room. Ask an agent and it will check the calendar, find a free slot, make the booking and send the invite. That gap, between producing text about a task and actually carrying it out, is what people mean when they talk about agentic AI.
 The language model underneath can be exactly the same in both cases. What changes is the software built around it: a loop that lets the model decide on a step, take it, look at the result and decide again.
@@ -1805,8 +1776,7 @@ Published: 2025-07-27
 Modified: 2026-10-21
 
 Yapay Zekâ Ajanları (Agentic AI) Nedir?
-Baha Erdoğan
-Yapay Zekâ
+Baha Erdoğan·27 Tem 2025·4 dk okuma
 Cevap vermekten iş yapmaya
 Bir sohbet botundan toplantı odası ayırtmasını isterseniz size toplantı odasının nasıl ayırtılacağını anlatır. Aynı şeyi bir ajandan isterseniz takvime bakar, boş bir saat bulur, odayı ayırtır ve davetleri gönderir. Bir iş hakkında metin üretmekle o işi gerçekten yapmak arasındaki bu fark, "agentic AI" denince kastedilen şeyin ta kendisi.
 İki durumda da arkadaki dil modeli aynı olabilir. Değişen, modelin etrafına kurulan yazılım: modelin bir adıma karar vermesine, o adımı atmasına, sonuca bakmasına ve yeniden karar vermesine izin veren bir döngü.
@@ -1849,8 +1819,7 @@ Published: 2025-07-27
 Modified: 2026-10-21
 
 Agentic AI in Depth: Technical Structures, Planning Models, and Autonomous Orchestration
-Baha Erdoğan
-AI
+Baha Erdoğan·27 Jul 2025·8 min read
 There is nothing magical about an agent. It is a planner, a set of tools, some memory and a scheduler, and each of those is an engineering problem you can reason about.
 The first two parts of this series covered what an agent is and how it differs from plain generative AI. This one opens the box. I'll go through the parts an agentic system is made of, the main architectures used to wire them together, and the design choices that decide whether the result works outside a demo.
 Planning: the core of every agent
@@ -1901,8 +1870,7 @@ Published: 2025-07-27
 Modified: 2026-10-21
 
 Agentic AI Derinlemesine: Teknik Yapılar, Planlama Modelleri ve Otonom Orkestrasyon
-Baha Erdoğan
-Yapay Zekâ
+Baha Erdoğan·27 Tem 2025·7 dk okuma
 Ajanın büyülü bir yanı yok. Bir planlayıcı, bir araç seti, biraz bellek ve bir zamanlayıcıdan ibaret; her biri de üzerine düşünülebilecek bir mühendislik problemi.
 Serinin ilk iki bölümünde ajanın ne olduğunu ve sıradan üretken yapay zekâdan nasıl ayrıldığını anlattım. Bu bölümde kutunun içini açıyorum: agentic bir sistemi oluşturan parçalar, bu parçaları birbirine bağlamak için kullanılan başlıca mimariler ve sonucun bir demonun dışında da çalışıp çalışmayacağını belirleyen tasarım kararları.
 Planlama: her ajanın çekirdeği
@@ -1955,8 +1923,7 @@ Published: 2025-07-27
 Modified: 2026-10-21
 
 Agentic AI vs Generative AI: Architectural Differences and Chatbot Impact
-Baha Erdoğan
-AI
+Baha Erdoğan·27 Jul 2025·4 min read
 Going from generative to agentic AI is less about a better model and more about what you build around it: state, tools, and a loop that knows when to stop.
 Same model, different job
 Most agentic systems run on the same large language models that power ordinary generative AI. The difference isn't in the weights. It's in how the model is used.
@@ -2014,8 +1981,7 @@ Published: 2025-07-27
 Modified: 2026-10-21
 
 Agentic AI ve Üretken Yapay Zekâ: Mimari Farklar ve Sohbet Botlarına Etkisi
-Baha Erdoğan
-Yapay Zekâ
+Baha Erdoğan·27 Tem 2025·4 dk okuma
 Üretken yapay zekâdan agentic AI'ye geçiş daha iyi bir modelden çok, modelin etrafına ne kurduğunuzla ilgili: durum bilgisi, araçlar ve ne zaman duracağını bilen bir döngü.
 Aynı model, farklı iş
 Agentic sistemlerin çoğu, sıradan üretken yapay zekâyı çalıştıran büyük dil modellerinin aynısıyla çalışır. Fark modelin ağırlıklarında değil, modelin nasıl kullanıldığında.
@@ -2075,8 +2041,7 @@ Published: 2025-05-13
 Modified: 2026-10-21
 
 From Prediction to Impact: What Artificial Intelligence Actually Means for You
-Baha Erdoğan
-AI
+Baha Erdoğan·13 May 2025·5 min read
 You don't need to understand AI for it to affect you. Understanding it just helps you notice when it does.
 Open a map app and the arrival time you see is a prediction. Scroll through a feed and the order of the posts is a prediction about what will hold your attention. Pay by card and, within a fraction of a second, a model has estimated how likely the payment is to be fraud. Most of the AI around you isn't a chatbot. It is a steady stream of small predictions made in the background, and together they decide a large part of how the digital world treats you.
 From rules to predictions
@@ -2127,8 +2092,7 @@ Published: 2025-05-13
 Modified: 2026-10-21
 
 Tahminden Etkiye: Yapay Zekâ Sizin İçin Ne İfade Ediyor?
-Baha Erdoğan
-Yapay Zekâ
+Baha Erdoğan·13 May 2025·4 dk okuma
 Yapay zekânın sizi etkilemesi için onu anlamanız gerekmiyor. Anlamak yalnızca ne zaman etkilediğini fark etmenizi sağlıyor.
 Bir harita uygulaması açtığınızda gördüğünüz varış saati bir tahmin. Bir akışta gezinirken gönderilerin sırası, dikkatinizi neyin tutacağına dair bir tahmin. Kartla ödeme yaptığınızda, saniyenin çok küçük bir kesrinde bir model bu ödemenin dolandırıcılık olma ihtimalini hesaplamış oluyor. Etrafınızdaki yapay zekânın çoğu bir sohbet botu değil. Arka planda durmadan yapılan küçük tahminlerden oluşan bir akış ve bunlar bir araya gelince dijital dünyanın size nasıl davrandığının büyük bölümünü belirliyor.
 Kurallardan tahminlere
@@ -2181,8 +2145,7 @@ Published: 2025-03-23
 Modified: 2026-10-21
 
 Makine Öğrenimi Gerçekte Nedir?
-Baha Erdoğan
-Yapay Zekâ
+Baha Erdoğan·23 Mar 2025·5 dk okuma
 Netflix'in size dizi önermesi, e-posta kutunuzun spam'i yakalaması, bir otomobilin dur tabelasını tanıması: üçü de iş başındaki makine öğrenimi. İsmi, bizim gibi öğrenen bir makineyi çağrıştırıyor. Öyle değil ve nedenini gördüğünüzde bu sistemlerin neyi yapıp neyi yapamayacağını değerlendirmek çok daha kolaylaşıyor.
 Makineler öğrenmez, uydurur
 İnsanlar öğrenirken bilgiyi alır, zaten bildikleriyle ilişkilendirir ve hiç görmedikleri durumlara uygular. Bir makine öğrenimi modeli çok daha dar bir şey yapar. Ona çok sayıda örnek gösterilir; o da girdileri olabildiğince sık doğru çıktılara dönüştüren matematiksel bir fonksiyon arar.
@@ -2228,8 +2191,7 @@ Published: 2024-07-25
 Modified: 2026-10-21
 
 The Role of Artificial Intelligence in Defense Technologies
-Baha Erdoğan
-AI
+Baha Erdoğan·25 Jul 2024·4 min read
 As a computer engineer, I can say with some confidence that defense systems are among the most robust and carefully protected software anywhere. From the outside, with layer upon layer of encryption, isolated networks and tightly controlled hardware, they look close to impenetrable. The real question is whether they are, and whether they will stay that way once artificial intelligence enters the picture.
 Start with the basics: passwords and keys
 Technically, a password is just a combination of letters, digits and symbols. Suppose you choose a 3-character password from a set of 17 characters: A, B, C, D, E, 0, 1, 2, 3, 4, 5, *, ?, !, #, % and &. That gives 17 × 17 × 17 = 4,913 possibilities, which a computer can try in a fraction of a second. The example is tiny, but it shows the principle: the strength of a secret comes from its length and from how many different characters it can contain.
@@ -2261,8 +2223,7 @@ Published: 2024-07-25
 Modified: 2026-10-21
 
 Savunma Teknolojilerinde Yapay Zekânın Rolü
-Baha Erdoğan
-Yapay Zekâ
+Baha Erdoğan·25 Tem 2024·4 dk okuma
 Bir bilgisayar mühendisi olarak şunu rahatlıkla söyleyebilirim: savunma sistemleri, yazılım dünyasının en sağlam ve en sıkı korunan yapıları arasında. Katman katman şifreleme, dış dünyadan yalıtılmış ağlar ve sıkı denetlenen donanımlarla dışarıdan bakınca neredeyse aşılmaz görünürler. Asıl soru şu: Gerçekten öyleler mi ve yapay zekâ işin içine girdiğinde öyle kalacaklar mı?
 Temelden başlayalım: parolalar ve anahtarlar
 Teknik olarak parola, harf, rakam ve sembollerden oluşan bir bileşimden ibarettir. 17 karakterlik bir kümeden 3 karakterlik bir parola seçtiğinizi düşünün: A, B, C, D, E, 0, 1, 2, 3, 4, 5, *, ?, !, #, % ve &. Bu 17 × 17 × 17 = 4.913 olasılık eder ve bir bilgisayar hepsini saniyenin çok küçük bir kesrinde dener. Örnek çok küçük, ama ilkeyi gösteriyor: bir sırrın gücü uzunluğundan ve içerebileceği farklı karakter sayısından gelir.
@@ -2296,8 +2257,7 @@ Published: 2024-07-25
 Modified: 2026-10-21
 
 The Ergenekon Epic
-Baha Erdoğan
-History
+Baha Erdoğan·25 Jul 2024·5 min read
 I should say first that I am not a Turkologist. I wrote this because I kept struggling to find a good, readable source in English when non-Turkish friends asked me about Ergenekon. What follows is the story as it is usually told in Turkey, with a short note at the end on where it comes from.
 Defeat
 For many years a bitter war raged between the Turks and the Tatars. The Turks, known for their courage and their skill in war, won battle after battle. As the old telling puts it, "there was no land in the Turkish realm where a Turkish arrow did not fly, where Turkish strength did not reach, and where the people did not bow to the Turks." The Turks were led by İl Han, the Tatars by Sevinç Han.
@@ -2330,8 +2290,7 @@ Published: 2024-07-25
 Modified: 2026-10-21
 
 Ergenekon Destanı
-Baha Erdoğan
-Tarih
+Baha Erdoğan·25 Tem 2024·4 dk okuma
 Öncelikle bir Türkolog olmadığımı belirtmeliyim. Türkçe bilmeyen dostlarım Ergenekon'u sorduğunda onlara okunaklı bir kaynak göstermekte hep zorlandım; bu metni de o ihtiyaçtan yazdım. Aşağıda destanı Türkiye'de genellikle anlatıldığı hâliyle aktarıyorum, sonunda da nereden geldiğine dair kısa bir not var.
 Yenilgi
 Uzun yıllar boyunca Türkler ile Tatarlar arasında çetin bir savaş sürdü. Cesaretleri ve savaş ustalıklarıyla tanınan Türkler muharebe üstüne muharebe kazandı. Eski anlatımın deyişiyle "Türk ülkesinde Türk okunun uçmadığı, Türk gücünün erişmediği, halkın baş eğmediği yer yoktu." Türklerin başında İl Han, Tatarların başında ise Sevinç Han vardı.
@@ -2366,8 +2325,7 @@ Published: 2024-07-25
 Modified: 2026-10-21
 
 Mac Keyboard Shortcuts
-Baha Erdoğan
-Technology
+Baha Erdoğan·25 Jul 2024·5 min read
 Moving from Windows to macOS is mostly painless, until your fingers reach for Ctrl and nothing happens. I put this list together to make that transition quicker. It isn't every shortcut macOS has, just the ones that save the most time day to day. If you spot a mistake, send me an email and I'll fix it.
 First, the keys
 Most Windows shortcuts carry over if you swap one key: where Windows uses Ctrl, the Mac uses ⌘ Command. The Windows Alt key corresponds to ⌥ Option. The Mac also has a separate ⌃ Control key, which is used much less often, mainly in Terminal and for a few system functions.
@@ -2455,8 +2413,7 @@ Published: 2024-07-25
 Modified: 2026-10-21
 
 Mac Klavye Kısayolları
-Baha Erdoğan
-Teknoloji
+Baha Erdoğan·25 Tem 2024·4 dk okuma
 Windows'tan macOS'a geçmek çoğunlukla zahmetsizdir; ta ki parmaklarınız Ctrl tuşuna uzanıp hiçbir şey olmayana kadar. Bu listeyi o geçişi hızlandırmak için hazırladım. macOS'taki her kısayol burada değil; yalnızca gündelik işlerde en çok zaman kazandıranlar var. Bir hata görürseniz bana e-posta atın, düzelteyim.
 Önce tuşlar
 Windows kısayollarının çoğu tek bir tuşu değiştirince Mac'te de çalışır: Windows'ta Ctrl kullanılan yerde Mac'te ⌘ Command kullanılır. Windows'taki Alt tuşunun karşılığı ⌥ Option'dır. Mac'te ayrıca ayrı bir ⌃ Control tuşu var; çok daha az kullanılır, çoğunlukla Terminal'de ve birkaç sistem işlevinde.
@@ -2546,8 +2503,7 @@ Published: 2024-07-25
 Modified: 2026-10-21
 
 The Oğuz Kağan Epic
-Baha Erdoğan
-History
+Baha Erdoğan·25 Jul 2024·5 min read
 The Oğuz Kağan epic is one of the founding stories of the Turkic world. Its best-known version survives in a single manuscript written in the Uyghur script, now kept at the National Library of France in Paris. What follows is my own retelling of that story in plain English, for friends who don't read Turkish.
 A child unlike any other
 One day Ay Kağan gave birth to a son. His face was blue, his mouth fiery red, his eyes reddish and his hair and eyebrows black; he was more beautiful than the fairest spirits. The boy drank his mother's first milk only once and would drink no more. He asked instead for raw meat, food and wine, and he began to speak.
@@ -2578,8 +2534,7 @@ Published: 2024-07-25
 Modified: 2026-10-21
 
 Oğuz Kağan Destanı
-Baha Erdoğan
-Tarih
+Baha Erdoğan·25 Tem 2024·4 dk okuma
 Oğuz Kağan Destanı, Türk dünyasının kurucu hikâyelerinden biri. En bilinen anlatımı, Uygur harfleriyle yazılmış ve bugün Paris'teki Fransa Millî Kütüphanesi'nde saklanan tek bir yazmada günümüze ulaştı. Aşağıdaki metin, o anlatımı sade bir dille benim yeniden aktarışım.
 Benzersiz bir çocuk
 Bir gün Ay Kağan'ın gözü parladı ve bir erkek çocuk doğurdu. Çocuğun yüzü gök renkliydi, ağzı ateş gibi kırmızı, gözleri ela, saçları ve kaşları karaydı; perilerden de güzeldi. Bu çocuk anasının göğsünden ilk sütü bir kez emdi ve bir daha emmedi. Bunun yerine çiğ et, aş ve şarap istedi ve dile gelmeye başladı.
@@ -2612,8 +2567,7 @@ Published: 2024-06-11
 Modified: 2026-10-21
 
 From Netflix to TikTok: How AI Knows What You Like
-Baha Erdoğan
-Technology
+Baha Erdoğan·11 Jun 2024·5 min read
 It feels like magic, but it isn't
 You open Netflix and the first row is exactly what you were in the mood for. Ten minutes on TikTok and the videos match your sense of humour a little too well. It's tempting to think the app knows you. What it actually has is a very large record of what people like you did, and a system that is good at finding patterns in it.
 These recommendation systems decide what you see on YouTube, Spotify, Amazon, Instagram and most news apps. Here is how they work, in plain language.
@@ -2655,8 +2609,7 @@ Published: 2024-06-11
 Modified: 2026-10-21
 
 Netflix'ten TikTok'a: Yapay Zekâ Neyi Sevdiğinizi Nasıl Biliyor?
-Baha Erdoğan
-Teknoloji
+Baha Erdoğan·11 Haz 2024·5 dk okuma
 Sihir gibi geliyor, ama değil
 Netflix'i açıyorsunuz ve ilk sıradaki içerik tam da o an canınızın istediği şey. TikTok'ta on dakika geçiriyorsunuz ve videolar mizah anlayışınıza biraz fazla iyi uyuyor. Uygulamanın sizi tanıdığını düşünmek cazip. Aslında elinde olan şey, sizin gibi insanların neler yaptığına dair devasa bir kayıt ve bu kayıttaki örüntüleri bulmakta çok başarılı bir sistem.
 YouTube, Spotify, Amazon, Instagram ve çoğu haber uygulamasında ne göreceğinize bu öneri sistemleri karar veriyor. Nasıl çalıştıklarını sade bir dille anlatayım.
@@ -2700,8 +2653,7 @@ Published: 2024-06-11
 Modified: 2026-10-21
 
 Are AI Models Making Us Earn Money We Don't Deserve?
-Baha Erdoğan
-Finance
+Baha Erdoğan·11 Jun 2024·3 min read
 AI is changing how work gets done, and it is unsettling people who have spent years believing that hard work and fair pay belong together. When a task that used to take an afternoon now takes ten minutes with an AI tool, a quiet question follows: am I still earning the money I'm paid?
 A double-edged sword
 As a computer engineer, I read and work with a lot of AI-related material. Most of the discussion is about what the models can do, where their limits are, how to integrate them and what data they learn from. A large part of the rest is fear: will AI take our jobs? What gets lost in both conversations is something that has always been true of people. We adapt, and we shape our tools as much as they shape us.
@@ -2727,8 +2679,7 @@ Published: 2024-06-11
 Modified: 2026-10-21
 
 Yapay Zekâ Modelleri Bize Hak Etmediğimiz Parayı mı Kazandırıyor?
-Baha Erdoğan
-Ekonomi
+Baha Erdoğan·11 Haz 2024·3 dk okuma
 Yapay zekâ işlerin yapılış biçimini değiştiriyor ve yıllardır "çok çalışmak hak edilmiş ücret demektir" diye inanan insanları tedirgin ediyor. Eskiden bir öğleden sonrayı alan bir iş, bir yapay zekâ aracıyla on dakikada bitince sessiz bir soru beliriyor: Aldığım parayı hâlâ hak ediyor muyum?
 İki ucu keskin bir kılıç
 Bir bilgisayar mühendisi olarak yapay zekâyla ilgili pek çok içeriği okuyor ve bunlarla çalışıyorum. Tartışmaların çoğu modellerin neler yapabildiği, sınırlarının nerede olduğu, nasıl entegre edilecekleri ve hangi verilerden öğrendikleri üzerine. Geri kalanın büyük kısmını ise korku kaplıyor: Yapay zekâ işlerimizi elimizden alacak mı? Her iki tartışmada da gözden kaçan bir şey var: İnsan her zaman uyum sağlamıştır ve araçlarını, araçlarının onu şekillendirdiği kadar o da şekillendirir.
@@ -2756,8 +2707,7 @@ Published: 2024-06-11
 Modified: 2026-10-21
 
 How to Estimate Object Speed from Video without Prior Information
-Baha Erdoğan
-Technology
+Baha Erdoğan·11 Jun 2024·6 min read
 Have you ever watched a video and wondered how fast something in it was moving? A car accelerating on the motorway, a sprinter coming out of the blocks, a bird crossing the frame. With no calibrated camera, no object of known size and no reference measurement, getting a number out of that footage sounds like something from a crime drama.
 It is harder than it looks, but it isn't impossible. Modern computer vision can get surprisingly reasonable speed estimates out of ordinary video, as long as you understand where the missing information has to come from.
 The problem: speed without a ruler
@@ -2820,8 +2770,7 @@ Published: 2024-06-11
 Modified: 2026-10-21
 
 Ön Bilgi Olmadan Videodan Nesne Hızı Nasıl Tahmin Edilir?
-Baha Erdoğan
-Teknoloji
+Baha Erdoğan·11 Haz 2024·5 dk okuma
 Bir videoya bakıp "Bu şey ne kadar hızlı gidiyor?" diye düşündüğünüz oldu mu? Otoyolda hızlanan bir araba, startı alan bir sprinter, kadrajı geçen bir kuş. Kalibre edilmiş bir kamera, boyutu bilinen bir nesne ya da referans bir ölçüm yokken o görüntüden bir sayı çıkarmak, bir polisiye dizisinden fırlamış gibi geliyor.
 Göründüğünden zor, ama imkânsız değil. Modern bilgisayarlı görü, eksik bilginin nereden gelmesi gerektiğini anladığınız sürece sıradan videolardan şaşırtıcı derecede makul hız tahminleri çıkarabiliyor.
 Sorun: cetvelsiz hız ölçmek
@@ -2886,8 +2835,7 @@ Published: 2024-06-11
 Modified: 2026-10-21
 
 What's Machine Learning, Really?
-Baha Erdoğan
-AI
+Baha Erdoğan·11 Jun 2024·5 min read
 Netflix recommending a show, your inbox catching spam, a car recognising a stop sign: all three are machine learning at work. The name suggests a machine that learns the way we do. It doesn't, and once you see why, it becomes much easier to judge what these systems can and can't do.
 Machines don't learn, they fit
 When people learn, they take in information, connect it to what they already know and apply it to situations they have never seen. A machine learning model does something much narrower. It is shown a large number of examples and searches for a mathematical function that turns the inputs into the right outputs as often as possible.
@@ -2931,8 +2879,7 @@ Published: 2024-06-11
 Modified: 2026-10-21
 
 Anomaly Detection in Machine Learning: A Technical Overview
-Baha Erdoğan
-AI
+Baha Erdoğan·11 Jun 2024·6 min read
 Introduction
 A card that has been used in Istanbul all year suddenly pays for three laptops in another country within ten minutes. A bearing in a factory motor starts vibrating at a slightly different frequency. A server that normally sends a few megabytes an hour starts sending gigabytes. In each case the interesting event is the one that doesn't look like the rest, and finding it automatically is called anomaly detection.
 It is used in fraud detection, cybersecurity, quality control and predictive maintenance. What sets it apart from ordinary classification is imbalance: anomalies are rare, often well under one percent of the data, and frequently there are no labelled examples of them at all. That calls for its own set of methods. This overview draws partly on Andriy Burkov's The Hundred-Page Machine Learning Book.
@@ -2996,8 +2943,7 @@ Published: 2024-06-11
 Modified: 2026-10-21
 
 Makine Öğreniminde Anomali Tespiti: Teknik Bir Genel Bakış
-Baha Erdoğan
-Yapay Zekâ
+Baha Erdoğan·11 Haz 2024·5 dk okuma
 Giriş
 Bütün yıl İstanbul'da kullanılan bir kredi kartıyla birden on dakika içinde başka bir ülkede üç dizüstü bilgisayar alınıyor. Bir fabrikadaki motorun rulmanı biraz farklı bir frekansta titreşmeye başlıyor. Normalde saatte birkaç megabayt veri gönderen bir sunucu gigabaytlarca veri göndermeye başlıyor. Her durumda önemli olan, diğerlerine benzemeyen olay. Bunu otomatik olarak bulmaya anomali tespiti deniyor.
 Sahtecilik tespitinde, siber güvenlikte, kalite kontrolde ve kestirimci bakımda kullanılıyor. Onu sıradan sınıflandırmadan ayıran şey dengesizlik: anomaliler nadirdir, çoğu zaman verinin yüzde birinden bile azdır ve sık sık hiç etiketli örnekleri bulunmaz. Bu da kendine özgü yöntemler gerektiriyor. Bu genel bakış kısmen Andriy Burkov'un The Hundred-Page Machine Learning Book kitabına dayanıyor.
@@ -3063,8 +3009,7 @@ Published: 2024-06-11
 Modified: 2026-10-21
 
 One of the Precious Metals: Data
-Baha Erdoğan
-Technology
+Baha Erdoğan·11 Jun 2024·5 min read
 Buy a television today and the specification sheet will tell you about the panel, the refresh rate and the processor. What it probably won't mention is that many smart TVs can recognise what is on the screen and report it back. In 2017 the US manufacturer Vizio agreed to pay 2.2 million dollars to settle charges that it had collected viewing data from millions of sets without their owners' consent. For a manufacturer, knowing what people watch, for how long and when they switch off can be worth more than the margin on the hardware.
 The same trade sits underneath most of the technology we use. The phone, the car, the fitness watch and the smart speaker are all very good at what they do, and nearly all of them also produce a steady stream of data about the person using them. That stream is what this post is about.
 Why data has become so valuable
@@ -3096,8 +3041,7 @@ Published: 2024-06-11
 Modified: 2026-10-21
 
 Kıymetli Madenlerden Biri: Veri
-Baha Erdoğan
-Teknoloji
+Baha Erdoğan·11 Haz 2024·4 dk okuma
 Bugün bir televizyon aldığınızda teknik özellikler listesi size panelden, yenileme hızından ve işlemciden bahseder. Muhtemelen bahsetmediği şey, pek çok akıllı televizyonun ekranda ne olduğunu tanıyıp bunu geri raporlayabilmesidir. 2017'de ABD'li üretici Vizio, milyonlarca televizyondan sahiplerinin rızası olmadan izleme verisi topladığı suçlamalarını kapatmak için 2,2 milyon dolar ödemeyi kabul etti. Bir üretici için insanların ne izlediğini, ne kadar izlediğini ve ne zaman kapattığını bilmek, donanımdan elde ettiği kârdan daha değerli olabiliyor.
 Aynı alışveriş kullandığımız teknolojinin çoğunun altında yatıyor. Telefon, otomobil, akıllı saat ve akıllı hoparlör yaptıkları işte çok başarılı; neredeyse hepsi aynı zamanda onları kullanan kişi hakkında kesintisiz bir veri akışı da üretiyor. Bu yazı o akış hakkında.
 Veri neden bu kadar değerli hâle geldi?
@@ -3131,8 +3075,7 @@ Published: 2024-06-11
 Modified: 2026-10-21
 
 Why High Value-Per-Kilogram Exports Are the Key to National Prosperity
-Baha Erdoğan
-Finance
+Baha Erdoğan·11 Jun 2024·6 min read
 In recent years I've become a little obsessed with one number: export revenue per kilogram. Not just as an economic statistic, but as a deeper indicator of how well a country is doing. It isn't only about putting more money in the pockets of workers and business owners. When a country raises the unit value of what it exports, by making and selling goods with more value added, the effects spread through its economy, its society and even its environment.
 Let me explain with a deliberately ordinary example: cheese.
 What you really sell when you sell cheese
@@ -3171,8 +3114,7 @@ Published: 2024-06-11
 Modified: 2026-10-21
 
 İhracatta Kilogram Başına Değer Neden Refahın Anahtarıdır?
-Baha Erdoğan
-Ekonomi
+Baha Erdoğan·11 Haz 2024·6 dk okuma
 Son yıllarda tek bir sayıya neredeyse takıntılı hâle geldim: ihracatın kilogram başına geliri. Sadece ekonomik bir istatistik olarak değil, bir ülkenin gerçekte ne kadar iyi durumda olduğunu gösteren daha derin bir gösterge olarak. Mesele yalnızca işçilerin ve işverenlerin cebine daha fazla para girmesi değil. Bir ülke ihraç ettiği ürünlerin birim değerini, yani daha yüksek katma değerli mallar üretip satarak kilogram başına kazancını artırdığında, bunun etkisi ekonomiye, topluma, hatta çevreye yayılır.
 Bunu bilerek sıradan seçtiğim bir örnekle anlatayım: peynir.
 Peynir satarken aslında ne satıyorsunuz?
@@ -3213,8 +3155,7 @@ Published: 2024-06-11
 Modified: 2026-10-21
 
 Why Is Knowing History Important?
-Baha Erdoğan
-History
+Baha Erdoğan·11 Jun 2024·4 min read
 We are surrounded by more information than we know what to do with. A quick search will teach you, at least on the surface, how to change a tyre, what to cook for dinner or what is happening in world politics. But finding an answer quickly isn't the same as using knowledge well.
 It's easy to confuse having access to information with actually knowing something. The difference is subtle but important. Real knowledge stays with you, and it shapes your decisions, often without you noticing.
 When knowing in advance makes the difference
@@ -3243,8 +3184,7 @@ Published: 2024-06-11
 Modified: 2026-10-21
 
 Tarih Bilmek Neden Önemli?
-Baha Erdoğan
-Tarih
+Baha Erdoğan·11 Haz 2024·3 dk okuma
 Bugünlerde ne yapacağımızı bilemediğimiz kadar çok bilgiyle çevriliyiz. Hızlı bir arama, en azından yüzeysel olarak, lastik değiştirmeyi, akşam yemeğine ne pişireceğinizi ya da dünya siyasetinde neler olup bittiğini öğretebilir. Ama bir cevabı hızla bulmak, bilgiyi iyi kullanmakla aynı şey değil.
 Bilgiye erişebilmekle bir şeyi gerçekten bilmek kolayca birbirine karıştırılıyor. Aradaki fark ince ama önemli. Gerçek bilgi zihninizde kalır ve kararlarınızı, çoğu zaman siz farkına bile varmadan, şekillendirir.
 Önceden bilmenin fark yarattığı anlar

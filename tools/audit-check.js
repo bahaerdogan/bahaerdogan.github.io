@@ -116,16 +116,8 @@ const CHECKS = [
     }, true],
 
   // --- Blog data layer (added after the blog rebuild) ---
-  ['Blog', 'Blog statistics are derived, not the hardcoded zeros they used to be',
-    () => {
-      const h = read('BlogPosts.html');
-      const n = (id) => {
-        const m = h.match(new RegExp('id="' + id + '"[^>]*>([0-9]+)<'));
-        return m ? Number(m[1]) : -1;
-      };
-      const total = n('totalPosts');
-      return total > 0 && total === n('aiPosts') + n('techPosts') + n('historyPosts') + financeCount();
-    }, true],
+  ['Blog', 'Blog index carries no decorative post-count strip',
+    () => !/class="stats-container"/.test(read('BlogPosts.html')), true],
   ['Blog2', 'Every rendered card has an image with intrinsic dimensions and srcset',
     () => count((s) => {
       const cards = s.match(/<img[^>]*class="post-(card|featured)__img"[^>]*>/g) || [];
@@ -161,9 +153,9 @@ const CHECKS = [
     () => /prefers-color-scheme:\s*dark/.test(read('css/style.min.css'))
       // clean-css strips attribute-selector quotes, so match either form.
       && /\[data-theme=["']?dark["']?\]/.test(read('css/style.min.css')), true],
-  ['Font', 'Inter is self-hosted and preloaded, not fetched from a CDN',
-    () => exists('lib/fonts/inter-latin-wght.woff2')
-      && count((s) => !/rel="preload"[^>]*inter-latin-wght|inter-latin-wght[^>]*rel="preload"/.test(s)) === 0, true],
+  ['Font', 'Source Serif 4 is self-hosted and preloaded, not fetched from a CDN',
+    () => exists('lib/fonts/source-serif-4-latin-wght-normal.woff2')
+      && count((s) => !/rel="preload"[^>]*source-serif-4-latin-wght-normal|source-serif-4-latin-wght-normal[^>]*rel="preload"/.test(s)) === 0, true],
 
   ['M3', 'hreflang pairs the -tr page with its English original',
     () => /ai-and-human-job-competition\.html[\s\S]{0,400}ai-and-human-job-competition-tr\.html/.test(read('sitemap.xml')), true],
