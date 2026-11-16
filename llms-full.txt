@@ -17,7 +17,7 @@
 URL: https://bahaerdogan.com/DeservingMoneyDE.html
 Language: de
 Published: 2026-10-21
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Verdienen wir dank KI Geld, das uns nicht zusteht?
 Baha Erdoğan·21. Okt. 2026·3 Min. Lesezeit
@@ -45,7 +45,7 @@ Kommentare
 URL: https://bahaerdogan.com/ErgenekonEpicDE.html
 Language: de
 Published: 2026-10-21
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Das Ergenekon-Epos
 Baha Erdoğan·21. Okt. 2026·5 Min. Lesezeit
@@ -80,7 +80,7 @@ Kommentare
 URL: https://bahaerdogan.com/MacShortcutsDE.html
 Language: de
 Published: 2026-10-21
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Mac-Tastenkürzel
 Baha Erdoğan·21. Okt. 2026·4 Min. Lesezeit
@@ -170,7 +170,7 @@ Kommentare
 URL: https://bahaerdogan.com/OguzKaganEpicDE.html
 Language: de
 Published: 2026-10-21
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Das Oğuz-Kağan-Epos
 Baha Erdoğan·21. Okt. 2026·5 Min. Lesezeit
@@ -203,7 +203,7 @@ Kommentare
 URL: https://bahaerdogan.com/PreciousMetalDataDE.html
 Language: de
 Published: 2026-10-21
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Eines der Edelmetalle unserer Zeit: Daten
 Baha Erdoğan·21. Okt. 2026·5 Min. Lesezeit
@@ -237,7 +237,7 @@ Kommentare
 URL: https://bahaerdogan.com/WhatAiMeansToYouDE.html
 Language: de
 Published: 2026-10-21
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Von der Vorhersage zur Wirkung: Was künstliche Intelligenz wirklich für dich bedeutet
 Baha Erdoğan·21. Okt. 2026·5 Min. Lesezeit
@@ -290,7 +290,7 @@ Kommentare
 URL: https://bahaerdogan.com/WhyBuildingAiStartupIsHardDE.html
 Language: de
 Published: 2026-10-21
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Warum es so schwer ist, ein KI-Start-up aufzubauen
 Baha Erdoğan·21. Okt. 2026·6 Min. Lesezeit
@@ -331,7 +331,7 @@ Kommentare
 URL: https://bahaerdogan.com/WhyToLearnHistoryDE.html
 Language: de
 Published: 2026-10-21
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Warum ist es wichtig, Geschichte zu kennen?
 Baha Erdoğan·21. Okt. 2026·4 Min. Lesezeit
@@ -362,7 +362,7 @@ Kommentare
 URL: https://bahaerdogan.com/ai-and-human-job-competition-de.html
 Language: de
 Published: 2026-10-21
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Wird künstliche Intelligenz meinen Job übernehmen?
 Baha Erdoğan·21. Okt. 2026·5 Min. Lesezeit
@@ -412,7 +412,7 @@ Kommentare
 URL: https://bahaerdogan.com/on-device-ai-de.html
 Language: de
 Published: 2026-10-21
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Wenn KI kein Dienst mehr ist: Notizen eines Ingenieurs zu On-Device-KI
 Baha Erdoğan·21. Okt. 2026·14 Min. Lesezeit
@@ -563,7 +563,7 @@ Kommentare
 URL: https://bahaerdogan.com/on-device-ai-tr.html
 Language: tr
 Published: 2026-10-21
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Yapay Zekâ Servis Olmaktan Çıkarken: On-Device AI Üzerine Bir Mühendis Notu
 Baha Erdoğan·21 Eki 2026·11 dk okuma
@@ -714,7 +714,7 @@ Yorumlar
 URL: https://bahaerdogan.com/on-device-ai.html
 Language: en
 Published: 2026-10-21
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 When AI Stops Being a Service: An Engineer's Notes on On-Device AI
 Baha Erdoğan·21 Oct 2026·14 min read
@@ -863,7 +863,7 @@ Google DeepMind (6 October 2026). EmbeddingGemma 2 announcement and model card.
 URL: https://bahaerdogan.com/WhyBuildingAiStartupIsHard.html
 Language: en
 Published: 2026-10-20
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Why Building an AI Startup Is So Hard: Production Reality
 Baha Erdoğan·20 Oct 2026·7 min read
@@ -903,7 +903,7 @@ Most AI startups that shut down today don't fail because "the AI didn't work". T
 URL: https://bahaerdogan.com/WhyBuildingAiStartupIsHardTR.html
 Language: tr
 Published: 2026-10-20
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Bir Yapay Zekâ Start-up'ı Kurmak Neden Zor?
 Baha Erdoğan·20 Eki 2026·5 dk okuma
@@ -944,7 +944,7 @@ Yorumlar
 URL: https://bahaerdogan.com/AI-DefenseDE.html
 Language: de
 Published: 2025-08-10
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Die Rolle der künstlichen Intelligenz in Verteidigungstechnologien
 Baha Erdoğan·10. Aug. 2025·4 Min. Lesezeit
@@ -978,7 +978,7 @@ Kommentare
 URL: https://bahaerdogan.com/AgenticAiExplainedDE.html
 Language: de
 Published: 2025-08-10
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Was sind KI-Agenten oder Agentic AI?
 Baha Erdoğan·10. Aug. 2025·4 Min. Lesezeit
@@ -1021,7 +1021,7 @@ Kommentare
 URL: https://bahaerdogan.com/AgenticAiTechDepthDE.html
 Language: de
 Published: 2025-08-10
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Agentic AI im Detail: Technische Strukturen, Planungsmodelle und autonome Orchestrierung
 Baha Erdoğan·10. Aug. 2025·8 Min. Lesezeit
@@ -1074,7 +1074,7 @@ Kommentare
 URL: https://bahaerdogan.com/AgenticAivsGenAiDE.html
 Language: de
 Published: 2025-08-10
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Agentic AI vs. generative KI: Architektur-Unterschiede und was sie für Chatbots bedeuten
 Baha Erdoğan·10. Aug. 2025·4 Min. Lesezeit
@@ -1134,7 +1134,7 @@ Kommentare
 URL: https://bahaerdogan.com/AlgorithmsExplainedDE.html
 Language: de
 Published: 2025-08-10
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Von Netflix bis TikTok: Wie KI weiß, was du magst
 Baha Erdoğan·10. Aug. 2025·5 Min. Lesezeit
@@ -1178,7 +1178,7 @@ Kommentare
 URL: https://bahaerdogan.com/DistanceCalculatingMethodsDE.html
 Language: de
 Published: 2025-08-10
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Wie man die Geschwindigkeit eines Objekts aus einem Video schätzt, ganz ohne Vorwissen
 Baha Erdoğan·10. Aug. 2025·6 Min. Lesezeit
@@ -1243,7 +1243,7 @@ Kommentare
 URL: https://bahaerdogan.com/MachineLearning-ExplainedDE.html
 Language: de
 Published: 2025-08-10
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Was ist Machine Learning wirklich?
 Baha Erdoğan·10. Aug. 2025·5 Min. Lesezeit
@@ -1289,7 +1289,7 @@ Kommentare
 URL: https://bahaerdogan.com/MachineLearningAnomalyDetectionDE.html
 Language: de
 Published: 2025-08-10
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Anomalieerkennung im Machine Learning: Ein technischer Überblick
 Baha Erdoğan·10. Aug. 2025·6 Min. Lesezeit
@@ -1355,7 +1355,7 @@ Kommentare
 URL: https://bahaerdogan.com/TypesOfAgenticAiDE.html
 Language: de
 Published: 2025-08-10
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Arten von Agentic AI und wie du deinen ersten Agenten baust
 Baha Erdoğan·10. Aug. 2025·6 Min. Lesezeit
@@ -1435,7 +1435,7 @@ Kommentare
 URL: https://bahaerdogan.com/ValuePerKilogramForProsperityDE.html
 Language: de
 Published: 2025-08-10
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Warum Exporte mit hohem Wert pro Kilogramm der Schlüssel zum Wohlstand sind
 Baha Erdoğan·10. Aug. 2025·6 Min. Lesezeit
@@ -1476,7 +1476,7 @@ Kommentare
 URL: https://bahaerdogan.com/ai-and-human-job-competition-tr.html
 Language: tr
 Published: 2025-08-09
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Yapay Zekâ İşimi Elimden Alacak mı?
 Baha Erdoğan·9 Ağu 2025·4 dk okuma
@@ -1526,7 +1526,7 @@ Yorumlar
 URL: https://bahaerdogan.com/ai-and-human-job-competition.html
 Language: en
 Published: 2025-08-09
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Will Artificial Intelligence Replace My Job?
 Baha Erdoğan·9 Aug 2025·5 min read
@@ -1574,7 +1574,7 @@ Baha
 URL: https://bahaerdogan.com/TypesOfAgenticAi.html
 Language: en
 Published: 2025-07-29
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Types of Agentic AI and How to Build Your First Agent
 Baha Erdoğan·29 Jul 2025·6 min read
@@ -1652,7 +1652,7 @@ My rule of thumb: use a framework to explore and to get a prototype in front of 
 URL: https://bahaerdogan.com/TypesOfAgenticAiTR.html
 Language: tr
 Published: 2025-07-29
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Agentic AI Türleri ve İlk Ajanınızı Nasıl Kurarsınız
 Baha Erdoğan·29 Tem 2025·6 dk okuma
@@ -1732,7 +1732,7 @@ Yorumlar
 URL: https://bahaerdogan.com/AgenticAiExplained.html
 Language: en
 Published: 2025-07-27
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 What Are AI Agents or Agentic AI?
 Baha Erdoğan·27 Jul 2025·4 min read
@@ -1773,7 +1773,7 @@ Next in the series: Part 2 compares agentic AI with generative AI and looks at w
 URL: https://bahaerdogan.com/AgenticAiExplainedTR.html
 Language: tr
 Published: 2025-07-27
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Yapay Zekâ Ajanları (Agentic AI) Nedir?
 Baha Erdoğan·27 Tem 2025·4 dk okuma
@@ -1816,7 +1816,7 @@ Yorumlar
 URL: https://bahaerdogan.com/AgenticAiTechDepth.html
 Language: en
 Published: 2025-07-27
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Agentic AI in Depth: Technical Structures, Planning Models, and Autonomous Orchestration
 Baha Erdoğan·27 Jul 2025·8 min read
@@ -1867,7 +1867,7 @@ Next in the series: the main types of agentic AI, and a step-by-step path to bui
 URL: https://bahaerdogan.com/AgenticAiTechDepthTR.html
 Language: tr
 Published: 2025-07-27
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Agentic AI Derinlemesine: Teknik Yapılar, Planlama Modelleri ve Otonom Orkestrasyon
 Baha Erdoğan·27 Tem 2025·7 dk okuma
@@ -1920,7 +1920,7 @@ Yorumlar
 URL: https://bahaerdogan.com/AgenticAivsGenAi.html
 Language: en
 Published: 2025-07-27
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Agentic AI vs Generative AI: Architectural Differences and Chatbot Impact
 Baha Erdoğan·27 Jul 2025·4 min read
@@ -1978,7 +1978,7 @@ Next in the series: Part 3 looks at how agents are built on the inside: planning
 URL: https://bahaerdogan.com/AgenticAivsGenAiTR.html
 Language: tr
 Published: 2025-07-27
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Agentic AI ve Üretken Yapay Zekâ: Mimari Farklar ve Sohbet Botlarına Etkisi
 Baha Erdoğan·27 Tem 2025·4 dk okuma
@@ -2038,7 +2038,7 @@ Yorumlar
 URL: https://bahaerdogan.com/WhatAiMeansToYou.html
 Language: en
 Published: 2025-05-13
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 From Prediction to Impact: What Artificial Intelligence Actually Means for You
 Baha Erdoğan·13 May 2025·5 min read
@@ -2089,7 +2089,7 @@ AI doesn't so much replace people as amplify whoever uses it well. Whether you r
 URL: https://bahaerdogan.com/WhatAiMeansToYouTR.html
 Language: tr
 Published: 2025-05-13
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Tahminden Etkiye: Yapay Zekâ Sizin İçin Ne İfade Ediyor?
 Baha Erdoğan·13 May 2025·4 dk okuma
@@ -2142,7 +2142,7 @@ Yorumlar
 URL: https://bahaerdogan.com/MachineLearning-ExplainedTR.html
 Language: tr
 Published: 2025-03-23
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Makine Öğrenimi Gerçekte Nedir?
 Baha Erdoğan·23 Mar 2025·5 dk okuma
@@ -2188,7 +2188,7 @@ Yorumlar
 URL: https://bahaerdogan.com/AI-Defense.html
 Language: en
 Published: 2024-07-25
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 The Role of Artificial Intelligence in Defense Technologies
 Baha Erdoğan·25 Jul 2024·4 min read
@@ -2220,7 +2220,7 @@ The future may not bring people who can jump ten metres, but it will bring AI sy
 URL: https://bahaerdogan.com/AI-DefenseTR.html
 Language: tr
 Published: 2024-07-25
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Savunma Teknolojilerinde Yapay Zekânın Rolü
 Baha Erdoğan·25 Tem 2024·4 dk okuma
@@ -2254,7 +2254,7 @@ Yorumlar
 URL: https://bahaerdogan.com/ErgenekonEpic.html
 Language: en
 Published: 2024-07-25
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 The Ergenekon Epic
 Baha Erdoğan·25 Jul 2024·5 min read
@@ -2287,7 +2287,7 @@ For Turks, Ergenekon is above all a story of resilience and rebirth: a people br
 URL: https://bahaerdogan.com/ErgenekonEpicTR.html
 Language: tr
 Published: 2024-07-25
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Ergenekon Destanı
 Baha Erdoğan·25 Tem 2024·4 dk okuma
@@ -2322,7 +2322,7 @@ Yorumlar
 URL: https://bahaerdogan.com/MacShortcuts.html
 Language: en
 Published: 2024-07-25
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Mac Keyboard Shortcuts
 Baha Erdoğan·25 Jul 2024·5 min read
@@ -2410,7 +2410,7 @@ If an app is missing a shortcut you want, you can add one yourself under System 
 URL: https://bahaerdogan.com/MacShortcutsTR.html
 Language: tr
 Published: 2024-07-25
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Mac Klavye Kısayolları
 Baha Erdoğan·25 Tem 2024·4 dk okuma
@@ -2500,7 +2500,7 @@ Yorumlar
 URL: https://bahaerdogan.com/OguzKaganEpic.html
 Language: en
 Published: 2024-07-25
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 The Oğuz Kağan Epic
 Baha Erdoğan·25 Jul 2024·5 min read
@@ -2531,7 +2531,7 @@ Oğuz Kağan is remembered as the legendary ancestor of the Oghuz Turks, whose d
 URL: https://bahaerdogan.com/OguzKaganEpicTR.html
 Language: tr
 Published: 2024-07-25
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Oğuz Kağan Destanı
 Baha Erdoğan·25 Tem 2024·4 dk okuma
@@ -2564,7 +2564,7 @@ Yorumlar
 URL: https://bahaerdogan.com/AlgorithmsExplained.html
 Language: en
 Published: 2024-06-11
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 From Netflix to TikTok: How AI Knows What You Like
 Baha Erdoğan·11 Jun 2024·5 min read
@@ -2606,7 +2606,7 @@ You don't need to be a data scientist to understand recommendations, just a bit 
 URL: https://bahaerdogan.com/AlgorithmsExplainedTR.html
 Language: tr
 Published: 2024-06-11
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Netflix'ten TikTok'a: Yapay Zekâ Neyi Sevdiğinizi Nasıl Biliyor?
 Baha Erdoğan·11 Haz 2024·5 dk okuma
@@ -2650,7 +2650,7 @@ Yorumlar
 URL: https://bahaerdogan.com/DeservingMoney.html
 Language: en
 Published: 2024-06-11
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Are AI Models Making Us Earn Money We Don't Deserve?
 Baha Erdoğan·11 Jun 2024·3 min read
@@ -2676,7 +2676,7 @@ As with every technological leap, the key is to stay focused on results. Enjoy t
 URL: https://bahaerdogan.com/DeservingMoneyTR.html
 Language: tr
 Published: 2024-06-11
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Yapay Zekâ Modelleri Bize Hak Etmediğimiz Parayı mı Kazandırıyor?
 Baha Erdoğan·11 Haz 2024·3 dk okuma
@@ -2704,7 +2704,7 @@ Yorumlar
 URL: https://bahaerdogan.com/DistanceCalculatingMethods.html
 Language: en
 Published: 2024-06-11
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 How to Estimate Object Speed from Video without Prior Information
 Baha Erdoğan·11 Jun 2024·6 min read
@@ -2767,7 +2767,7 @@ What would you use this for? Tell me in the comments.
 URL: https://bahaerdogan.com/DistanceCalculatingMethodsTR.html
 Language: tr
 Published: 2024-06-11
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Ön Bilgi Olmadan Videodan Nesne Hızı Nasıl Tahmin Edilir?
 Baha Erdoğan·11 Haz 2024·5 dk okuma
@@ -2832,7 +2832,7 @@ Yorumlar
 URL: https://bahaerdogan.com/MachineLearning-Explained.html
 Language: en
 Published: 2024-06-11
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 What's Machine Learning, Really?
 Baha Erdoğan·11 Jun 2024·5 min read
@@ -2876,7 +2876,7 @@ Inspired by ideas from Andriy Burkov's The Hundred-Page Machine Learning Book.
 URL: https://bahaerdogan.com/MachineLearningAnomalyDetection.html
 Language: en
 Published: 2024-06-11
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Anomaly Detection in Machine Learning: A Technical Overview
 Baha Erdoğan·11 Jun 2024·6 min read
@@ -2940,7 +2940,7 @@ In practice the choice of method tends to matter less than people expect. Most o
 URL: https://bahaerdogan.com/MachineLearningAnomalyDetectionTR.html
 Language: tr
 Published: 2024-06-11
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Makine Öğreniminde Anomali Tespiti: Teknik Bir Genel Bakış
 Baha Erdoğan·11 Haz 2024·5 dk okuma
@@ -3006,7 +3006,7 @@ Yorumlar
 URL: https://bahaerdogan.com/PreciousMetalData.html
 Language: en
 Published: 2024-06-11
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 One of the Precious Metals: Data
 Baha Erdoğan·11 Jun 2024·5 min read
@@ -3038,7 +3038,7 @@ So the next time your phone unlocks because it recognises your face, or your ass
 URL: https://bahaerdogan.com/PreciousMetalDataTR.html
 Language: tr
 Published: 2024-06-11
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Kıymetli Madenlerden Biri: Veri
 Baha Erdoğan·11 Haz 2024·4 dk okuma
@@ -3072,7 +3072,7 @@ Yorumlar
 URL: https://bahaerdogan.com/ValuePerKilogramForProsperity.html
 Language: en
 Published: 2024-06-11
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Why High Value-Per-Kilogram Exports Are the Key to National Prosperity
 Baha Erdoğan·11 Jun 2024·6 min read
@@ -3111,7 +3111,7 @@ Economic Complexity and Growth: Can value-added exports better explain the link?
 URL: https://bahaerdogan.com/ValuePerKilogramForProsperityTR.html
 Language: tr
 Published: 2024-06-11
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 İhracatta Kilogram Başına Değer Neden Refahın Anahtarıdır?
 Baha Erdoğan·11 Haz 2024·6 dk okuma
@@ -3152,7 +3152,7 @@ Yorumlar
 URL: https://bahaerdogan.com/WhyToLearnHistory.html
 Language: en
 Published: 2024-06-11
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Why Is Knowing History Important?
 Baha Erdoğan·11 Jun 2024·4 min read
@@ -3181,7 +3181,7 @@ History isn't only about the past. It's about understanding how we got here, and
 URL: https://bahaerdogan.com/WhyToLearnHistoryTR.html
 Language: tr
 Published: 2024-06-11
-Modified: 2026-10-21
+Modified: 2026-11-05
 
 Tarih Bilmek Neden Önemli?
 Baha Erdoğan·11 Haz 2024·3 dk okuma

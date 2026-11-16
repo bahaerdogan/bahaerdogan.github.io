@@ -4720,3 +4720,139 @@ footer {
 @media (max-width: 1199.98px) {
   #mainNav .navbar-collapse .navbar-nav { align-items: flex-start; text-align: left; }
 }
+
+/*--------------------------------------
+  Tokens the editorial layer adds: one ink for errors, in both themes.
+--------------------------------------*/
+
+:root { --danger-ink: #9b2c1f; }   /* 6.9:1 on paper */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --danger-ink: #e8998b; }   /* 8.1:1 on the dark page */
+}
+
+:root[data-theme="dark"] { --danger-ink: #e8998b; }
+
+/*--------------------------------------
+  Text wrapping: no one-word last lines in paragraphs, no lopsided headings.
+--------------------------------------*/
+
+p, li, blockquote, figcaption { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
+
+/* Bootstrap paints inline code pink in its own monospace. */
+code { color: inherit; font-family: var(--font-mono); }
+
+/* The skip link appears as a small ink label when focused, not as bare text
+   jammed into the corner. */
+a.sr-only-focusable:focus,
+a.sr-only-focusable:active {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  z-index: 2000;
+  padding: .45rem .8rem;
+  background: var(--text);
+  color: var(--surface-page);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+/* Blog filter: an older rule gave the active count a translucent pill that
+   read at 2.8:1 in the dark theme. Counts are plain text in both. */
+.blog-filter__btn.is-active .blog-filter__count { background: none; color: var(--text-subtle); }
+
+/*--------------------------------------
+  Comments
+
+  The form and the thread were the last two cards on the site: centred
+  Bootstrap boxes with a drop shadow. They now sit on the article's left
+  edge under an ink rule, like every other section.
+--------------------------------------*/
+
+/* Bootstrap's .mx-auto and .shadow-sm are !important utilities. */
+.row > .mx-auto:has(> .card) { margin-left: 0 !important; }
+.shadow-sm { box-shadow: none !important; }
+
+.card {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--text);
+  border-radius: 0;
+}
+
+.card-body { padding: .9rem 0 0; }
+
+.alert {
+  margin: 0 0 1.25rem;
+  padding: .5rem 0 .5rem .9rem;
+  border: 0;
+  border-left: 2px solid var(--border-strong);
+  border-radius: 0;
+  background: none;
+  color: var(--text);
+}
+
+.alert-success { border-left-color: var(--brand); }
+.alert-danger,
+.alert-warning { border-left-color: var(--danger-ink); color: var(--danger-ink); }
+.alert > p:last-child { margin: 0; }
+
+.comments-status { margin: 0; color: var(--text-subtle); }
+
+.comment { padding: 1.1rem 0; border-bottom: 1px solid var(--border); }
+.comment:first-child { padding-top: 0; }
+.comment:last-child { border-bottom: 0; }
+
+.comment__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .2rem 1rem;
+  margin: 0 0 .4rem;
+}
+
+.comment__name { margin: 0; font-size: 1.05rem; font-weight: 600; }
+
+.comment__date,
+.comment__new { font-family: var(--font-mono); font-size: .78rem; color: var(--text-subtle); }
+
+.comment__new { margin-left: .5rem; color: var(--brand-ink); }
+
+.comment__message {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Privacy pages: the text starts on the heading's edge and keeps a reading
+   measure, instead of sitting in a narrower box centred under it. */
+.privacy-body { padding-top: 1.5rem; padding-bottom: var(--space-lg); }
+.privacy-body > p,
+.privacy-body > section { max-width: 68ch; }
+
+/* Phones: "On this page" as a closed list above the article text. */
+.toc-inline { display: none; }
+
+@media (max-width: 767.98px) {
+  .toc-inline {
+    display: block;
+    margin: 0 0 2rem;
+    border-top: 1px solid var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .toc-inline > summary {
+    padding: .75rem 0;
+    font-family: var(--font-mono);
+    font-size: .85rem;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .toc-inline .toc-list { margin: 0 0 1rem; }
+  .toc-inline .toc-item a { padding-top: .4rem; padding-bottom: .4rem; }
+}

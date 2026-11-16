@@ -221,7 +221,8 @@ const CHECKS = [
     for (const [, s] of pages) {
       const nav = (s.match(/<ul class="navbar-nav">([\s\S]*?)<\/ul>/) || [])[1];
       if (!nav) continue;
-      const labels = [...nav.matchAll(/class="js-scroll nav-link[^"]*">([^<]+)</g)].map((m) => m[1]);
+      // [^>]* lets aria-current="page" (home and blog index only) follow the class.
+      const labels = [...nav.matchAll(/class="js-scroll nav-link[^"]*"[^>]*>([^<]+)</g)].map((m) => m[1]);
       if (labels.length) sets.add(labels.join('|'));
     }
     return sets.size; // one per language: en, tr, de

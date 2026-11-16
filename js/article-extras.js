@@ -34,7 +34,9 @@
     }
 
     // --- TOC active-section highlight ---
-    var links = Array.prototype.slice.call(document.querySelectorAll('.toc-list a'));
+    // Only the sidebar list: the collapsible copy above the article on phones
+    // has the same hrefs and would otherwise take over byId below.
+    var links = Array.prototype.slice.call(document.querySelectorAll('.widget-toc .toc-list a'));
     if (!links.length || !('IntersectionObserver' in window)) return;
 
     var byId = {};

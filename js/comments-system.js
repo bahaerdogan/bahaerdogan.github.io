@@ -1,13 +1,62 @@
 /**
- * Secure Comments System - Client-Side
- * Replaces EmailJS with Cloudflare Worker backend
+ * Comments - client side, backed by the Cloudflare Worker.
+ *
+ * js/comments-system-tr.js is the same file with one difference, getBlogSlug():
+ * Turkish pages that load it share a thread with their English sibling. Keep the
+ * two in step when changing anything else.
  */
 
 (function() {
   'use strict';
 
-  // Worker URL (Cloudflare'den alındı)
   const API_BASE_URL = 'https://comment-handler.baha-erdogann.workers.dev';
+
+  // Visitor-facing text follows the page language. German uses "du" and Turkish
+  // "siz", the same as the articles around it.
+  const STRINGS = {
+    en: {
+      loading: 'Loading comments…',
+      loadFailed: 'Comments could not be loaded right now. Please refresh the page to try again.',
+      empty: 'No comments yet. Be the first to write one.',
+      submitting: 'Sending…',
+      submitted: 'Your comment has been sent. Thank you!',
+      submitFailed: 'Your comment could not be sent. Please try again.',
+      name: 'Your name needs to be between 2 and 100 characters.',
+      email: 'Please enter a valid email address.',
+      message: 'Your comment needs to be between 10 and 5000 characters.',
+      isNew: 'new',
+      locale: 'en-GB'
+    },
+    de: {
+      loading: 'Kommentare werden geladen…',
+      loadFailed: 'Die Kommentare konnten gerade nicht geladen werden. Lade die Seite neu, um es noch einmal zu versuchen.',
+      empty: 'Noch keine Kommentare. Schreib den ersten.',
+      submitting: 'Wird gesendet…',
+      submitted: 'Dein Kommentar wurde gesendet. Danke!',
+      submitFailed: 'Dein Kommentar konnte nicht gesendet werden. Bitte versuch es noch einmal.',
+      name: 'Dein Name muss zwischen 2 und 100 Zeichen lang sein.',
+      email: 'Bitte gib eine gültige E-Mail-Adresse ein.',
+      message: 'Dein Kommentar muss zwischen 10 und 5000 Zeichen lang sein.',
+      isNew: 'neu',
+      locale: 'de-DE'
+    },
+    tr: {
+      loading: 'Yorumlar yükleniyor…',
+      loadFailed: 'Yorumlar şu anda yüklenemiyor. Tekrar denemek için sayfayı yenileyin.',
+      empty: 'Henüz yorum yok. İlk yorumu siz yazın.',
+      submitting: 'Gönderiliyor…',
+      submitted: 'Yorumunuz gönderildi. Teşekkürler!',
+      submitFailed: 'Yorumunuz gönderilemedi. Lütfen tekrar deneyin.',
+      name: 'İsim 2 ile 100 karakter arasında olmalı.',
+      email: 'Lütfen geçerli bir e-posta adresi girin.',
+      message: 'Yorum 10 ile 5000 karakter arasında olmalı.',
+      isNew: 'yeni',
+      locale: 'tr-TR'
+    }
+  };
+
+  const LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+  const T = STRINGS[LANG] || STRINGS.en;
 
   // Get current blog slug from URL
   function getBlogSlug() {
@@ -16,9 +65,6 @@
     return filename.replace('.html', '');
   }
 
-  /**
-   * Initialize comments system
-   */
   function initCommentsSystem() {
     const commentForm = document.getElementById('comment-form');
     const commentsContainer = document.getElementById('comments-container');
@@ -28,23 +74,21 @@
       return;
     }
 
-    // Load existing comments
+    commentsContainer.setAttribute('aria-live', 'polite');
     loadComments();
-
-    // Set up form submission handler
     commentForm.addEventListener('submit', handleCommentSubmission);
   }
 
-  /**
-   * Load comments from Cloudflare Worker
-   */
+  function statusLine(text) {
+    return `<p class="comments-status">${escapeHtml(text)}</p>`;
+  }
+
   async function loadComments() {
     const slug = getBlogSlug();
     const container = document.getElementById('comments-container');
 
     try {
-      // Show loading state
-      container.innerHTML = '<div class="text-center py-4"><div class="spinner-border text-primary" role="status"><span class="sr-only">Loading comments...</span></div></div>';
+      container.innerHTML = statusLine(T.loading);
 
       const response = await fetch(`${API_BASE_URL}/comments/${slug}`, {
         method: 'GET',
@@ -62,59 +106,32 @@
 
     } catch (error) {
       console.error('Failed to load comments:', error);
-      container.innerHTML = `
-        <div class="alert alert-warning">
-          <p>Comments could not be loaded at this time. Please try refreshing the page.</p>
-        </div>
-      `;
+      container.innerHTML = `<div class="alert alert-warning"><p>${escapeHtml(T.loadFailed)}</p></div>`;
     }
   }
 
-  /**
-   * Display comments in the DOM
-   */
+  function commentMarkup(comment, isNew) {
+    const flag = isNew ? ` <span class="comment__new">${escapeHtml(T.isNew)}</span>` : '';
+    return `<article class="comment${isNew ? ' comment--new' : ''}" data-comment-id="${escapeAttr(comment.id)}">` +
+      `<div class="comment__head">` +
+        `<h4 class="comment__name">${escapeHtml(comment.name)}${flag}</h4>` +
+        `<time class="comment__date" datetime="${escapeAttr(comment.date)}">${escapeHtml(formatDate(comment.date))}</time>` +
+      `</div>` +
+      `<p class="comment__message">${escapeHtml(comment.message)}</p>` +
+    `</article>`;
+  }
+
   function displayComments(comments) {
     const container = document.getElementById('comments-container');
 
     if (!comments || comments.length === 0) {
-      // Detect language from page
-      const isEnglish = !window.location.pathname.includes('TR.html') && !window.location.pathname.includes('DE.html');
-      const isDeutsch = window.location.pathname.includes('DE.html');
-      
-      let noCommentsText = 'No comments yet. Be the first to comment!';
-      if (isDeutsch) {
-        noCommentsText = 'Noch keine Kommentare. Seien Sie der Erste, der kommentiert!';
-      } else if (!isEnglish) {
-        noCommentsText = 'Henüz yorum yok. İlk yorumu siz yazın!';
-      }
-
-      container.innerHTML = `<p class="text-muted">${noCommentsText}</p>`;
+      container.innerHTML = statusLine(T.empty);
       return;
     }
 
-    // Render comments
-    const commentsHtml = comments.map(comment => `
-      <div class="comment mb-4 p-3 border-bottom" data-comment-id="${escapeAttr(comment.id)}">
-        <div class="d-flex justify-content-between align-items-start mb-2">
-          <h5 class="mb-0">
-            <i class="fa fa-user-circle text-primary mr-2"></i>
-            ${escapeHtml(comment.name)}
-          </h5>
-          <small class="text-muted">
-            <i class="fa fa-clock-o mr-1"></i>
-            ${escapeHtml(formatDate(comment.date))}
-          </small>
-        </div>
-        <p class="mb-0 comment-message">${escapeHtml(comment.message).replace(/\n/g, '<br>')}</p>
-      </div>
-    `).join('');
-
-    container.innerHTML = commentsHtml;
+    container.innerHTML = comments.map((c) => commentMarkup(c, false)).join('');
   }
 
-  /**
-   * Handle comment form submission
-   */
   async function handleCommentSubmission(event) {
     event.preventDefault();
 
@@ -122,8 +139,7 @@
     const submitButton = form.querySelector('button[type="submit"]');
     const successAlert = document.getElementById('comment-success');
     const errorAlert = document.getElementById('comment-error');
-    
-    // Get form data
+
     const formData = {
       name: document.getElementById('comment-name').value.trim(),
       email: document.getElementById('comment-email').value.trim(),
@@ -131,19 +147,16 @@
       slug: getBlogSlug(),
     };
 
-    // Client-side validation
     if (!validateForm(formData, errorAlert)) {
       return;
     }
 
-    // Hide previous messages
     hideAlert(successAlert);
     hideAlert(errorAlert);
 
-    // Disable submit button
     const originalButtonText = submitButton.textContent;
     submitButton.disabled = true;
-    submitButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon icon-spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Submitting...`;
+    submitButton.textContent = T.submitting;
 
     try {
       const response = await fetch(`${API_BASE_URL}/comments`, {
@@ -163,102 +176,64 @@
         throw Object.assign(new Error(result.error || `HTTP ${response.status}`), { forVisitor: Boolean(result.error) });
       }
 
-      // Success!
-      showAlert(successAlert, result.message || 'Comment submitted successfully! Thank you!');
+      showAlert(successAlert, result.message || T.submitted);
       form.reset();
 
-      // Add the new comment to the display immediately
       if (result.comment) {
         addCommentToDisplay(result.comment);
       }
 
     } catch (error) {
       console.error('Comment submission error:', error);
-      showAlert(errorAlert, error.forVisitor ? error.message : 'Failed to submit comment. Please try again.');
+      showAlert(errorAlert, error.forVisitor ? error.message : T.submitFailed);
 
     } finally {
-      // Re-enable submit button
       submitButton.disabled = false;
       submitButton.textContent = originalButtonText;
     }
   }
 
-  /**
-   * Client-side form validation
-   */
   function validateForm(data, errorAlert) {
     if (data.name.length < 2 || data.name.length > 100) {
-      showAlert(errorAlert, 'Name must be between 2 and 100 characters');
+      showAlert(errorAlert, T.name);
       return false;
     }
 
     if (!isValidEmail(data.email)) {
-      showAlert(errorAlert, 'Please enter a valid email address');
+      showAlert(errorAlert, T.email);
       return false;
     }
 
     if (data.message.length < 10 || data.message.length > 5000) {
-      showAlert(errorAlert, 'Message must be between 10 and 5000 characters');
+      showAlert(errorAlert, T.message);
       return false;
     }
 
     return true;
   }
 
-  /**
-   * Email validation
-   */
   function isValidEmail(email) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
 
-  /**
-   * Add a new comment to the display (optimistic UI)
-   */
+  /** Optimistic UI: the new comment goes on top of the thread straight away. */
   function addCommentToDisplay(comment) {
     const container = document.getElementById('comments-container');
-    
-    // Check if "no comments" message exists
-    if (container.querySelector('p.text-muted')) {
+
+    // Drop the "no comments yet" line (or a load error) before adding.
+    if (!container.querySelector('.comment')) {
       container.innerHTML = '';
     }
 
-    const commentHtml = `
-      <div class="comment mb-4 p-3 border-bottom comment-new-highlight" data-comment-id="${escapeAttr(comment.id)}">
-        <div class="d-flex justify-content-between align-items-start mb-2">
-          <h5 class="mb-0">
-            <i class="fa fa-user-circle text-primary mr-2"></i>
-            ${escapeHtml(comment.name)}
-            <span class="badge badge-success ml-2">New</span>
-          </h5>
-          <small class="text-muted">
-            <i class="fa fa-clock-o mr-1"></i>
-            ${escapeHtml(formatDate(comment.date))}
-          </small>
-        </div>
-        <p class="mb-0 comment-message">${escapeHtml(comment.message).replace(/\n/g, '<br>')}</p>
-      </div>
-    `;
+    container.insertAdjacentHTML('afterbegin', commentMarkup(comment, true));
 
-    // Prepend to top (newest first)
-    container.insertAdjacentHTML('afterbegin', commentHtml);
-
-    // Scroll to the new comment
-    const newComment = container.querySelector('.comment-new-highlight');
-    if (newComment) {
-      newComment.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      
-      // Remove highlight after 3 seconds
-      setTimeout(() => {
-        newComment.classList.remove('comment-new-highlight');
-      }, 3000);
+    const added = container.querySelector('.comment--new');
+    if (added) {
+      added.scrollIntoView({ block: 'nearest' });
     }
   }
 
-  /**
-   * Escape HTML to prevent XSS
-   */
+  /** Escape HTML to prevent XSS */
   function escapeHtml(str) {
     const div = document.createElement('div');
     div.textContent = str == null ? '' : String(str);
@@ -279,71 +254,26 @@
   function formatDate(iso) {
     const d = new Date(iso);
     if (isNaN(d)) return iso || '';
-    return d.toLocaleDateString('en-GB', {
+    return d.toLocaleDateString(T.locale, {
       year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
     });
   }
 
-  /**
-   * Show alert message
-   */
   function showAlert(element, message) {
     if (!element) return;
     element.textContent = message;
     element.classList.remove('d-none');
   }
 
-  /**
-   * Hide alert message
-   */
   function hideAlert(element) {
     if (!element) return;
     element.classList.add('d-none');
   }
 
-  // Initialize when DOM is ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initCommentsSystem);
   } else {
     initCommentsSystem();
   }
 
-  // Add CSS for new comment highlight
-  const style = document.createElement('style');
-  style.textContent = `
-    .comment-new-highlight {
-      animation: highlight-fade 3s ease;
-      background: linear-gradient(to right, rgba(0, 120, 255, 0.1), transparent);
-      border-left: 3px solid #0078ff !important;
-    }
-
-    @keyframes highlight-fade {
-      0% { background: rgba(0, 120, 255, 0.2); }
-      100% { background: transparent; }
-    }
-
-    .comment {
-      transition: all 0.3s ease;
-    }
-
-    .comment:hover {
-      background: rgba(0, 0, 0, 0.02);
-      transform: translateX(3px);
-    }
-
-    .comment-message {
-      line-height: 1.6;
-      white-space: pre-wrap;
-      word-wrap: break-word;
-    }
-
-    .spinner-border {
-      width: 2rem;
-      height: 2rem;
-      border-width: 0.25rem;
-    }
-  `;
-  document.head.appendChild(style);
-
 })();
-

@@ -78,7 +78,7 @@ const CONTENT = {
     updated: `Zuletzt aktualisiert: ${UPDATED}`,
     intro: `Diese Website ist ein persönliches Portfolio von Baha Erdoğan und erhebt so wenig Daten wie möglich. Diese Seite beschreibt genau, was erhoben wird, warum, auf welcher Rechtsgrundlage nach DSGVO und türkischem KVKK, und wie lange es gespeichert bleibt. Fragen an <a href="mailto:${CONTACT}">${CONTACT}</a>.`,
     sections: [
-      ['Analyse', `Google Analytics 4 misst ausschließlich aggregierten Traffic. <strong>Es ist deaktiviert, bis Sie zustimmen.</strong> Die Seite lädt mit Google Consent Mode v2, bei dem Analyse-, Werbe- und Personalisierungsspeicher auf <code>denied</code> stehen. Solange Sie nicht „Accept All“ wählen oder Analytics unter „Settings“ aktivieren, wird kein Analyse-Cookie gesetzt und keine Messung durchgeführt.<br><br><strong>Cookies:</strong> ${COMMON.ga.join(', ')} (erst nach Einwilligung).<br><strong>Rechtsgrundlage:</strong> Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).<br><strong>Speicherdauer:</strong> GA4-Standard von Google, derzeit 14 Monate.<br><strong>Widerruf:</strong> Löschen Sie die Websitedaten im Browser oder setzen Sie Ihre Auswahl im Cookie-Banner neu. Ihre Entscheidung wird lokal unter <code>cookie-consent</code> gespeichert und verlässt Ihr Gerät nicht.`],
+      ['Analyse', `Google Analytics 4 misst ausschließlich aggregierten Traffic. <strong>Es ist deaktiviert, bis Sie zustimmen.</strong> Die Seite lädt mit Google Consent Mode v2, bei dem Analyse-, Werbe- und Personalisierungsspeicher auf <code>denied</code> stehen. Solange Sie nicht „Alle akzeptieren“ wählen oder Analytik unter „Einstellungen“ aktivieren, wird kein Analyse-Cookie gesetzt und keine Messung durchgeführt.<br><br><strong>Cookies:</strong> ${COMMON.ga.join(', ')} (erst nach Einwilligung).<br><strong>Rechtsgrundlage:</strong> Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).<br><strong>Speicherdauer:</strong> GA4-Standard von Google, derzeit 14 Monate.<br><strong>Widerruf:</strong> Löschen Sie die Websitedaten im Browser oder setzen Sie Ihre Auswahl im Cookie-Banner neu. Ihre Entscheidung wird lokal unter <code>cookie-consent</code> gespeichert und verlässt Ihr Gerät nicht.`],
       ['Kontaktformular', `Name, E-Mail-Adresse, Betreff und Nachricht werden über den E-Mail-Dienst Resend an den Betreiber gesendet. <strong>Sie werden in keiner Datenbank gespeichert.</strong><br><br><strong>Rechtsgrundlage:</strong> vorvertragliche Maßnahmen auf Ihre Anfrage sowie berechtigtes Interesse an der Beantwortung (Art. 6 Abs. 1 lit. b und f DSGVO).<br><strong>Speicherdauer:</strong> solange der Schriftwechsel aufbewahrt wird.`],
       ['Kommentare', `Wenn Sie kommentieren, <strong>werden Ihr Name und der Kommentartext gespeichert und öffentlich angezeigt.</strong> Ihre E-Mail-Adresse dient nur der Benachrichtigung des Betreibers, damit eine Antwort möglich ist. <strong>Sie wird nicht mit dem Kommentar gespeichert</strong> und nicht veröffentlicht.<br><br><strong>Rechtsgrundlage:</strong> Ihre Einwilligung durch Absenden des Formulars.<br><strong>Speicherdauer:</strong> bis Sie die Löschung verlangen. Eine E-Mail an <a href="mailto:${CONTACT}">${CONTACT}</a> genügt.`],
       ['Missbrauchsschutz', `Damit Kommentar- und Kontaktformular nicht geflutet werden, sind drei Übermittlungen pro Stunde zulässig. <strong>Ihre IP-Adresse wird nicht gespeichert.</strong> Der Zähler nutzt einen gekürzten SHA-256-Hash der IP, der Aufrufer unterscheidet, ohne ein Identifikationsmerkmal aufzubewahren; der Eintrag verfällt nach einer Stunde automatisch.<br><br>Ist der Bot-Schutz (Cloudflare Turnstile) aktiv, erhält Cloudflare als Auftragsverarbeiter Ihre IP-Adresse für diese Prüfung.<br><br><strong>Rechtsgrundlage:</strong> berechtigtes Interesse an Verfügbarkeit und Missbrauchsfreiheit (Art. 6 Abs. 1 lit. f DSGVO).`],
@@ -119,8 +119,11 @@ function buildBody(c) {
     + `<p class="subtitle-a">${c.updated}</p>`
     + `</div></div></div></div></section>`;
 
+  // Same container as the heading, so the text starts on the heading's left
+  // edge; .privacy-body (css/style.css) limits the line length instead of a
+  // narrower centred box.
   return hero
-    + `<div class="container" style="max-width:820px;padding-top:56px;padding-bottom:64px">`
+    + `<div class="container privacy-body">`
     + `<p class="mb-4">${c.intro}</p>${secs}</div>`;
 }
 

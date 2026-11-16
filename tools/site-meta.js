@@ -197,7 +197,7 @@ function contentDate(file) {
   // Only the author's own prose should move a page's dateModified.
   const GENERATED = [
     'script', 'style', 'noscript',
-    '.widget-toc', '.post-share', '.post-nav', '.post-related',
+    '.widget-toc', '.toc-inline', '.post-share', '.post-nav', '.post-related',
     '.post-grid', '.blog-toolbar', '.stats-container',
   ].join(', ');
 
@@ -310,7 +310,7 @@ function readMeta(file, html) {
     // Build-generated furniture. These carry other articles' titles and
     // excerpts, so counting them inflates both the reading-time estimate and
     // the llms-full.txt body with navigation text that is not this article.
-    '.post-share', '.post-nav', '.post-related', '.widget-toc', '.intro-eyebrow',
+    '.post-share', '.post-nav', '.post-related', '.widget-toc', '.toc-inline', '.intro-eyebrow',
   ].join(', ')).forEach((n) => n.remove());
 
   // Insert real separators: node-html-parser concatenates text nodes with no

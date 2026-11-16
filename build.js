@@ -789,6 +789,19 @@ async function enhanceArticlePages() {
                 }
             }
 
+            // On a phone the sidebar lands after the article, so the sidebar TOC
+            // is hidden there (css/style.css). The same list goes above the text
+            // as a closed <details>, shown only below 768px.
+            box.querySelectorAll('.toc-inline').forEach((n) => n.remove());
+            const content = box.querySelector('.article-content');
+            if (content && items.length >= 2) {
+                content.insertAdjacentHTML('beforebegin',
+                    `<details class="toc-inline"><summary>${B.esc(L.toc)}</summary>` +
+                    `<nav aria-label="${B.esc(L.toc)}"><ul class="toc-list">` +
+                    items.map((it) => `<li class="toc-item toc-item--${it.level}"><a href="#${B.esc(it.id)}">${B.esc(it.text)}</a></li>`).join('') +
+                    `</ul></nav></details>`);
+            }
+
             // --- Share links. No tracking scripts, just URLs. ---
             const shareUrl = encodeURIComponent(post.url);
             const shareText = encodeURIComponent(B.displayTitle(post));
@@ -1026,6 +1039,41 @@ async function renderHomeHeader() {
 
     await writeFileAsync(file, root.toString(), 'utf8');
     console.log('  homepage header rendered');
+}
+
+/**
+ * The homepage band is the LCP image, and it was the one picture on the site
+ * served at a single size: the full 1536px, 449 KB file, even into a 345px-wide
+ * strip on a phone. It gets the same -480/-960/-1440 variants as the post
+ * images. Runs every build (renderHomeHeader only runs once), so a replaced
+ * artwork regenerates its variants.
+ */
+// The band spans the Bootstrap container at every breakpoint.
+const HOME_BAND_SIZES = '(min-width: 1200px) 1110px, (min-width: 992px) 930px, ' +
+    '(min-width: 768px) 690px, (min-width: 576px) 510px, calc(100vw - 30px)';
+
+async function responsiveHomeBand() {
+    const { parse } = require('node-html-parser');
+    const B = require('./tools/blog-render.js');
+    const file = 'index.html';
+    if (!fs.existsSync(file)) return;
+
+    const html = await readFileAsync(file, 'utf8');
+    const root = parse(html);
+    const img = root.querySelector('.home-band img');
+    if (!img) return;
+
+    const dims = (await B.probeDims([{ file: 'band', image: img.getAttribute('src') }])).band;
+    if (!dims || !dims.srcset) return;
+
+    img.setAttribute('srcset', dims.srcset);
+    img.setAttribute('sizes', HOME_BAND_SIZES);
+
+    const out = root.toString();
+    if (out !== html) {
+        await writeFileAsync(file, out, 'utf8');
+        console.log('  homepage band: srcset added');
+    }
 }
 
 // Optimize and minify HTML files
@@ -1761,6 +1809,9 @@ async function normaliseNavigation() {
         if (!m) continue;
 
         const isHome = file === 'index.html';
+        const isBlogIndex = file === 'BlogPosts.html';
+        // Articles sit under Blog; the privacy pages sit under nothing in the nav.
+        const underBlog = !isHome && !/^privacy/.test(file);
         const labels = LABELS[langOf(file)] || LABELS.en;
 
         // The language switcher is always the final <li>; keep it byte-for-byte.
@@ -1773,8 +1824,10 @@ async function normaliseNavigation() {
             else if (isHome) href = `#${section}`;
             else href = section === 'home' ? 'index.html' : `index.html#${section}`;
 
-            const active = (isHome && section === 'home') || (!isHome && section === 'blog') ? ' active' : '';
-            return `<li class="nav-item"><a href="${href}" class="js-scroll nav-link${active}">${labels[i]}</a></li>`;
+            const active = (isHome && section === 'home') || (underBlog && section === 'blog') ? ' active' : '';
+            // aria-current only where the link points at the page itself.
+            const current = (isHome && section === 'home') || (isBlogIndex && section === 'blog') ? ' aria-current="page"' : '';
+            return `<li class="nav-item"><a href="${href}" class="js-scroll nav-link${active}"${current}>${labels[i]}</a></li>`;
         }).join('');
 
         const rebuilt = `<ul class="navbar-nav">${items}${switcher}</ul>`;
@@ -2183,6 +2236,7 @@ async function build() {
 
         console.log('Restoring photo hero...');
         await renderHomeHeader();
+        await responsiveHomeBand();
 
         console.log('Applying theme system (font preload, theme bootstrap, toggle)...');
         await applyThemeSystem();
