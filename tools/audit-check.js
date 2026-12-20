@@ -53,11 +53,13 @@ const CHECKS = [
   ['C5c', 'Schema images vary per page',
     () => new Set(pages.flatMap(([, s]) => (s.match(/"image":"[^"]*"/g) || []))).size > 5, true],
 
+  // The two German placeholders this once covered were written as full
+  // articles in October 2026; only the templates are placeholders now.
   ['C6', 'Placeholder pages are noindexed',
-    () => ['DistanceCalculatingMethodsDE.html', 'TypesOfAgenticAiDE.html', 'BlogTemplate.html']
+    () => ['BlogTemplate.html', 'BlogTemplateTR.html', 'BlogTemplateDE.html']
       .every((f) => /noindex/.test(html[f] || '')), true],
   ['C6b', 'Placeholder pages absent from sitemap',
-    () => !/BlogTemplate|DistanceCalculatingMethodsDE/.test(read('sitemap.xml')), true],
+    () => !/BlogTemplate/.test(read('sitemap.xml')), true],
 
   ['C7', 'No duplicate script tags',
     () => count((s) => {
@@ -179,7 +181,8 @@ const CHECKS = [
     () => /"sameAs":\[/.test(html['AI-Defense.html'] || ''), true],
 
   ['Facts', 'ReWOO defined correctly',
-    () => /Reasoning WithOut Observation/.test(html['AgenticAiTechDepth.html'] || '')
+    // Cited by its paper title since the October 2026 rewrite.
+    () => /Decoupling Reasoning from Observations/.test(html['AgenticAiTechDepth.html'] || '')
        && !/Read, Write, Observe/.test(html['AgenticAiTechDepth.html'] || ''), true],
   ['Facts2', 'ReAct attributed correctly with citation',
     () => /Yao et al/.test(html['AgenticAiTechDepth.html'] || '')

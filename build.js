@@ -1162,7 +1162,16 @@ async function optimizeHTML() {
                 html = html.replace(new RegExp(`<link[^>]*href=["']${dead.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}["'][^>]*>`, 'gi'), '');
             }
 
-            // Nothing is served from jsDelivr except KaTeX, on the two pages that need it.
+            // KaTeX (about 90 KB from a CDN, CSS render-blocking) stayed on two
+            // pages after their formulas were rewritten as prose. Keep it only
+            // where katex-init.js has a \( or \[ delimiter to render.
+            if (/katex/i.test(html) && !/\\\(|\\\[/.test(html.replace(/<script[\s\S]*?<\/script>|<[^>]+>/g, ' '))) {
+                html = html
+                    .replace(/<link\b[^>]*katex[^>]*>/gi, '')
+                    .replace(/<script\b[^>]*(?:katex|auto-render)[^>]*><\/script>/gi, '');
+            }
+
+            // Nothing is served from jsDelivr except KaTeX, on the pages that need it.
             if (!/katex/i.test(html)) {
                 html = html.replace(/<link[^>]*rel=["']preconnect["'][^>]*cdn\.jsdelivr\.net[^>]*>|<link[^>]*cdn\.jsdelivr\.net[^>]*rel=["']preconnect["'][^>]*>/gi, '');
             }
@@ -1359,7 +1368,8 @@ async function updateI18nHeadsAndToggle() {
         };
 
         // Helper to inject language dropdown in navbar; idempotent with improved cleaning
-        const injectLanguageLinks = (html, links) => {
+        const injectLanguageLinks = (html, links, pageLang = 'en') => {
+            const menuLabel = { en: 'Language', tr: 'Dil', de: 'Sprache' }[pageLang] || 'Language';
             if (!Array.isArray(links) || links.length === 0) return html;
             
             // Remove any existing language switcher elements more thoroughly
@@ -1375,7 +1385,7 @@ async function updateI18nHeadsAndToggle() {
             const order = { 'Deutsch': 1, 'English': 2, 'Türkçe': 3 };
             const sorted = links.slice().sort((a, b) => (order[a.label] || 99) - (order[b.label] || 99));
             const items = sorted.map(l => `<a class="dropdown-item${l.active ? ' active' : ''}" href="${l.href}">${l.label}</a>`).join('\n      ');
-            const dropdown = `  <li class="nav-item dropdown language-switcher">\n    <a class="nav-link dropdown-toggle" href="#" id="langDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">\n      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Language\n    </a>\n    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="langDropdown">\n      ${items}\n    </div>\n  </li>`;
+            const dropdown = `  <li class="nav-item dropdown language-switcher">\n    <a class="nav-link dropdown-toggle" href="#" id="langDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">\n      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> ${menuLabel}\n    </a>\n    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="langDropdown">\n      ${items}\n    </div>\n  </li>`;
 
             // Insert before closing </ul> in navbar-nav
             return updated.replace(/(<ul\s+class=["']navbar-nav["'][^>]*>[\s\S]*?)(<\/ul>)/i, (match, before, closing) => {
@@ -1441,7 +1451,7 @@ async function updateI18nHeadsAndToggle() {
         if (enHtml && (trUrl || deUrl || enUrl)) {
             const enInserts = [enCanonical, ...alternates].filter(Boolean);
             enHtml = injectHead(enHtml, enInserts);
-            enHtml = injectLanguageLinks(enHtml, buildDropdownLinks('en'));
+            enHtml = injectLanguageLinks(enHtml, buildDropdownLinks('en'), 'en');
             await writeFileAsync(enFile, enHtml, 'utf8');
         }
 
@@ -1452,7 +1462,7 @@ async function updateI18nHeadsAndToggle() {
                 trInserts.push(`<meta name="description" content="${buildTrDescription(trTitle || enTitle)}">`);
             }
             trHtml = injectHead(trHtml, trInserts);
-            trHtml = injectLanguageLinks(trHtml, buildDropdownLinks('tr'));
+            trHtml = injectLanguageLinks(trHtml, buildDropdownLinks('tr'), 'tr');
             await writeFileAsync(trFile, trHtml, 'utf8');
         }
 
@@ -1469,7 +1479,7 @@ async function updateI18nHeadsAndToggle() {
                 deInserts.push(`<meta name="description" content="${buildDeDescription(deTitle || enTitle || trTitle)}">`);
             }
             deHtml = injectHead(deHtml, deInserts);
-            deHtml = injectLanguageLinks(deHtml, buildDropdownLinks('de'));
+            deHtml = injectLanguageLinks(deHtml, buildDropdownLinks('de'), 'de');
             await writeFileAsync(deFile, deHtml, 'utf8');
         }
     }
@@ -1478,6 +1488,22 @@ async function updateI18nHeadsAndToggle() {
 }
 
 // Enrich Blog SEO, BreadcrumbList & Article Schema, and normalize heading hierarchy across all articles
+const CRUMB_HOME = { en: 'Home', tr: 'Ana Sayfa', de: 'Startseite' };
+
+/** Pixel size of a local share image, from the file itself. */
+const imageDimCache = new Map();
+async function imageDims(url) {
+    const rel = String(url || '').replace(`${BASE_URL}/`, '');
+    if (imageDimCache.has(rel)) return imageDimCache.get(rel);
+    let dims = { width: '', height: '' };
+    try {
+        const m = await require('sharp')(rel).metadata();
+        dims = { width: String(m.width), height: String(m.height) };
+    } catch (_) { /* remote or missing: the tags are omitted */ }
+    imageDimCache.set(rel, dims);
+    return dims;
+}
+
 async function enrichBlogSEOAndSchema() {
     const pages = collectPages();
 
@@ -1505,6 +1531,9 @@ async function enrichBlogSEOAndSchema() {
                 const og = html.match(/<meta\b(?=[^>]*\bproperty=["']og:image["'])[^>]*\bcontent=["']([^"']+)["'][^>]*>/i);
                 if (og) image = og[1];
             }
+
+            const crumbHome = CRUMB_HOME[meta.lang] || CRUMB_HOME.en;
+            const imgDims = await imageDims(image);
 
             const primary = isBlogIndex
                 ? {
@@ -1560,12 +1589,12 @@ async function enrichBlogSEOAndSchema() {
                     "@id": `${meta.url}#breadcrumb`,
                     "itemListElement": isArticle
                         ? [
-                            { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/` },
+                            { "@type": "ListItem", "position": 1, "name": crumbHome, "item": `${BASE_URL}/` },
                             { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${BASE_URL}/BlogPosts.html` },
                             { "@type": "ListItem", "position": 3, "name": meta.title, "item": meta.url }
                         ]
                         : [
-                            { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/` },
+                            { "@type": "ListItem", "position": 1, "name": crumbHome, "item": `${BASE_URL}/` },
                             { "@type": "ListItem", "position": 2, "name": isBlogIndex ? 'Blog' : meta.title, "item": meta.url }
                         ]
                 }
@@ -1581,6 +1610,10 @@ async function enrichBlogSEOAndSchema() {
                 ['property', 'og:description', meta.description],
                 ['property', 'og:url', meta.url],
                 ['property', 'og:locale', meta.lang === 'tr' ? 'tr_TR' : meta.lang === 'de' ? 'de_DE' : 'en_US'],
+                // Real pixel size of the share image. Every page used to claim
+                // 1200x630 while the illustrations are 1536x1024 or 1024x682.
+                ['property', 'og:image:width', imgDims.width],
+                ['property', 'og:image:height', imgDims.height],
                 // article:* is meaningless on a non-article and Facebook ignores it.
                 ...(isArticle ? [
                     ['property', 'article:published_time', meta.datePublished],
@@ -1603,6 +1636,10 @@ async function enrichBlogSEOAndSchema() {
                 html = html.replace(/<script[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
             }
 
+            // RSS discovery: feed.xml existed but no page pointed to it.
+            html = html.replace(/<link\b[^>]*application\/rss\+xml[^>]*>/gi, '');
+            const feedLink = `<link href="${BASE_URL}/feed.xml" rel="alternate" title="Baha Erdoğan" type="application/rss+xml">`;
+
             const socialTags = social
                 .filter(([, , value]) => value)
                 .map(([attr, key, value]) => {
@@ -1611,7 +1648,7 @@ async function enrichBlogSEOAndSchema() {
                 })
                 .join('');
 
-            html = html.replace('</head>', `${socialTags}${keepOwnSchema ? '' : jsonLdTag}</head>`);
+            html = html.replace('</head>', `${feedLink}${socialTags}${keepOwnSchema ? '' : jsonLdTag}</head>`);
 
             html = html.replace(/<h5([^>]*class=["'][^"']*sidebar-title[^"']*["'][^>]*)>([\s\S]*?)<\/h5>/gi, '<h3$1>$2</h3>');
 
