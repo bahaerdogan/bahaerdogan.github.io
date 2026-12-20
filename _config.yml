@@ -1,0 +1,25 @@
+# GitHub Pages runs Jekyll over this repository before serving it. The site is
+# plain HTML produced by build.js, and none of it has front matter, so Jekyll
+# only copies files. This file decides which ones it copies.
+
+# Jekyll skips folders that start with a dot, which made
+# /.well-known/security.txt answer 404.
+include:
+  - .well-known
+
+# Build tooling, internal notes and vendor source maps. Without this list every
+# one of these could be downloaded from bahaerdogan.com.
+exclude:
+  - AUDIT-REPORT.md
+  - REMEDIATION.md
+  - MAINTENANCE_GUIDELINES.md
+  - build.js
+  - package.json
+  - package-lock.json
+  - node_modules
+  - tools
+  - cloudflare-worker
+  - lib/bootstrap/css/bootstrap.min.css.map
+  - lib/bootstrap/js/bootstrap.min.js.map
+  - lib/popper/popper.min.js.map.json
+  - lib/typed/typed.min.js.map

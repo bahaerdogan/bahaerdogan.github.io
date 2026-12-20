@@ -127,6 +127,8 @@ function buildBody(c) {
     + `<p class="mb-4">${c.intro}</p>${secs}</div>`;
 }
 
+const SKIP_LABEL = { en: 'Skip to main content', tr: 'Ana içeriğe atla', de: 'Zum Hauptinhalt springen' };
+
 for (const c of Object.values(CONTENT)) {
   let page = head + buildBody(c) + tail;
 
@@ -135,7 +137,16 @@ for (const c of Object.values(CONTENT)) {
   page = page
     .replace(/<html lang="[^"]*"/, `<html lang="${c.lang}"`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${c.title}</title>`)
-    .replace(/(<meta name="description" content=")[^"]*(")/, `$1${c.description}$2`)
+    // Matched in any attribute order: the minifier sorts attributes, so the
+    // shell carries `content="…" name="description"`. The old pattern expected
+    // `name` first, never matched, and all three policies shipped the blog
+    // index's English description.
+    .replace(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/i,
+      `<meta content="${c.description.replace(/"/g, '&quot;')}" name="description">`)
+    // The shell is the English blog index: its skip link is English and it
+    // loads the card filter script, which a policy page has no use for.
+    .replace(/(<a\b[^>]*href="#main-content"[^>]*>)[^<]*(<\/a>)/, `$1${SKIP_LABEL[c.lang] || SKIP_LABEL.en}$2`)
+    .replace(/<script\b[^>]*src="js\/blog-index\.min\.js"[^>]*><\/script>/g, '')
     .replace(new RegExp(`https://bahaerdogan\\.com/${SHELL}`, 'g'), `https://bahaerdogan.com/${c.file}`)
     .replace(new RegExp(SHELL.replace('.', '\\.'), 'g'), c.file);
 

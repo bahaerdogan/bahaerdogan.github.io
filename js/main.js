@@ -362,7 +362,7 @@
 					analyticsDesc: 'Ziyaretçilerin siteyi nasıl kullandığını anlamamıza yardımcı olur'
 				},
 				de: {
-					message: 'Diese Website verwendet Cookies, um Ihre Erfahrung zu verbessern und den Verkehr zu analysieren.',
+					message: 'Diese Website verwendet Cookies, um dein Erlebnis zu verbessern und die Zugriffe auszuwerten.',
 					accept: 'Alle akzeptieren',
 					reject: 'Alle ablehnen',
 					settings: 'Einstellungen',
@@ -427,10 +427,12 @@
 		},
 		
 		detectLanguage() {
-			const path = window.location.pathname;
-			if (path.includes('TR.html')) return 'tr';
-			if (path.includes('DE.html')) return 'de';
-			return 'en';
+			// Read from the page's own lang attribute. Matching "TR.html" or
+			// "DE.html" in the path missed every page named xxx-tr.html or
+			// xxx-de.html (and any URL served without .html), which then showed
+			// the English banner.
+			const lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+			return ['en', 'tr', 'de'].includes(lang) ? lang : 'en';
 		},
 		
 		showBanner() {

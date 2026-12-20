@@ -1076,6 +1076,46 @@ async function responsiveHomeBand() {
     }
 }
 
+/**
+ * Every article opens on its illustration, the page's LCP image, and it was
+ * served at full size everywhere: 300-560 KB into a 345px column on a phone,
+ * while the -480/-960/-1440 variants the blog cards use sat next to it unused.
+ *
+ * Column widths measured in the browser (Bootstrap container, .col-md-8):
+ * 730px from 1200, 610px from 992, 450px from 768, 510px from 576, and the
+ * viewport minus the 15px gutters below that.
+ */
+const ARTICLE_HERO_SIZES = '(min-width: 1200px) 730px, (min-width: 992px) 610px, ' +
+    '(min-width: 768px) 450px, (min-width: 576px) 510px, calc(100vw - 30px)';
+
+async function responsiveArticleHeroes() {
+    const { parse } = require('node-html-parser');
+    const B = require('./tools/blog-render.js');
+    let changed = 0;
+
+    for (const file of glob.sync('*.html')) {
+        if (NOT_ARTICLES.has(file)) continue;
+        const html = await readFileAsync(file, 'utf8');
+        const root = parse(html);
+        const img = root.querySelector('.post-thumb img');
+        const src = img && img.getAttribute('src');
+        if (!src || /^https?:/i.test(src)) continue;
+
+        const dims = (await B.probeDims([{ file, image: src }]))[file];
+        if (!dims || !dims.srcset) continue;
+
+        img.setAttribute('srcset', dims.srcset);
+        img.setAttribute('sizes', ARTICLE_HERO_SIZES);
+
+        const out = root.toString();
+        if (out !== html) {
+            await writeFileAsync(file, out, 'utf8');
+            changed++;
+        }
+    }
+    if (changed) console.log(`  article heroes: srcset updated on ${changed} page(s)`);
+}
+
 // Optimize and minify HTML files
 async function optimizeHTML() {
     const htmlFiles = glob.sync('*.html');
@@ -1441,16 +1481,49 @@ async function updateI18nHeadsAndToggle() {
 async function enrichBlogSEOAndSchema() {
     const pages = collectPages();
 
+    // The blog index lists the English articles in the order it renders them.
+    const enPosts = [...pages.values()]
+        .filter((m) => !NOT_ARTICLES.has(m.file) && !m.noindex && m.lang === 'en' && m.category)
+        .sort((a, b) => (a.datePublished < b.datePublished ? 1 : a.datePublished > b.datePublished ? -1 : a.title.localeCompare(b.title)));
+
     for (const [file, meta] of pages) {
-        // These two carry hand-authored schema and are left alone.
-        if (file === 'index.html' || file === 'BlogPosts.html') continue;
-        // Everything else still gets OpenGraph and a schema node — a legal page
-        // is not a BlogPosting, but it is not exempt from having a share card.
+        // Every page gets a full share card. The home page and the blog index used
+        // to be skipped entirely, so they carried og:image and nothing else and
+        // LinkedIn and X had to guess a title and description.
         const isArticle = !NOT_ARTICLES.has(file);
+        // The home page keeps its hand-authored Person/WebSite/ProfilePage schema.
+        const keepOwnSchema = file === 'index.html';
+        const isBlogIndex = file === 'BlogPosts.html';
         try {
             let html = await readFileAsync(file, 'utf8');
 
-            const primary = isArticle
+            // These two declare their share image by hand (the home band, the
+            // blog's default card). Without this, twitter:image on the home page
+            // pointed at a different picture than og:image.
+            let image = meta.image;
+            if (keepOwnSchema || isBlogIndex) {
+                const og = html.match(/<meta\b(?=[^>]*\bproperty=["']og:image["'])[^>]*\bcontent=["']([^"']+)["'][^>]*>/i);
+                if (og) image = og[1];
+            }
+
+            const primary = isBlogIndex
+                ? {
+                    "@type": "CollectionPage",
+                    "@id": `${meta.url}#webpage`,
+                    "url": meta.url,
+                    "name": meta.title,
+                    "description": meta.description,
+                    "inLanguage": meta.lang,
+                    "isPartOf": { "@type": "WebSite", "@id": `${BASE_URL}/#website`, "url": `${BASE_URL}/`, "name": "Baha Erdoğan" },
+                    "author": PERSON,
+                    "mainEntity": {
+                        "@type": "ItemList",
+                        "itemListElement": enPosts.map((p, i) => ({
+                            "@type": "ListItem", "position": i + 1, "url": p.url, "name": p.title
+                        }))
+                    }
+                }
+                : isArticle
                 ? {
                     "@type": "BlogPosting",
                     "@id": `${meta.url}#article`,
@@ -1493,7 +1566,7 @@ async function enrichBlogSEOAndSchema() {
                         ]
                         : [
                             { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/` },
-                            { "@type": "ListItem", "position": 2, "name": meta.title, "item": meta.url }
+                            { "@type": "ListItem", "position": 2, "name": isBlogIndex ? 'Blog' : meta.title, "item": meta.url }
                         ]
                 }
             ];
@@ -1517,7 +1590,7 @@ async function enrichBlogSEOAndSchema() {
                 ['name', 'twitter:card', 'summary_large_image'],
                 ['name', 'twitter:title', meta.title],
                 ['name', 'twitter:description', meta.description],
-                ['name', 'twitter:image', meta.image],
+                ['name', 'twitter:image', image],
             ];
             // Strip every tag this function owns, then re-insert the whole block in
             // a fixed order. Replacing tags in place while also re-appending the
@@ -1526,7 +1599,9 @@ async function enrichBlogSEOAndSchema() {
             for (const [attr, key] of social) {
                 html = html.replace(new RegExp(`<meta[^>]*${attr}=["']${key.replace(/:/g, '\\:')}["'][^>]*>`, 'gi'), '');
             }
-            html = html.replace(/<script[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
+            if (!keepOwnSchema) {
+                html = html.replace(/<script[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
+            }
 
             const socialTags = social
                 .filter(([, , value]) => value)
@@ -1536,7 +1611,7 @@ async function enrichBlogSEOAndSchema() {
                 })
                 .join('');
 
-            html = html.replace('</head>', `${socialTags}${jsonLdTag}</head>`);
+            html = html.replace('</head>', `${socialTags}${keepOwnSchema ? '' : jsonLdTag}</head>`);
 
             html = html.replace(/<h5([^>]*class=["'][^"']*sidebar-title[^"']*["'][^>]*)>([\s\S]*?)<\/h5>/gi, '<h3$1>$2</h3>');
 
@@ -2237,6 +2312,7 @@ async function build() {
         console.log('Restoring photo hero...');
         await renderHomeHeader();
         await responsiveHomeBand();
+        await responsiveArticleHeroes();
 
         console.log('Applying theme system (font preload, theme bootstrap, toggle)...');
         await applyThemeSystem();
