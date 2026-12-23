@@ -2598,15 +2598,6 @@ a.post-nav__link:hover {
 
 /* Related articles sit outside the 2-column article+sidebar row and span the
    full container width in a 3-column grid on desktop. */
-.post-grid--related { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-
-@media (max-width: 991px) { .post-grid--related { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
-
-@media (max-width: 640px) { .post-grid--related { grid-template-columns: minmax(0, 1fr); } }
-
-.post-grid--related .post-card__body { padding: 20px 20px 18px; }
-.post-grid--related .post-card__title { font-size: 1.08rem; }
-.post-grid--related .post-card__excerpt { display: block; }
 
 /*======================================================================
 //--//-->   2026 DESIGN SYSTEM
@@ -4856,3 +4847,54 @@ a.sr-only-focusable:active {
   .toc-inline .toc-list { margin: 0 0 1rem; }
   .toc-inline .toc-item a { padding-top: .4rem; padding-bottom: .4rem; }
 }
+
+/*--------------------------------------
+  Fixes, December 2026
+--------------------------------------*/
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* The section below opens with its own rule; two lines with a gap between
+   them read as an empty section. */
+.blog-mf .post-card:last-child,
+.post-related .post-card:last-child { border-bottom: 0; }
+
+#about .container { padding-top: 0; }
+
+.blog-hero { padding-top: clamp(2rem, 6vw, 4.5rem); }
+
+/* Hamburger: the cross is centred on the button, not placed by pixel offsets. */
+#mainNav .navbar-toggler { margin-right: -9px; }
+#mainNav .navbar-toggler:not(.collapsed) span:nth-child(1),
+#mainNav .navbar-toggler:not(.collapsed) span:nth-child(3) {
+  top: 50%;
+  left: 50%;
+  margin: -1.5px 0 0 -12.5px;
+}
+#mainNav .navbar-toggler span { transition: none; }
+
+@media (max-width: 1199.98px) {
+  #mainNav .language-switcher .dropdown-toggle .icon { margin-right: .3rem; }
+}
+
+/* The active filter is underlined; its count is not. */
+.blog-filter__count { display: inline-block; }
+
+.copyright-box, .legal-link { align-items: baseline; }
+.legal-link { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; }
+.legal-link button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.legal-link a:hover,
+.legal-link button:hover { color: var(--text); text-decoration: underline; }
+
+.not-found { padding: clamp(2.75rem, 7vw, 6rem) 0 0; }
+.not-found h1 { font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem); }
+.not-found p { max-width: 52ch; font-size: 1.15rem; color: var(--text-muted); }

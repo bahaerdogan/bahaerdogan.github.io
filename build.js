@@ -10,7 +10,7 @@ const readFileAsync = promisify(fs.readFile);
 const writeFileAsync = promisify(fs.writeFile);
 
 const {
-    BASE_URL, EXCLUDED, NOT_ARTICLES, PERSON,
+    BASE_URL, EXCLUDED, NOT_ARTICLES, BLOG_INDEX, PERSON,
     groupKeyOf, langOf, readMeta,
 } = require('./tools/site-meta');
 
@@ -216,7 +216,7 @@ async function renderBlogSurfaces() {
     const { CATEGORIES, categoryLabel } = require('./tools/site-meta.js');
 
     const HOME = { 'index.html': 'en' };
-    const INDEXES = { 'BlogPosts.html': 'en' };
+    const INDEXES = Object.fromEntries(Object.entries(BLOG_INDEX).map(([lang, file]) => [file, lang]));
 
     // --- Home page: newest six, in the existing #blog section ---
     for (const [file, lang] of Object.entries(HOME)) {
@@ -305,6 +305,70 @@ async function renderBlogSurfaces() {
 }
 
 /**
+ * The Turkish and German article lists.
+ *
+ * Only an English list existed, so "Blog" on a Turkish or German page led to
+ * English articles, and "Türkçe" / "Deutsch" on the homepage opened one
+ * arbitrary article. The two pages start as a copy of the English one; the
+ * text below is applied to all three on every build, and the cards, navigation,
+ * footer and hreflang links come from the later steps.
+ */
+async function ensureBlogIndexes() {
+    const { parse } = require('node-html-parser');
+    const TEXT = {
+        en: {
+            title: 'Articles on AI, technology and history | Baha Erdoğan',
+            description: 'Everything Baha Erdoğan has written, newest first: AI and machine learning, technology, Turkish history and economics.',
+            lede: 'Everything I have written, newest first. AI, technology, history and economics.',
+            skip: 'Skip to main content',
+        },
+        tr: {
+            title: 'Yapay zekâ, teknoloji ve tarih yazıları | Baha Erdoğan',
+            description: 'Baha Erdoğan\'ın bütün yazıları, en yenisi üstte: yapay zekâ ve makine öğrenmesi, teknoloji, Türk tarihi ve ekonomi.',
+            lede: 'Yazdığım her şey, en yenisi üstte. Yapay zekâ, teknoloji, tarih ve ekonomi.',
+            skip: 'Ana içeriğe atla',
+        },
+        de: {
+            title: 'Artikel über KI, Technologie und Geschichte | Baha Erdoğan',
+            description: 'Alles, was Baha Erdoğan geschrieben hat, das Neueste zuerst: KI und maschinelles Lernen, Technologie, türkische Geschichte und Wirtschaft.',
+            lede: 'Alles, was ich geschrieben habe, das Neueste zuerst. KI, Technologie, Geschichte und Wirtschaft.',
+            skip: 'Zum Hauptinhalt springen',
+        },
+    };
+
+    for (const [lang, file] of Object.entries(BLOG_INDEX)) {
+        const source = fs.existsSync(file) ? file : BLOG_INDEX.en;
+        const root = parse(await readFileAsync(source, 'utf8'));
+        const t = TEXT[lang];
+        root.querySelector('html').setAttribute('lang', lang);
+        root.querySelector('title').set_content(t.title);
+        root.querySelector('meta[name="description"]').setAttribute('content', t.description);
+        root.querySelector('meta[name="keywords"]')?.remove();
+        root.querySelector('.skip-nav a')?.set_content(t.skip);
+        root.querySelector('.blog-hero .subtitle-a').set_content(t.lede);
+        await writeFileAsync(file, root.toString(), 'utf8');
+    }
+}
+
+/** Names for the icon-only controls, in the language of the page. */
+async function labelIconControls() {
+    const L = {
+        en: { menu: 'Toggle navigation', top: 'Back to top' },
+        tr: { menu: 'Menüyü aç veya kapat', top: 'Başa dön' },
+        de: { menu: 'Menü öffnen oder schließen', top: 'Nach oben' },
+    };
+    for (const file of glob.sync('*.html')) {
+        const html = await readFileAsync(file, 'utf8');
+        const l = L[langOf(file)];
+        const label = (tag, text) => tag.replace(/\s+aria-label="[^"]*"/, '').replace(/>$/, ` aria-label="${text}">`);
+        const out = html
+            .replace(/<button\b(?=[^>]*\bnavbar-toggler\b)[^>]*>/g, (m) => label(m, l.menu))
+            .replace(/<a\b(?=[^>]*class="back-to-top")[^>]*>/g, (m) => label(m, l.top));
+        if (out !== html) await writeFileAsync(file, out, 'utf8');
+    }
+}
+
+/**
  * Unify all blog post pages onto a single canonical detail layout, header
  * banner (.intro-single with subtle eyebrow badge + breadcrumb), featured image
  * (.post-thumb), .post-meta with sole <h1>, and 2-column .row (.col-md-8 +
@@ -389,7 +453,7 @@ async function unifyBlogTemplates() {
             `<div class="container">` +
                 `<ol class="breadcrumb">` +
                     `<li class="breadcrumb-item"><a href="index.html">${B.esc(homeLabel)}</a></li>` +
-                    `<li class="breadcrumb-item"><a href="BlogPosts.html">Blog</a></li>` +
+                    `<li class="breadcrumb-item"><a href="${BLOG_INDEX[meta.lang]}">Blog</a></li>` +
                     `<li class="breadcrumb-item active" aria-current="page">${B.esc(meta.title)}</li>` +
                 `</ol>` +
             `</div>`;
@@ -525,7 +589,7 @@ async function unifyBlogTemplates() {
                 else legacyContact.remove();
             }
             const credits = footerParalax.querySelector('.credits');
-            if (credits) credits.set_content('');
+            if (credits) credits.remove();
         }
 
         // Normalize Leave a Reply & Comments wrapper column classes outside .blog-wrapper
@@ -558,8 +622,8 @@ async function localiseArticleChrome() {
         en: {
             search: 'Search', placeholder: 'Search for...', recent: 'Recent Posts', tags: 'Tags',
             series: 'Follow the Series', part: 'Part', current: 'Current',
-            leave: 'Leave a Reply', comments: 'Comments', name: 'Name *', email: 'Email *', comment: 'Comment *',
-            submit: 'Submit Comment', ok: 'Your comment has been submitted. Thank you!',
+            leave: 'Leave a comment', comments: 'Comments', name: 'Name *', email: 'Email *', comment: 'Comment *',
+            submit: 'Post comment', ok: 'Your comment has been submitted. Thank you!',
             fail: 'There was an error submitting your comment. Please try again.',
         },
         tr: {
@@ -611,6 +675,19 @@ async function localiseArticleChrome() {
                 `<p class="post-meta__line">${parts.join('<span class="post-card__dot" aria-hidden="true">·</span>')}</p>`);
         }
 
+        // A plain GET form to the article list, which filters by ?q=. The script
+        // it replaces jumped to the first match, or opened an alert() box.
+        const search = root.querySelector('#search-form');
+        if (search) {
+            search.setAttribute('action', BLOG_INDEX[meta.lang]);
+            search.setAttribute('method', 'get');
+            search.setAttribute('role', 'search');
+        }
+        root.querySelectorAll('#search-input').forEach((n) => {
+            n.setAttribute('name', 'q');
+            n.setAttribute('type', 'search');
+            n.setAttribute('required', '');
+        });
         set('.sidebar-search .sidebar-title', l.search);
         root.querySelectorAll('#search-input').forEach((n) => {
             n.setAttribute('placeholder', l.placeholder);
@@ -656,7 +733,20 @@ async function localiseArticleChrome() {
             form.querySelectorAll('button[type="submit"]').forEach((b) => b.set_content(B.esc(l.submit)));
         }
         const list = root.querySelector('#comments-container');
-        const listHeading = list && list.parentNode.querySelector('h3');
+        // Read the thread first, then answer it: the form used to sit on top.
+        const formWrap = form && form.closest('.container');
+        const listWrap = list && list.closest('.container');
+        if (formWrap && listWrap && formWrap.parentNode === listWrap.parentNode) {
+            const kids = formWrap.parentNode.childNodes;
+            if (kids.indexOf(formWrap) < kids.indexOf(listWrap)) {
+                formWrap.setAttribute('class', 'container mt-5 mb-5');
+                listWrap.setAttribute('class', 'container mt-5');
+                const formHtml = formWrap.toString();
+                formWrap.remove();
+                listWrap.insertAdjacentHTML('afterend', formHtml);
+            }
+        }
+        const listHeading = root.querySelector('#comments-container')?.parentNode.querySelector('h3');
         if (listHeading) listHeading.set_content(B.esc(l.comments));
 
         await writeFileAsync(file, root.toString(), 'utf8');
@@ -706,7 +796,7 @@ async function enhanceArticlePages() {
         const posts = B.collectPosts(lang);
         if (posts.length < 2) continue;
         const dims = await B.probeDims(posts);
-        const recentPosts = posts.slice(0, 5);
+        const recentPosts = posts.slice(0, 6);
 
         // Also include noindexed articles of this language for sidebar/recent-post cleanup
         const allLangFiles = glob.sync('*.html').filter((f) => !NOT_ARTICLES.has(f) && langOf(f) === lang);
@@ -750,7 +840,7 @@ async function enhanceArticlePages() {
                         const ul = w.querySelector('.list-sidebar');
                         if (ul) {
                             ul.set_content(
-                                recentPosts
+                                recentPosts.filter((rp) => rp.file !== file).slice(0, 5)
                                     .map((rp) => `<li><a href="${B.esc(rp.file)}">${B.esc(B.displayTitle(rp))}</a></li>`)
                                     .join('')
                             );
@@ -938,6 +1028,17 @@ async function applyThemeSystem() {
         priorInits.forEach((n) => n.remove());
         head.insertAdjacentHTML('afterbegin', `<script data-theme-init>${BOOTSTRAP}</script>`);
         if (priorInits.length !== 1) changed = true;
+
+        // Browser chrome matches the page. Every page but the homepage still
+        // carried the old template's bright blue.
+        const THEME_COLOR = '<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">'
+            + '<meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)">';
+        const colors = root.querySelectorAll('meta[name="theme-color"]');
+        if (colors.length !== 2 || !colors.every((n) => n.getAttribute('media'))) {
+            colors.forEach((n) => n.remove());
+            root.querySelector('meta[name="viewport"]').insertAdjacentHTML('afterend', THEME_COLOR);
+            changed = true;
+        }
 
         // Toggle sits beside the hamburger rather than inside the collapse, so
         // it stays reachable on mobile without opening the menu.
@@ -1146,8 +1247,8 @@ async function optimizeHTML() {
             if (!usesTyped) {
                 html = html.replace(/\n?\s*<script[^>]*src=["']lib\/typed\/typed\.min\.js["'][^>]*><\/script>/gi, '');
             }
-            // Blog listing script only needed on BlogPosts.html
-            if (!/BlogPosts\.html$/i.test(file)) {
+            // Blog listing script only needed on the article lists
+            if (!Object.values(BLOG_INDEX).includes(file)) {
                 html = html.replace(/\n?\s*<script[^>]*src=["']js\/blog\.min\.js["'][^>]*><\/script>/gi, '');
             }
 
@@ -1397,11 +1498,12 @@ async function updateI18nHeadsAndToggle() {
         const enHref = enFile || null;
         const buildDropdownLinks = (currentLang) => {
             if (!trFile && !deFile) {
-                // Standalone pages (index.html, BlogPosts.html, BlogTemplate.html)
+                // Pages without translations (index.html, 404.html): the other
+                // languages lead to that language's article list.
                 return [
                     { href: enHref || 'index.html', label: 'English', active: currentLang === 'en' },
-                    { href: 'WhyBuildingAiStartupIsHardTR.html', label: 'Türkçe', active: false },
-                    { href: 'AI-DefenseDE.html', label: 'Deutsch', active: false },
+                    { href: BLOG_INDEX.tr, label: 'Türkçe', active: false },
+                    { href: BLOG_INDEX.de, label: 'Deutsch', active: false },
                 ];
             }
             return [
@@ -1507,10 +1609,8 @@ async function imageDims(url) {
 async function enrichBlogSEOAndSchema() {
     const pages = collectPages();
 
-    // The blog index lists the English articles in the order it renders them.
-    const enPosts = [...pages.values()]
-        .filter((m) => !NOT_ARTICLES.has(m.file) && !m.noindex && m.lang === 'en' && m.category)
-        .sort((a, b) => (a.datePublished < b.datePublished ? 1 : a.datePublished > b.datePublished ? -1 : a.title.localeCompare(b.title)));
+    // Each blog index lists its language's articles in the order it renders them.
+    const postsIn = require('./tools/blog-render.js').collectPosts;
 
     for (const [file, meta] of pages) {
         // Every page gets a full share card. The home page and the blog index used
@@ -1519,7 +1619,7 @@ async function enrichBlogSEOAndSchema() {
         const isArticle = !NOT_ARTICLES.has(file);
         // The home page keeps its hand-authored Person/WebSite/ProfilePage schema.
         const keepOwnSchema = file === 'index.html';
-        const isBlogIndex = file === 'BlogPosts.html';
+        const isBlogIndex = file === BLOG_INDEX[meta.lang];
         try {
             let html = await readFileAsync(file, 'utf8');
 
@@ -1547,7 +1647,7 @@ async function enrichBlogSEOAndSchema() {
                     "author": PERSON,
                     "mainEntity": {
                         "@type": "ItemList",
-                        "itemListElement": enPosts.map((p, i) => ({
+                        "itemListElement": postsIn(meta.lang).map((p, i) => ({
                             "@type": "ListItem", "position": i + 1, "url": p.url, "name": p.title
                         }))
                     }
@@ -1590,7 +1690,7 @@ async function enrichBlogSEOAndSchema() {
                     "itemListElement": isArticle
                         ? [
                             { "@type": "ListItem", "position": 1, "name": crumbHome, "item": `${BASE_URL}/` },
-                            { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${BASE_URL}/BlogPosts.html` },
+                            { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${BASE_URL}/${BLOG_INDEX[meta.lang]}` },
                             { "@type": "ListItem", "position": 3, "name": meta.title, "item": meta.url }
                         ]
                         : [
@@ -1719,64 +1819,6 @@ async function generateLlmsTxt() {
 }
 
 /**
- * Generate the sidebar search script as an external file, per language.
- *
- * Every page previously carried this list inline, hardcoded and slightly
- * different, which produced ~65 distinct inline scripts. Combined with the
- * per-page GA config below, the CSP needed 90 SHA-256 hashes and broke whenever
- * any page changed. Now there are three cacheable files and one hash.
- */
-async function generateSearchScripts() {
-    const pages = collectPages();
-    const KEYWORDS = (title) => [...new Set(
-        title.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(w => w.length > 3)
-    )];
-
-    for (const lang of ['en', 'tr', 'de']) {
-        const posts = [...pages.values()]
-            .filter(m => !NOT_ARTICLES.has(m.file) && !m.noindex && m.lang === lang)
-            .map(m => ({ title: m.title, url: m.file, keywords: KEYWORDS(m.title) }));
-        if (!posts.length) continue;
-
-        const notFound = { en: 'No matching posts found.', tr: 'Eşleşen yazı bulunamadı.', de: 'Keine passenden Beiträge gefunden.' }[lang];
-
-        const code = `// Generated by build.js — do not edit.
-(function () {
-  var blogPosts = ${JSON.stringify(posts)};
-  function searchBlog() {
-    var input = document.getElementById('search-input');
-    if (!input) return false;
-    var q = input.value.toLowerCase().trim();
-    if (!q) return false;
-    var hit = blogPosts.filter(function (p) {
-      return p.title.toLowerCase().indexOf(q) !== -1 || p.keywords.some(function (k) { return k.indexOf(q) !== -1; });
-    })[0];
-    if (hit) { window.location.href = hit.url; } else { alert(${JSON.stringify(notFound)}); }
-    return false;
-  }
-  window.searchBlog = searchBlog;
-
-  // Bound here rather than with an inline onsubmit attribute, which a
-  // Content-Security-Policy that carries script hashes will refuse to run.
-  // The markup previously called handleSearch(), a *different* function in
-  // main.js built on a hardcoded two-entry list, so the sidebar search could
-  // only ever find two of the ${posts.length} posts and reported every other
-  // query as "not found".
-  document.addEventListener('DOMContentLoaded', function () {
-    var form = document.getElementById('search-form');
-    if (form) form.addEventListener('submit', function (e) { e.preventDefault(); searchBlog(); });
-  });
-})();
-`;
-        const file = `js/blog-search${lang === 'en' ? '' : '-' + lang}.js`;
-        await writeFileAsync(file, code, 'utf8');
-        const min = await Terser.minify(code, { compress: true, mangle: true });
-        await writeFileAsync(file.replace('.js', '.min.js'), min.code, 'utf8');
-    }
-    console.log('Generated external blog-search scripts (replaces ~65 distinct inline scripts)');
-}
-
-/**
  * Replace the per-page inline search data and the per-page GA config with
  * references that are byte-identical across the site.
  */
@@ -1784,15 +1826,9 @@ async function externaliseInlineScripts() {
     for (const file of glob.sync('*.html')) {
         let html = await readFileAsync(file, 'utf8');
         const before = html;
-        const lang = langOf(file);
-        const src = `js/blog-search${lang === 'en' ? '' : '-' + lang}.min.js`;
-
-        html = html.replace(/<script(?![^>]*\ssrc=)[^>]*>\s*(?:const|var)\s+blogPosts\s*=[\s\S]*?<\/script>/gi,
-            fs.existsSync(src) ? `<script src="${src}" defer="defer"></script>` : '');
-
-        if (html.includes('id="search-form"') && fs.existsSync(src) && !html.includes(`src="${src}"`)) {
-            html = html.replace(/<\/body>/i, `<script src="${src}" defer="defer"></script></body>`);
-        }
+        // Sidebar search is a plain form now (see localiseArticleChrome).
+        html = html.replace(/<script(?![^>]*\ssrc=)[^>]*>\s*(?:const|var)\s+blogPosts\s*=[\s\S]*?<\/script>/gi, '');
+        html = html.replace(/<script\b[^>]*js\/blog-search[^>]*><\/script>/gi, '');
 
         // GA4 already records document.title, so the hardcoded page_title/page_location
         // object only served to make every page's inline script unique.
@@ -1921,9 +1957,9 @@ async function normaliseNavigation() {
         if (!m) continue;
 
         const isHome = file === 'index.html';
-        const isBlogIndex = file === 'BlogPosts.html';
+        const isBlogIndex = file === BLOG_INDEX[langOf(file)];
         // Articles sit under Blog; the privacy pages sit under nothing in the nav.
-        const underBlog = !isHome && !/^privacy/.test(file);
+        const underBlog = !isHome && !/^(privacy|404)/.test(file);
         const labels = LABELS[langOf(file)] || LABELS.en;
 
         // The language switcher is always the final <li>; keep it byte-for-byte.
@@ -1932,7 +1968,7 @@ async function normaliseNavigation() {
 
         const items = SECTIONS.map((section, i) => {
             let href;
-            if (section === 'blog') href = isHome ? '#blog' : 'BlogPosts.html';
+            if (section === 'blog') href = isHome ? '#blog' : BLOG_INDEX[langOf(file)];
             else if (isHome) href = `#${section}`;
             else href = section === 'home' ? 'index.html' : `index.html#${section}`;
 
@@ -2085,6 +2121,7 @@ async function fixVisibleBreadcrumbs() {
 async function ensureFooterAndLegalLink() {
     const LABEL = { en: 'Privacy Policy', tr: 'Gizlilik Politikası', de: 'Datenschutz' };
     const HREF = { en: 'privacy.html', tr: 'privacy-tr.html', de: 'privacy-de.html' };
+    const COOKIES = { en: 'Cookie settings', tr: 'Çerez ayarları', de: 'Cookie-Einstellungen' };
     const COPYRIGHT = {
         en: '&copy; Copyright <strong>Baha Erdoğan</strong>. All Rights Reserved',
         tr: '&copy; <strong>Baha Erdoğan</strong>. Tüm hakları saklıdır.',
@@ -2102,7 +2139,10 @@ async function ensureFooterAndLegalLink() {
         let html = await readFileAsync(file, 'utf8');
         const before = html;
         const lang = langOf(file);
-        const link = `<p class="legal-link"><a href="${HREF[lang]}">${LABEL[lang]}</a></p>`;
+        // Consent has to be as easy to withdraw as to give, so the dialog the
+        // banner opens stays reachable after the banner is gone (js/main.js).
+        const link = `<p class="legal-link"><a href="${HREF[lang]}">${LABEL[lang]}</a>`
+            + `<button type="button" data-cookie-settings>${COOKIES[lang]}</button></p>`;
         const copyright = `<p class="copyright">${COPYRIGHT[lang]}</p>`;
 
         if (!/<footer[\s>]/i.test(html)) {
@@ -2111,7 +2151,8 @@ async function ensureFooterAndLegalLink() {
                 html = html.replace('</main>', `</main>${footerFor(copyright + link)}`);
                 added++;
             }
-        } else if (!html.includes('class="legal-link"')) {
+        } else {
+            html = html.replace(/<p class="legal-link">[\s\S]*?<\/p>/g, '');
             html = html.replace(/(<p class="copyright">[\s\S]*?<\/p>)/, `$1${link}`);
             linked++;
         }
@@ -2318,6 +2359,9 @@ async function build() {
         console.log('Converting images to WebP...');
         await convertToWebP();
 
+        console.log('Preparing the article lists (en, tr, de)...');
+        await ensureBlogIndexes();
+
         console.log('Unifying blog post templates...');
         await unifyBlogTemplates();
 
@@ -2354,9 +2398,6 @@ async function build() {
         console.log('Applying theme system (font preload, theme bootstrap, toggle)...');
         await applyThemeSystem();
 
-        console.log('Generating search scripts...');
-        await generateSearchScripts();
-
         console.log('Externalising inline scripts...');
         await externaliseInlineScripts();
 
@@ -2369,6 +2410,7 @@ async function build() {
 
         console.log('Ensuring footers and privacy link...');
         await ensureFooterAndLegalLink();
+        await labelIconControls();
 
         console.log('Normalising navigation, brand name, breadcrumbs and dead links...');
         await normaliseNavigation();

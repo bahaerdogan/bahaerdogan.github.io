@@ -443,6 +443,26 @@
     <loc>https://bahaerdogan.com/BlogPosts.html</loc>
     <lastmod>2026-11-05T09:27:58+03:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://bahaerdogan.com/BlogPosts.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bahaerdogan.com/BlogPostsTR.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://bahaerdogan.com/BlogPostsDE.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bahaerdogan.com/BlogPosts.html" />
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bahaerdogan.com/BlogPostsTR.html</loc>
+    <lastmod>2026-12-21T02:54:12+03:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bahaerdogan.com/BlogPosts.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bahaerdogan.com/BlogPostsTR.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://bahaerdogan.com/BlogPostsDE.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bahaerdogan.com/BlogPosts.html" />
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bahaerdogan.com/BlogPostsDE.html</loc>
+    <lastmod>2026-12-21T02:54:12+03:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bahaerdogan.com/BlogPosts.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bahaerdogan.com/BlogPostsTR.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://bahaerdogan.com/BlogPostsDE.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bahaerdogan.com/BlogPosts.html" />
     <priority>0.7</priority>
   </url>

@@ -3,7 +3,7 @@
 	var nav = $('#mainNav');
 	if (!nav.length) nav = $('nav').first();
 	var navHeight = nav.outerHeight() || 70;
-	var easeName = ($.easing && $.easing.easeInOutExpo) ? "easeInOutExpo" : "swing";
+	var calmMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	// Keep the address bar clean (/ and /#section) when served over HTTP(S),
 	// while using relative index.html links in markup so file:// and subdirectory
@@ -41,61 +41,28 @@
 		}
 	});
 
-	$('.back-to-top').click(function(e){
+	$('.back-to-top').click(function (e) {
 		e.preventDefault();
-		$('html, body').animate({scrollTop: 0}, 1500, easeName);
-		return false;
+		window.scrollTo({ top: 0, behavior: calmMotion ? 'auto' : 'smooth' });
 	});
 
-	// Improved scroll to top functionality.
-	// `.floating-action-btn` is included because its markup called an inline
-	// onclick="scrollToTop()" that was never defined anywhere — the button threw
-	// a ReferenceError on every click. Inline handlers are also blocked by a CSP
-	// that carries script hashes, so the binding belongs here either way.
-	$('.scrolltop-mf, .floating-action-btn').on("click", function (e) {
-		e.preventDefault();
-		$('html, body').animate({
-			scrollTop: 0
-		}, 1000);
-	});
-
-	// Counter initialization with viewport check
-	const initCounter = () => {
-		if ($('.counter').length && $.fn.counterUp) {
-			$('.counter').counterUp({
-				delay: 15,
-				time: 2000
+	// In-page links scroll natively (scroll-behavior and scroll-padding-top in
+	// style.css), which also keeps #about in the address bar. The open phone menu
+	// is the exception: it pushes the page down, so it has to close before the
+	// target's position is right.
+	$('.js-scroll').on('click', function (e) {
+		var menu = $('#navbarDefault');
+		if (!menu.hasClass('show')) return;
+		var href = $(this).attr('href') || '';
+		var target = href.length > 1 && href.charAt(0) === '#' && document.getElementById(href.slice(1));
+		if (target) {
+			e.preventDefault();
+			menu.one('hidden.bs.collapse', function () {
+				target.scrollIntoView();
+				window.history.replaceState(null, '', href);
 			});
 		}
-	};
-	
-	// Initialize counter when element is in viewport
-	$(window).on('scroll', function() {
-		initCounter();
-	});
-
-	// Enhanced smooth scrolling navigation (only for in-page #hash links;
-	// cross-page links like index.html#about must navigate normally)
-	$('a.js-scroll').on("click", function (e) {
-		const rawHref = $(this).attr('href') || '';
-		if (!rawHref.startsWith('#') || rawHref === '#') return;
-		var target = $(this.hash);
-		target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
-		if (target.length) {
-			e.preventDefault();
-			navHeight = nav.outerHeight() || 70;
-			$('html, body').animate({
-				scrollTop: (target.offset().top - navHeight + 5)
-			}, 1000, easeName);
-			return false;
-		}
-	});
-
-	// Responsive menu handling
-	$('.js-scroll').on("click", function () {
-		if ($.fn && $.fn.collapse) {
-			$('.navbar-collapse').collapse('hide');
-		}
+		menu.collapse('hide');
 	});
 
 	// Only initialize scrollspy on pages whose navbar has in-page section anchors
@@ -106,7 +73,7 @@
 		try {
 			$('body').scrollspy({
 				target: '#mainNav',
-				offset: navHeight
+				offset: 90 // just past scroll-padding-top, so the clicked section is the active one
 			});
 		} catch (e) {
 			console.warn('Scrollspy initialization failed:', e);
@@ -117,7 +84,6 @@
 	$(window).trigger('scroll');
 	$(window).on('scroll', function () {
 		var pixels = 50;
-		var top = 1200;
 		var scroll = $(window).scrollTop();
 
 		if (scroll > pixels) {
@@ -125,115 +91,7 @@
 		} else {
 			$('#mainNav').addClass('navbar-trans').removeClass('navbar-reduce');
 		}
-
-		if (scroll > top) {
-			$('.scrolltop-mf').fadeIn(1000, easeName);
-		} else {
-			$('.scrolltop-mf').fadeOut(1000, easeName);
-		}
 	});
-
-	// Enhanced text slider initialization with mobile optimization
-	const initTextSlider = () => {
-		if ($('.text-slider').length === 1) {
-			try {
-				// Roles come from the markup so the typed copy matches what
-				// crawlers read in .text-slider-items.
-				var strings = $('.text-slider-items').text().split(',')
-					.map(function(s) { return s.trim(); })
-					.filter(Boolean);
-				if (!strings.length) {
-					strings = ['Computer Engineer', 'AI R&D Specialist', 'Problem Solver'];
-				}
-
-				// No endless retyping for reduced-motion users: show the roles once.
-				if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-					$('.text-slider').text(strings.join(' · ')).css('white-space', 'normal').show();
-					return;
-				}
-
-				// Destroy existing instance if it exists
-				if (window.typedInstance) {
-					window.typedInstance.destroy();
-				}
-				
-				// Mobile-specific settings
-                const isMobile = window.innerWidth <= 768;
-                const typeSpeed = isMobile ? 60 : 60;
-                const backSpeed = isMobile ? 45 : 40;
-                const backDelay = isMobile ? 2200 : 1500;
-				
-				window.typedInstance = new Typed('.text-slider', {
-					strings: strings,
-					typeSpeed: typeSpeed,
-					loop: true,
-					backDelay: backDelay,
-					backSpeed: backSpeed,
-					smartBackspace: true,
-					showCursor: true,
-					cursorChar: '|',
-					fadeOut: false,
-					autoInsertCss: true,
-                    onStringTyped: function() {
-                        $('.text-slider').css({
-                            'white-space': 'nowrap',
-                            'display': 'inline-block',
-                            'vertical-align': 'baseline',
-                            'line-height': '1'
-                        });
-                    },
-					onBegin: function(self) {
-						// Ensure proper initialization
-						$('.text-slider-items').hide();
-						$('.text-slider').show();
-					},
-					onComplete: function(self) {
-						// Ensure cursor is visible
-						$('.typed-cursor').show();
-					}
-				});
-			} catch (e) {
-				console.warn('Typed.js initialization failed:', e);
-				// Fallback: show static text
-				$('.text-slider-items').show();
-				$('.text-slider').hide();
-			}
-		}
-	};
-	
-	// Initialize text slider after page load
-	$(document).ready(function() {
-		// Small delay to ensure DOM is ready
-		setTimeout(initTextSlider, 100);
-	});
-
-	// Improved testimonial carousel
-	if ($('#testimonial-mf').length) {
-		$('#testimonial-mf').owlCarousel({
-			margin: 20,
-			autoplay: true,
-			autoplayTimeout: 4000,
-			autoplayHoverPause: true,
-			responsive: {
-				0: {
-					items: 1,
-				},
-				768: {
-					items: 2,
-				},
-				992: {
-					items: 3,
-				}
-			},
-			nav: true,
-			dots: true,
-			loop: true,
-			navText: [
-				'<i class="ion-chevron-left"></i>',
-				'<i class="ion-chevron-right"></i>'
-			]
-		});
-	}
 
 	// Handle window resize events
 	let resizeTimer;
@@ -244,62 +102,8 @@
 			if (hasInPageNav && $.fn && $.fn.scrollspy && $('body').data('bs.scrollspy')) {
 				$('body').scrollspy('refresh');
 			}
-			
-			// Reinitialize text slider on resize for better mobile sync
-			if (window.innerWidth <= 768) {
-				setTimeout(initTextSlider, 100);
-			}
 		}, 250);
 	});
-
-	// Initialize the blog carousel (only if plugin and element exist)
-	if ($.fn && $.fn.owlCarousel && $(".blog-carousel").length) {
-		$(".blog-carousel").owlCarousel({
-			loop: true,
-			margin: 20,
-			nav: true,
-			dots: true,
-			autoplay: true,
-			autoplayTimeout: 5000,
-			autoplayHoverPause: true,
-			responsive: {
-				0: {
-					items: 1
-				},
-				768: {
-					items: 2
-				},
-				992: {
-					items: 3
-				}
-			}
-		});
-	}
-
-	// Language toggle functionality
-	const languageToggle = $('#language-toggle');
-	
-    if (languageToggle.length) {
-        languageToggle.on('click', function(e) {
-            const href = $(this).attr('href');
-            // If href is provided and not a placeholder, follow it
-            if (href && href !== '#' && href.trim() !== '') {
-                // allow default navigation
-                return;
-            }
-            // Otherwise compute fallback based on current file
-            e.preventDefault();
-            const currentPath = window.location.pathname;
-            const filename = currentPath.split('/').pop();
-            if (filename.includes('TR.html')) {
-                const englishVersion = filename.replace('TR.html', '.html');
-                window.location.href = englishVersion;
-            } else {
-                const turkishVersion = filename.replace('.html', 'TR.html');
-                window.location.href = turkishVersion;
-            }
-        });
-    }
 
 	// Cookie Consent System
 	const CookieConsent = {
@@ -323,20 +127,28 @@
 		},
 		
 		checkExistingConsent() {
-			const consent = localStorage.getItem(this.STORAGE_KEY);
+			const consent = this.storedConsent();
 			if (consent) {
-				const consentData = JSON.parse(consent);
-				this.updateConsent(consentData.analytics);
+				this.updateConsent(consent.analytics);
 				return;
 			}
 			// Show banner if no consent found
 			setTimeout(() => this.showBanner(), 1000);
 		},
 		
+		/** The saved choice, or null when there is none or it cannot be read. */
+		storedConsent() {
+			try {
+				return JSON.parse(localStorage.getItem(this.STORAGE_KEY));
+			} catch (e) {
+				return null;
+			}
+		},
+		
 		createConsentBanner() {
 			const languages = {
 				en: {
-					message: 'This website uses cookies to improve your experience and analyze traffic.',
+					message: 'I use Google Analytics to see which articles get read. It sets no cookies unless you accept.',
 					accept: 'Accept All',
 					reject: 'Reject All', 
 					settings: 'Settings',
@@ -346,10 +158,10 @@
 					close: 'Close',
 					title: 'Cookie Settings',
 					necessaryDesc: 'Required for basic site functionality',
-					analyticsDesc: 'Help us understand how visitors interact with our website'
+					analyticsDesc: 'Shows me which articles get read'
 				},
 				tr: {
-					message: 'Bu web sitesi deneyiminizi iyileştirmek ve trafiği analiz etmek için çerezler kullanır.',
+					message: 'Hangi yazıların okunduğunu görmek için Google Analytics kullanıyorum. Siz kabul etmeden çerez yazılmaz.',
 					accept: 'Tümünü Kabul Et',
 					reject: 'Tümünü Reddet',
 					settings: 'Ayarlar', 
@@ -359,10 +171,10 @@
 					close: 'Kapat',
 					title: 'Çerez Ayarları',
 					necessaryDesc: 'Sitenin temel işlevleri için gereklidir',
-					analyticsDesc: 'Ziyaretçilerin siteyi nasıl kullandığını anlamamıza yardımcı olur'
+					analyticsDesc: 'Hangi yazıların okunduğunu gösterir'
 				},
 				de: {
-					message: 'Diese Website verwendet Cookies, um dein Erlebnis zu verbessern und die Zugriffe auszuwerten.',
+					message: 'Ich nutze Google Analytics, um zu sehen, welche Artikel gelesen werden. Ohne deine Zustimmung werden keine Cookies gesetzt.',
 					accept: 'Alle akzeptieren',
 					reject: 'Alle ablehnen',
 					settings: 'Einstellungen',
@@ -372,7 +184,7 @@
 					close: 'Schließen',
 					title: 'Cookie-Einstellungen',
 					necessaryDesc: 'Für die grundlegenden Funktionen der Website erforderlich',
-					analyticsDesc: 'Hilft uns zu verstehen, wie Besucher die Website nutzen'
+					analyticsDesc: 'Zeigt mir, welche Artikel gelesen werden'
 				}
 			};
 			
@@ -424,6 +236,12 @@
 					if (button) this[button.dataset.cookieAction]();
 				});
 			});
+			document.addEventListener('click', (event) => {
+				if (event.target.closest('[data-cookie-settings]')) this.showSettings();
+			});
+			document.addEventListener('keydown', (event) => {
+				if (event.key === 'Escape') this.hideSettings();
+			});
 		},
 		
 		detectLanguage() {
@@ -447,12 +265,20 @@
 		
 		showSettings() {
 			const modal = document.getElementById('cookie-settings');
-			if (modal) modal.style.display = 'flex';
+			if (!modal) return;
+			const box = document.getElementById('analytics-consent');
+			const consent = this.storedConsent();
+			box.checked = Boolean(consent && consent.analytics);
+			this.openedFrom = document.activeElement;
+			modal.style.display = 'flex';
+			box.focus();
 		},
 		
 		hideSettings() {
 			const modal = document.getElementById('cookie-settings');
-			if (modal) modal.style.display = 'none';
+			if (!modal || modal.style.display === 'none') return;
+			modal.style.display = 'none';
+			if (this.openedFrom) this.openedFrom.focus();
 		},
 		
 		acceptAll() {
@@ -480,7 +306,21 @@
 				analytics: analytics,
 				timestamp: new Date().toISOString()
 			};
-			localStorage.setItem(this.STORAGE_KEY, JSON.stringify(consent));
+			try {
+				localStorage.setItem(this.STORAGE_KEY, JSON.stringify(consent));
+			} catch (e) { /* storage blocked: the choice lasts for this page */ }
+			if (!analytics) this.clearAnalyticsCookies();
+		},
+		
+		/** Withdrawing consent also removes what was written while it was given. */
+		clearAnalyticsCookies() {
+			const domain = window.location.hostname.replace(/^www\./, '');
+			document.cookie.split(';').map((c) => c.split('=')[0].trim())
+				.filter((name) => /^_ga/.test(name))
+				.forEach((name) => {
+					document.cookie = `${name}=; Max-Age=0; path=/`;
+					document.cookie = `${name}=; Max-Age=0; path=/; domain=.${domain}`;
+				});
 		},
 		
 		updateConsent(analytics) {
@@ -489,12 +329,8 @@
 			// already holding. Re-running `config` here used to send a *second*
 			// page_view — once when consent was granted, and again on every
 			// subsequent page load for a returning visitor who had accepted.
-			gtag('consent', 'update', {
-				analytics_storage: analytics ? 'granted' : 'denied',
-				ad_storage: analytics ? 'granted' : 'denied',
-				ad_user_data: analytics ? 'granted' : 'denied',
-				ad_personalization: analytics ? 'granted' : 'denied'
-			});
+			// Advertising storage stays denied: the dialog only asks about analytics.
+			gtag('consent', 'update', { analytics_storage: analytics ? 'granted' : 'denied' });
 		},
 		
 	};
@@ -508,46 +344,9 @@
 	// real post index and binds the form itself. The version that used to live here
 	// shadowed it with a hardcoded two-entry list, so most searches found nothing.
 
-	// Comment system functionality
-	const initCommentSystem = () => {
-		const commentForm = document.getElementById('comment-form');
-		const successMessage = document.getElementById('comment-success');
-		const errorMessage = document.getElementById('comment-error');
-		const commentsContainer = document.getElementById('comments-container');
-		
-        if (commentForm && typeof handleCommentSubmission === 'function') {
-            commentForm.addEventListener('submit', handleCommentSubmission);
-        }
-        if (typeof loadComments === 'function') {
-            loadComments();
-        }
-	};
-
-	// Comment submission is now handled by comments-system.js using Cloudflare Workers
-	const handleCommentSubmission = async (event) => {
-		event.preventDefault();
-		// Comment submission handled by comments-system.js
-	};
-
-	// Handle scroll to section when page loads with hash
-	$(window).on('load', function() {
-		if (window.location.hash) {
-			const hash = window.location.hash;
-			const target = $(hash);
-			if (target.length) {
-				navHeight = nav.outerHeight() || 70;
-				$('html, body').animate({
-					scrollTop: (target.offset().top - navHeight + 5)
-				}, 1000, easeName);
-			}
-		}
-	});
-
 	// Initialize all components
 	document.addEventListener('DOMContentLoaded', () => {
 		CookieConsent.init();
-		initCommentSystem();
-		// ... other existing initializations ...
 	});
 
 })(jQuery);

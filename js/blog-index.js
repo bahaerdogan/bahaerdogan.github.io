@@ -37,6 +37,12 @@
     var query = '';
     var shown = PAGE;
 
+    // Lower case without accents, so "yapay zeka" finds "Yapay Zekâ" and the
+    // Turkish dotted and dotless i match either way.
+    function fold(s) {
+      return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+    }
+
     // Cache each card's searchable text once rather than re-reading the DOM on
     // every keystroke.
     cards.concat(featured ? [featured] : []).forEach(function (card) {
@@ -46,7 +52,7 @@
       // visible text alone never matched a tag query — "orchestration" returned
       // nothing despite being a tag on two posts. The build emits them as
       // data-tags; they are appended to the haystack here.
-      card._haystack = ((card.textContent || '') + ' ' + (card.getAttribute('data-tags') || '')).toLowerCase();
+      card._haystack = fold((card.textContent || '') + ' ' + (card.getAttribute('data-tags') || ''));
     });
 
     function matches(card) {
@@ -89,11 +95,18 @@
     });
 
     if (input) {
+      // The search box on article pages sends its text here as ?q=.
+      var asked = new URLSearchParams(location.search).get('q');
+      if (asked) {
+        input.value = asked;
+        query = fold(asked).trim();
+      }
+
       var timer;
       input.addEventListener('input', function () {
         clearTimeout(timer);
         timer = setTimeout(function () {
-          query = input.value.toLowerCase().trim();
+          query = fold(input.value).trim();
           apply(true);
         }, 120);
       });

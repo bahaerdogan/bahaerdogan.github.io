@@ -35,8 +35,6 @@ Wir stecken mitten in einem Übergang, und wie stark KI unser Leben verändern w
 Bezahlt wurde nie der Schweiß an sich. Bezahlt wurde das Ergebnis, und das Urteilsvermögen und die Verantwortung, die nötig sind, um dorthin zu kommen. KI ändert, wie viel Mühe ein Ergebnis kostet. Sie ändert nicht, wer dafür geradesteht.
 Den Wandel annehmen, ohne an Qualität zu verlieren
 Wie bei jedem technologischen Sprung kommt es darauf an, das Ergebnis im Blick zu behalten. Genieß den Prozess und auch die Zeit, die dir die Werkzeuge zurückgeben, aber werde nicht so abhängig von ihnen, dass du nicht mehr beurteilen kannst, ob ihre Ausgabe etwas taugt. Am Ende zählt weiterhin die Qualität der Arbeit, und die Bereitschaft, sich anzupassen, sorgt dafür, dass das so bleibt.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -70,8 +68,6 @@ Der Tag, an dem sie Ergenekon verließen, geriet nie in Vergessenheit. Jedes Jah
 Woher die Geschichte stammt
 Ergenekon ist vor allem durch zwei Chroniken überliefert. Die ältere ist Dschami' at-tawarich, die große Weltgeschichte, die Raschid ad-Din, Wesir des mongolischen Ilchanats, Anfang des 14. Jahrhunderts zusammenstellte. Dort finden sich schon das verborgene Tal, die siebzig Blasebälge, die den Berg schmelzen, und die jährliche Zeremonie, bei der glühendes Eisen geschmiedet wird, allerdings als Geschichte der Vorfahren der Mongolen. Die zweite ist Şecere-i Türk (Der Stammbaum der Türken), im 17. Jahrhundert von Abu l-Ghazi Bahadur Khan verfasst, dem Herrscher von Chiwa. Sie erzählt das Epos als Teil der Geschichte der Türken und ist die wichtigste Quelle für die Fassung, die man heute in der Türkei kennt. Der Wolf als Führer und Ahne ist noch viel älter: Chinesische Chroniken berichten, dass die Göktürken glaubten, von einer Wölfin abzustammen.
 Für Türken ist Ergenekon vor allem eine Geschichte von Widerstandskraft und Wiedergeburt: ein Volk am Rand der Auslöschung, das im Verborgenen überlebt, wieder erstarkt und sich mit der Führung des grauen Wolfs und der eigenen Hände Kraft seinen Platz in der Welt zurückerobert.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -160,8 +156,6 @@ Code-Editoren (VS Code, Xcode)
 ⌘ + / – Zeile aus- oder einkommentieren
 Eigene Kürzel anlegen
 Fehlt einer App ein Kürzel, das du gern hättest, kannst du es unter Systemeinstellungen → Tastatur → Tastaturkurzbefehle → App-Tastaturkurzbefehle selbst anlegen. Gib den Namen des Menüeintrags exakt ein, wähle eine Tastenkombination, und das Kürzel funktioniert wie ein eingebautes.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -193,8 +187,6 @@ Oğuz zerbrach den goldenen Bogen in drei Teile und gab jedem seiner älteren S�
 Dann gab Oğuz ein letztes großes Fest, teilte sein Land unter seinen Söhnen auf und übergab ihnen sein Reich.
 Warum die Geschichte bis heute zählt
 Oğuz Kağan gilt als sagenhafter Stammvater der Oghusen, auf die unter anderem die heutigen Türken der Türkei, die Aserbaidschaner und die Turkmenen zurückgehen. Manche Historiker bringen ihn mit Mete Han (Modu Chanyu) in Verbindung, der von 209 bis 174 v. Chr. über die Xiongnu herrschte, doch diese Verbindung ist eher eine Deutung als eine gesicherte Tatsache. So oder so stammen viele Symbole, die Türken bis heute etwas bedeuten, aus dieser Geschichte: der graue Wolf als Wegweiser, der heilige Himmel und Bogen und Pfeile, die einst die Ordnung eines ganzen Volkes bestimmten.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -227,8 +219,6 @@ Das Ziel sollte eine digitale Zukunft sein, die die Menschen respektiert, die vo
 Eine kostbare Ressource
 Man denkt bei Daten leicht an Hintergrundrauschen, an Zahlen, die irgendwo in der Cloud herumschwirren. Tatsächlich sind sie das Material, aus dem unser digitales Leben gebaut ist, die Brücke zwischen menschlicher Erfahrung und dem, was Maschinen verstehen können. Die Technologien, die in den kommenden Jahren am meisten zählen, von KI bis zu Smart Cities, werden davon abhängen, wie viele Daten wir haben, wie gut sie sind und wie verantwortungsvoll mit ihnen umgegangen wird.
 Wenn also dein Handy sich das nächste Mal entsperrt, weil es dein Gesicht erkennt, oder dein Assistent sich an deine übliche Kaffeebestellung erinnert: Das ist keine Magie. Das sind Daten, eines der kostbarsten Materialien unserer Zeit.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -280,8 +270,6 @@ Frag nach dem Warum. Wenn eine Empfehlung auftaucht, frag dich, worauf sie optim
 Erwarte Transparenz. Je mehr Modelle in öffentlichen Diensten, bei Bewerbungen und bei Krediten mitentscheiden, desto berechtigter ist die Frage, wie Entscheidungen zustande kommen und wie man ihnen widersprechen kann.
 Den Unterschied machen die Menschen, die sie nutzen
 KI ersetzt Menschen weniger, als dass sie verstärkt, wer sie gut einsetzt. Ob du ein Unternehmen führst, studierst, Politik machst oder Kunst: Zu wissen, wie diese Systeme ungefähr funktionieren und wo sie versagen, wird zu einem Teil der digitalen Grundbildung, so wie es vor zwanzig Jahren dazugehörte, im Netz suchen zu können.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -321,8 +309,6 @@ Ohne Grundlagen in Informatik, Algorithmen und Datenstrukturen kann ein Gründer
 Fazit: Prompts schreiben ist nicht dasselbe wie Systeme bauen
 Dass KI-Werkzeuge das Programmieren beschleunigt und die Hürde für Prototypen gesenkt haben, steht außer Frage. Aber zwischen einer funktionierenden Demo aus einem Sprachmodell und einem KI-Produkt, das Tausende Menschen gleichzeitig nutzen, das in Millisekunden antwortet, Daten schützt und sich selbst trägt, liegt eine gewaltige technische Kluft.
 Die meisten KI-Start-ups, die heute aufgeben, scheitern nicht daran, dass „die KI nicht funktioniert hat“. Sie scheitern, weil sie die Grundlagen der Softwareentwicklung, die Systemarchitektur, die Kostenrechnung und den richtigen Teamaufbau mit dem Satz „Das brauchen wir heute nicht mehr“ über Bord geworfen haben. Wenn du wirklich ein Technologieunternehmen aufbauen willst, das bleibt, fang nicht damit an, ein Sprachmodell deinen Code schreiben zu lassen. Fang damit an, das Problem zu skizzieren, die Kosten auf den Cent genau zu rechnen und dich mit Ingenieuren an einen Tisch zu setzen, die wirklich wissen, wie man Systeme baut.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -352,8 +338,6 @@ Sich die Zeit zu nehmen, Geschichte wirklich zu lernen, gibt eine stille Art von
 Langsamer werden und mehr lernen
 Ja, wir leben in einer schnellen Zeit. Aber nichts, was wirklich wissenswert ist, kommt in Eile. Manches vom nützlichsten Wissen entsteht durch den Blick zurück, damit wir mit mehr Klarheit und Zuversicht nach vorn gehen können.
 Geschichte handelt nicht nur von der Vergangenheit. Sie handelt davon, zu verstehen, wie wir hierhergekommen sind und was wir beim nächsten Mal anders machen könnten.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -402,8 +386,6 @@ Der Präsentationsraum hatte ein großes Fenster mit Blick auf die Fertigungshal
 Wenn du bis hierhin gelesen hast, würde mich deine Meinung wirklich interessieren. Schreib mir eine E-Mail oder eine Nachricht auf LinkedIn, dann reden wir darüber.
 Viele Grüße
 Baha
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -553,8 +535,6 @@ Wang, X. et al. (2025). Empowering Edge Intelligence: A Comprehensive Survey on 
 Luo, C. et al. (2020). Comparison and Benchmarking of AI Models and Frameworks on Mobile Devices. arXiv:2005.05085
 Yuan, J. et al. (2024). Mobile Foundation Model as Firmware. MobiCom 2024.
 Google DeepMind (6. Oktober 2026). Ankündigung von EmbeddingGemma 2 und Model Card.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -704,8 +684,6 @@ Wang, X. ve ark. (2025). Empowering Edge Intelligence: A Comprehensive Survey on
 Luo, C. ve ark. (2020). Comparison and Benchmarking of AI Models and Frameworks on Mobile Devices. arXiv:2005.05085
 Yuan, J. ve ark. (2024). Mobile Foundation Model as Firmware. MobiCom 2024.
 Google DeepMind (6 Ekim 2026). EmbeddingGemma 2 duyurusu ve model kartı.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -934,8 +912,6 @@ Temel bilgisayar bilimi, algoritma mantığı ve veri yapıları üzerine bir al
 Sonuç: prompt yazmakla sistem kurmak aynı şey değil
 Yapay zekâ araçlarının kod yazmayı hızlandırdığı ve prototip çıkarmanın eşiğini düşürdüğü su götürmez bir gerçek. Ama bir dil modeline prompt yazarak çalışan bir demo elde etmekle; binlerce kullanıcının aynı anda kullandığı, milisaniyeler içinde cevap veren, veri güvenliği sağlanmış ve kendi kendini finanse edebilen bir yapay zekâ ürünü inşa etmek arasında devasa bir mühendislik uçurumu var.
 Bugün batan yapay zekâ start-up'larının çoğu "yapay zekâ çalışmadığı için" batmıyor. Temel yazılım mühendisliği prensiplerini, sistem mimarisini, birim maliyet hesabını ve doğru ekip kurgusunu "artık bunlara gerek kalmadı" diyerek çöpe attıkları için batıyor. Gerçekten kalıcı bir teknoloji girişimi kurmak istiyorsan, işe bir dil modeline kod yazdırarak değil; çözeceğin problemi şemalaştırarak, maliyeti kuruşu kuruşuna hesaplayarak ve işi gerçekten bilen mühendislerle masaya oturarak başla.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -968,8 +944,6 @@ Netzwerkverteidigung. Anomalieerkennung fällt ungewöhnlicher Datenverkehr auf,
 Ein sich verschiebendes Machtgleichgewicht
 Hier wird aus einer technischen eine strategische Frage. Wenn KI komplexe Verteidigungssysteme umgehen, überlisten oder unbemerkt unterwandern kann, verschiebt sich das Machtgleichgewicht. Ein Land, dessen Verteidigung gegen es selbst gewendet werden kann, kann sich nicht wirklich stark nennen. In einer solchen Welt hat womöglich mehr Einfluss, wer die fähigste KI kontrolliert, als wer die größte Armee besitzt.
 Die Zukunft bringt vielleicht keine Menschen, die zehn Meter hoch springen. Aber sie bringt KI-Systeme, die vervielfachen, was Angreifer und Verteidiger tun können. Dann wird die Vorstellung einer „unüberwindbaren Software-Mauer“ kaum mehr sein als eine tröstliche Erinnerung. Echte Sicherheit wird von Systemen abhängen, die in Maschinengeschwindigkeit erkennen und reagieren, und davon, dass die wichtigen Entscheidungen bei Menschen bleiben.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -1011,8 +985,6 @@ Eine menschliche Freigabe. Daten löschen, Geld ausgeben oder Kunden anschreiben
 Wie es weitergeht
 Für viele Agentenaufgaben sind die Modelle schon gut genug. Schwierig ist inzwischen die Technik drumherum: lange Aufgaben auf Kurs halten, Systeme testen, die sich bei jedem Durchlauf anders verhalten, und entscheiden, wie viel Freiheit man ihnen lässt. Teams, die einen Agenten als verteiltes System mit einer unzuverlässigen Komponente behandeln statt als schlauen Assistenten, bauen am Ende meist Systeme, denen sie vertrauen können.
 Nächster Teil der Serie: Teil 2 vergleicht Agentic AI mit generativer KI und zeigt, was der Unterschied für Chatbots bedeutet.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -1064,8 +1036,6 @@ Skalierbarkeit. Agentenprozesse zustandslos halten und den Zustand in gemeinsame
 Wie es weitergeht
 Der Fortschritt der nächsten Zeit wird vor allem Konsolidierung sein, weniger Erfindung. Das Gedächtnis ist noch zwischen symbolischen Speichern und Vektorindizes aufgeteilt, und eine Abfrage, die beide erreicht, fehlt ganz offensichtlich. Heutige Planer entdecken Strategien immer wieder neu, die sie längst gefunden hatten. Funktionierende Pläne zwischenzuspeichern und wiederzuverwenden ist deshalb vermutlich mehr wert als ein größeres Modell. Weiter in der Zukunft sind Marktplätze, auf denen Agenten Fähigkeiten austauschen, und Agenten, die ihre eigenen Fehler zur Laufzeit beheben, durchaus denkbar. Von etwas, dem ich im Produktivbetrieb vertrauen würde, sind beide aber noch weit entfernt.
 Nächster Teil der Serie: die wichtigsten Arten von Agentic AI und ein Weg in einzelnen Schritten zu deinem ersten eigenen Agenten.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -1124,8 +1094,6 @@ Eine Validierung dazwischen, die jeden Aufruf gegen ein Schema und eine Berechti
 Kurz gesagt
 Generative KI ist der Motor, der Sprache erzeugt. Agentic AI ist das Getriebe, das diesen Motor auf ein Ziel ausrichtet. Wer so ein System baut, verbringt weniger Zeit mit Prompts und mehr damit, Zustände zu verfolgen, Schritte nachvollziehbar zu machen und dafür zu sorgen, dass ein einzelner fehlgeschlagener Schritt nicht die ganze Aufgabe ruiniert.
 Nächster Teil der Serie: Teil 3 zeigt, wie Agenten im Inneren aufgebaut sind: Planungsmodelle, Gedächtnis und Orchestrierung.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -1168,8 +1136,6 @@ Den Button „Kein Interesse“ verwenden. Negatives Feedback gehört bei den me
 Kann man die Personalisierung ganz abschalten? Manche Plattformen erlauben es, das Tracking einzuschränken, oder bieten einen nicht personalisierten Feed an. In der EU verpflichtet der Digital Services Act die größten Plattformen, mindestens eine Empfehlungsoption anzubieten, die nicht auf Profiling beruht. Die Vorschläge passen dann allerdings weniger gut.
 Zum Schluss
 Um Empfehlungen zu verstehen, musst du kein Data Scientist sein. Etwas Neugier und eine gesunde Portion Skepsis reichen. Diese Systeme können sehr gut vorhersagen, was dich am Bildschirm hält, und das ist nicht immer dasselbe wie das, was dir guttut. Wer das im Hinterkopf behält, lässt sie für sich arbeiten und nicht umgekehrt.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -1233,8 +1199,6 @@ Forensische Auswertung von Videobeweisen
 Zum Schluss
 Geschwindigkeit aus unkalibrierten Videos zu schätzen, ist keine Science-Fiction mehr, aber auch keine Zauberei. Jedes Verfahren muss seinen Sinn für den realen Maßstab irgendwoher beziehen: aus Geometrie, aus einem vertrauten Gegenstand oder aus der gelernten Vorstellung eines neuronalen Netzes davon, wie groß Dinge normalerweise sind. Wer weiß, woher sein Maßstab kommt, weiß auch, wie sehr er der Zahl trauen kann.
 Wofür würdest du das einsetzen? Schreib es in die Kommentare.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -1279,8 +1243,6 @@ Machine Learning hat Medizin, Finanzwesen, Logistik und Unterhaltung verändert 
 Wer das im Kopf behält, hat realistische Erwartungen. Gute Ergebnisse entstehen aus sorgfältig ausgewählten Daten, vernünftigen Algorithmen und Menschen, die die Ausgabe prüfen, nicht aus der Hoffnung, ein Modell werde das Problem schon verstehen, wenn es nur genug Daten gesehen hat.
 Wenn also das nächste Mal eine Empfehlung deine Gedanken zu lesen scheint: Sie hat nichts über dich gelernt, jedenfalls nicht im menschlichen Sinn. Sie hat eine Funktion gefunden, die zu Menschen passt, deren Verhalten deinem ähnelt.
 Angeregt durch Ideen aus Andriy Burkovs The Hundred-Page Machine Learning Book.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -1345,8 +1307,6 @@ Unausgewogene Daten. Oversampling, Undersampling und kostensensitives Lernen hel
 Concept Drift. Kundenverhalten, Netzwerkverkehr und Maschinenverschleiß verändern sich. Ein Modell, das nie aktualisiert wird, hält normales Verhalten nach und nach für einen Alarm, oder umgekehrt.
 Fehlalarme. Ein Alarmsystem, das ständig falschen Alarm schlägt, wird irgendwann ignoriert. Sorgfältig gewählte Schwellenwerte, Ensembles aus mehreren Verfahren und eine menschliche Prüfung für Grenzfälle halten die Zahl der Alarme beherrschbar.
 In der Praxis ist die Wahl des Verfahrens meist weniger wichtig, als man denkt. Die meiste Arbeit steckt darin, zu verstehen, was „normal“ für die eigenen Daten bedeutet, und zu entscheiden, wie viele Fehlalarme die Menschen, die sie bekommen, verkraften können.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -1425,8 +1385,6 @@ Token-Overhead
 Oft höher, weil Kontext mehrfach eingefügt wird
 Geringer; jeder Aufruf enthält nur, was er braucht
 Meine Faustregel: Nimm ein Framework, um zu experimentieren und schnell einen Prototyp vor echte Nutzer zu bringen. Wenn der Agent für das Geschäft wichtig wird, lohnt es sich, die entscheidenden Teile durch einen kleinen eigenen Router zu ersetzen, mit strenger Schema-Validierung, lesbaren Stacktraces und direkter Kontrolle über die Modell-API. Du verzichtest auf etwas Komfort und siehst dafür, was dein System tatsächlich tut.
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -1466,8 +1424,6 @@ Den Wert jedes exportierten Kilogramms zu erhöhen, heißt nicht nur, bessere Pr
 Quellen:
 Koch & Fessler: A test for Heckscher-Ohlin using value-added exports
 Economic Complexity and Growth: Can value-added exports better explain the link?
-Kommentar hinterlassen
-Kommentare
 
 ---
 
@@ -1516,8 +1472,6 @@ Sunumun yapıldığı salonun, üretim alanına bakan büyük bir penceresi vard
 Buraya kadar okuduysan görüşlerini gerçekten merak ediyorum. Bana bir e-posta ya da LinkedIn mesajı at, bu konuyu detaylıca konuşalım.
 Sevgiler,
 Baha
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -1722,8 +1676,6 @@ Token yükü
 Bağlam tekrar tekrar eklendiği için çoğu zaman daha yüksek
 Daha düşük; her çağrı yalnızca ihtiyacı olanı taşır
 Benim kabaca kuralım şu: keşfetmek ve bir prototipi hızla kullanıcıların önüne koymak için framework kullanın. Ajan iş için önemli hâle geldiğinde, kritik kısımları sıkı şema doğrulaması, okunabilir hata izleri ve model API'si üzerinde doğrudan kontrol sunan küçük, kendi yazdığınız bir yönlendiriciyle değiştirmeyi düşünün. Biraz konfordan vazgeçersiniz, karşılığında sisteminizin gerçekte ne yaptığını görebilirsiniz.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -1806,8 +1758,6 @@ Her adımın kaydı. Her araç çağrısı parametreleriyle birlikte loglanır; 
 Sırada ne var?
 Modeller pek çok ajan görevi için zaten yeterince yetenekli. Asıl zorluk artık etraflarındaki mühendislikte: uzun görevleri raydan çıkarmadan yürütmek, her çalıştırmada farklı davranan sistemleri test etmek ve onlara ne kadar serbestlik tanınacağına karar vermek. Ajanı akıllı bir asistan gibi değil de içinde güvenilmez bir bileşen olan dağıtık bir sistem gibi ele alan ekipler, sonunda güvenebilecekleri sistemler kuruyor.
 Serinin devamı: 2. bölümde agentic AI ile üretken yapay zekâyı karşılaştırıyor ve bu farkın sohbet botları için ne anlama geldiğine bakıyorum.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -1910,8 +1860,6 @@ Gözlemlenebilirlik. Kontrol akışı ancak çalışma anında belli olduğu iç
 Sırada ne var?
 Yakın dönemdeki ilerlemenin çoğu yeni icatlardan çok toparlanma olacak. Bellek hâlâ sembolik depolar ile vektör indeksleri arasında bölünmüş durumda; ikisine birden ulaşabilen tek bir sorgu belirgin bir eksik. Bugünün planlayıcıları daha önce bulmuş oldukları stratejileri tekrar tekrar yeniden keşfediyor. Bu yüzden işe yaramış planları saklayıp yeniden kullanmak, muhtemelen daha büyük bir modelden daha değerli. Daha uzak bir gelecekte ajanların yeteneklerini takas ettiği pazar yerleri ve kendi hatalarını çalışma anında onaran ajanlar mümkün görünüyor, ama ikisi de henüz üretimde güveneceğim bir şeyin yakınında bile değil.
 Serinin devamı: başlıca agentic AI türleri ve ilk ajanınızı kurmak için adım adım bir yol haritası.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -2028,8 +1976,6 @@ Aradaki doğrulama katmanı: geri dönüşü olmayan herhangi bir işlem çalı�
 Kısacası
 Üretken yapay zekâ dili üreten motordur. Agentic AI ise o motoru bir hedefe yönelten düzenektir. Böyle bir sistem kuruyorsanız prompt yazmaya daha az, durumu takip etmeye, adımları izlemeye ve tek bir başarısız adımın bütün işi bozmamasını sağlamaya daha çok zaman ayıracağınızı bilin.
 Serinin devamı: 3. bölümde ajanların içeriden nasıl kurulduğuna bakıyorum: planlama modelleri, bellek ve orkestrasyon.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -2132,8 +2078,6 @@ Neden diye sorun. Bir öneri karşınıza çıktığında neyi optimize ettiğin
 Şeffaflık bekleyin. Modeller kamu hizmetlerine, işe alıma ve kredi kararlarına girdikçe kararların nasıl verildiğini ve nasıl itiraz edebileceğinizi sormak son derece meşru.
 Farkı onu kullananlar yaratıyor
 Yapay zekâ insanların yerini almaktan çok, onu iyi kullananın gücünü artırıyor. İster işletme yönetin, ister öğrenci, politika yapıcı ya da sanatçı olun; bu sistemlerin kabaca nasıl çalıştığını ve nerede yanıldığını bilmek, yirmi yıl önce internette arama yapmayı bilmek gibi, temel dijital okuryazarlığın bir parçası hâline geliyor.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -2178,8 +2122,6 @@ Makine öğrenimi tıbbı, finansı, lojistiği ve eğlence sektörünü değiş
 Bunu akılda tutmak beklentileri gerçekçi kılar. İyi sonuçlar, model yeterince veri görünce problemi anlayacak umudundan değil; iyi seçilmiş verilerden, mantıklı algoritmalardan ve çıktıyı kontrol eden insanlardan gelir.
 Yani bir dahaki sefere bir öneri aklınızı okuyormuş gibi geldiğinde, onun sizin hakkınızda insani anlamda hiçbir şey öğrenmediğini hatırlayın. Yalnızca davranışları sizinkine benzeyen insanlara uyan bir fonksiyon bulmuş.
 Andriy Burkov'un The Hundred-Page Machine Learning Book kitabındaki fikirlerden esinlenilmiştir.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -2244,8 +2186,6 @@ Ağ savunması. Anomali tespiti olağandışı trafiği yakalıyor; otomatik mü
 Değişen güç dengesi
 Soru tam bu noktada salt teknik olmaktan çıkıp stratejik bir hâl alıyor. Yapay zekâ karmaşık savunma sistemlerini atlatabilir, alt edebilir ya da onlara sessizce sızabilirse güç dengesi değişir. Savunma mekanizmaları kendi aleyhine çevrilebilen bir ülke gerçek anlamda güçlü olduğunu iddia edemez. Böyle bir dünyada en yetenekli yapay zekâyı kontrol eden, en büyük orduya sahip olandan daha etkili olabilir.
 Gelecek on metre zıplayan insanlar getirmeyebilir, ama hem saldıranın hem savunanın yapabileceklerini katlayan yapay zekâ sistemleri getirecek. O gün geldiğinde "aşılamaz yazılım duvarları" fikri, geçmişten kalma bir tesellinin ötesine geçmeyecek. Gerçek güvenlik, makine hızında fark edip karşılık verebilen sistemlere ve önemli kararların insanların elinde kalmasına bağlı olacak.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -2312,8 +2252,6 @@ Ergenekon'dan çıktıkları gün hiç unutulmadı. Her yıl bayram olarak kutla
 Destan nereden geliyor?
 Ergenekon bize esas olarak iki kaynaktan ulaştı. Daha eskisi, Moğol İlhanlı Devleti'nin veziri Reşîdüddin'in on dördüncü yüzyılın başında derlediği büyük dünya tarihi Câmiü't-Tevârih'tir. Saklı vadi, dağı eriten yetmiş körük ve her yıl kızgın demirin dövüldüğü tören burada da vardır, ama hikâye Moğolların ataları üzerinden anlatılır. İkincisi, Hîve hanı Ebülgazi Bahadır Han'ın on yedinci yüzyılda yazdığı Şecere-i Türk'tür; destanı Türklerin tarihi olarak anlatır ve bugün Türkiye'de bilinen anlatımın başlıca kaynağıdır. Yol gösteren ve ata olarak görülen kurt motifi ise çok daha eskiye dayanır: Çin kroniklerine göre Göktürkler bir dişi kurttan türediklerine inanıyordu.
 Türkler için Ergenekon her şeyden önce bir direniş ve yeniden doğuş hikâyesi: yok olmanın eşiğine gelmiş bir halkın saklanarak hayatta kalması, yeniden güçlenmesi ve Bozkurt'un kılavuzluğu ile kendi bilek gücüyle dünyadaki yerine geri dönmesi.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -2490,8 +2428,6 @@ Kod editörleri (VS Code, Xcode)
 ⌘ + / – Satırı yorum satırı yap/kaldır
 Kendi kısayolunuzu oluşturun
 Bir uygulamada istediğiniz kısayol yoksa Sistem Ayarları → Klavye → Klavye Kısayolları → Uygulama Kısayolları bölümünden kendiniz ekleyebilirsiniz. Menü öğesinin adını tam olarak yazın, bir tuş kombinasyonu seçin; yerleşik bir kısayol gibi çalışır.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -2554,8 +2490,6 @@ Oğuz altın yayı üçe bölüp büyük oğullarına verdi ve onlara, yay gibi 
 Ardından Oğuz son bir büyük şölen verdi, yurdunu oğulları arasında paylaştırdı ve ülkesini onlara bıraktı.
 Hikâye neden hâlâ önemli?
 Oğuz Kağan, bugünkü Türkiye Türklerinin, Azerbaycanlıların ve Türkmenlerin de soyundan geldiği Oğuz Türklerinin efsanevi atası olarak hatırlanır. Bazı tarihçiler onu milattan önce 209 ile 174 yılları arasında hüküm süren Hun hükümdarı Mete Han ile ilişkilendirir; ancak bu bağ bir kesinlikten çok bir yorumdur. Her durumda, Türkler için bugün de anlam taşıyan pek çok sembol bu hikâyeden gelir: yol gösteren Bozkurt, kutsal sayılan gök, bir zamanlar koca bir halkın düzenini belirleyen yay ve oklar.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -2640,8 +2574,6 @@ Ayrı profiller kullanın; farklı kişiler, hatta farklı ruh hâlleri için. B
 Kişiselleştirmeyi tamamen kapatabilir misiniz? Bazı platformlar takibi sınırlamanıza ya da kişiselleştirilmemiş bir akış kullanmanıza izin veriyor. Avrupa Birliği'nde Dijital Hizmetler Yasası, en büyük platformların profillemeye dayanmayan en az bir öneri seçeneği sunmasını zorunlu tutuyor. Bunu kullanırsanız önerilerin size daha az uyacağını bilin.
 Son söz
 Önerileri anlamak için veri bilimci olmanız gerekmiyor; biraz merak ve sağlıklı bir şüphecilik yeterli. Bu sistemler sizi ekranda neyin tutacağını tahmin etmekte çok başarılı, ama bu her zaman sizin için iyi olanla aynı şey değil. Bunu akılda tutarak kullandığınızda onlar sizin için çalışır, siz onlar için değil.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -2694,8 +2626,6 @@ Bir geçiş dönemindeyiz ve yapay zekânın hayatımızı ne kadar değiştirec
 İnsanlara ödenen şey hiçbir zaman dökülen terin kendisi değildi. Ortaya çıkan sonuçtu; o sonuca ulaşmak için gereken muhakeme ve sorumluluktu. Yapay zekâ bir sonucun ne kadar emek gerektirdiğini değiştiriyor. O sonuçtan kimin sorumlu olduğunu değiştirmiyor.
 Kaliteyi kaybetmeden değişime ayak uydurmak
 Her teknolojik sıçramada olduğu gibi burada da anahtar, odağı sonuçta tutmak. Süreçten keyif alın, araçların size geri kazandırdığı zamanın da tadını çıkarın; ama onlara, ürettiklerinin iyi olup olmadığını artık değerlendiremeyeceğiniz kadar bağımlı hâle gelmeyin. Önemli olan hâlâ işin kalitesi ve uzun vadede onu koruyan şey de değişime uyum sağlama isteği.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -2822,8 +2752,6 @@ Video delillerinin adli analizi
 Kapanış
 Kalibre edilmemiş videodan hız tahmini artık bilim kurgu değil, ama sihir de değil. Her yöntem, gerçek dünyadaki ölçeğe dair bilgiyi bir yerden almak zorunda: geometriden, tanıdık bir nesneden ya da bir sinir ağının şeylerin genellikle ne kadar büyük olduğuna dair öğrendiklerinden. Ölçeğinizin nereden geldiğini bildiğinizde, elde ettiğiniz sayıya ne kadar güvenebileceğinizi de bilirsiniz.
 Siz bu teknikleri ne için kullanırdınız? Yorumlarda yazın.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -2996,8 +2924,6 @@ Dengesiz veri. Aşırı örnekleme, eksik örnekleme ve maliyete duyarlı öğre
 Kavram kayması. Müşteri davranışı, ağ trafiği ve makine aşınması değişir. Hiç güncellenmeyen bir model, normal davranışı yavaş yavaş alarm olarak görmeye başlar ya da tam tersi olur.
 Yanlış alarmlar. Durmadan "kurt geldi" diye bağıran bir alarm sistemi bir süre sonra görmezden gelinir. Dikkatli eşik ayarı, birden fazla yöntemin birlikte kullanılması ve sınırdaki durumlar için bir insan kontrolü, alarm sayısını yönetilebilir tutar.
 Pratikte yöntem seçimi genellikle sanıldığından daha az önemlidir. Emeğin çoğu, sizin verinizde "normal"in ne anlama geldiğini anlamaya ve alarmları alan insanların ne kadar yanlış alarma katlanabileceğine karar vermeye gider.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -3062,8 +2988,6 @@ Hedef, verinin tarif ettiği insanlara saygı duyan ve veriyi onları yönlendir
 Kıymetli bir kaynak
 Veriyi arka plan gürültüsü, bulutta bir yerlerde uçuşan sayılar olarak düşünmek kolay. Gerçekte bugünün dijital hayatının üzerine kurulduğu malzeme; insan deneyimi ile makinelerin anlayabildikleri arasındaki köprü. Önümüzdeki yıllarda en çok önem taşıyacak teknolojiler, yapay zekâdan akıllı şehirlere kadar, ne kadar veriye sahip olduğumuza, bu verinin ne kadar iyi olduğuna ve ne kadar sorumlu kullanıldığına bağlı olacak.
 Yani bir dahaki sefere telefonunuz yüzünüzü tanıyıp kilidi açtığında ya da asistanınız her zamanki kahve siparişinizi hatırladığında, bunun sihir olmadığını hatırlayın. Bu, çağımızın en kıymetli madenlerinden biri: veri.
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -3142,8 +3066,6 @@ Teknoloji bizim modern altın madenimiz. Ucuz işgücünü ve hızlı ihracatı 
 Kaynaklar:
 Koch & Fessler: A test for Heckscher-Ohlin using value-added exports
 Economic Complexity and Growth: Can value-added exports better explain the link?
-Yorum Yapın
-Yorumlar
 
 ---
 
@@ -3202,6 +3124,4 @@ Tarihi gerçekten öğrenmeye zaman ayırmak size sessiz bir güç kazandırır.
 Yavaşlayın ve daha çok öğrenin
 Evet, hız çağında yaşıyoruz. Ama bilmeye değer hiçbir şey aceleyle gelmez. En yararlı bilgilerin bir kısmı geriye bakmaktan gelir; böylece ileriye daha net ve daha özgüvenli adımlarla gidebiliriz.
 Tarih yalnızca geçmişle ilgili değildir. Buraya nasıl geldiğimizi ve bir dahaki sefere neyi farklı yapabileceğimizi anlamakla ilgilidir.
-Yorum Yapın
-Yorumlar
 

@@ -28,12 +28,18 @@ const EXCLUDED = new Set([
 const NOT_ARTICLES = new Set([
   'index.html',
   'BlogPosts.html',
+  'BlogPostsTR.html',
+  'BlogPostsDE.html',
+  '404.html',
   // The privacy policy is a legal notice, not a blog post — it must not carry
   // BlogPosting schema, an author byline or a reading time.
   'privacy.html',
   'privacy-tr.html',
   'privacy-de.html',
 ]);
+
+/** The article list of each language. */
+const BLOG_INDEX = { en: 'BlogPosts.html', tr: 'BlogPostsTR.html', de: 'BlogPostsDE.html' };
 
 /** The canonical author entity, inlined into every article so Google can resolve it. */
 const PERSON = {
@@ -199,6 +205,9 @@ function contentDate(file) {
     'script', 'style', 'noscript',
     '.widget-toc', '.toc-inline', '.post-share', '.post-nav', '.post-related',
     '.post-grid', '.blog-toolbar', '.stats-container',
+    // Page chrome: renaming a sidebar heading or a footer link is not an edit
+    // to the article.
+    'nav', 'footer', '.skip-nav', '.widget-sidebar', '.post-meta__line', '.card',
   ].join(', ');
 
   const visibleText = (html) => {
@@ -305,7 +314,7 @@ function readMeta(file, html) {
   main.querySelectorAll([
     'script', 'style', 'nav', 'footer', 'aside',
     '.widget-sidebar', '.sidebar-content', '.list-sidebar',
-    '.comment-form', '.comments-section', '#comments',
+    '.comment-form', '.comments-section', '#comments', '.card',
     '.breadcrumb', '.blog-sidebar', '.col-md-4',
     // Build-generated furniture. These carry other articles' titles and
     // excerpts, so counting them inflates both the reading-time estimate and
@@ -347,7 +356,12 @@ function readMeta(file, html) {
       if (out.length >= 140) break;
     }
     // A single sentence longer than the window: trim to the last whole word.
-    if (out.length > 180) out = out.slice(0, 180).replace(/\s+\S*$/, '') + '…';
+    if (out.length > 180) {
+      // Prefer the end of a clause: "geschmolzen wird…", not "geschmolzen wird, und…".
+      out = out.slice(0, 180).replace(/\s+\S*$/, '');
+      const clause = Math.max(out.lastIndexOf(','), out.lastIndexOf(';'), out.lastIndexOf(':'));
+      out = (clause >= 110 ? out.slice(0, clause) : out) + '…';
+    }
     return out;
   };
 
@@ -390,7 +404,7 @@ function readMeta(file, html) {
 }
 
 module.exports = {
-  BASE_URL, EXCLUDED, NOT_ARTICLES, PERSON,
+  BASE_URL, EXCLUDED, NOT_ARTICLES, BLOG_INDEX, PERSON,
   CATEGORIES, CATEGORY_OF_GROUP, CATEGORY_LABELS, categoryLabel, WPM,
   langOf, groupKeyOf, gitDate, contentDate, dateOnly, readMeta,
 };

@@ -16,7 +16,7 @@
 
 const fs = require('fs');
 const glob = require('glob');
-const { NOT_ARTICLES, CATEGORIES, categoryLabel, readMeta, groupKeyOf } = require('./site-meta.js');
+const { NOT_ARTICLES, CATEGORIES, categoryLabel, readMeta, groupKeyOf, langOf, gitDate } = require('./site-meta.js');
 
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -100,12 +100,13 @@ async function probeDims(posts) {
 }
 
 /**
- * `sizes` for the card grid: three columns above 991px, two down to 641px, one
- * below, inside a 1140px container with 28px gutters. Stated in the same order
- * the CSS breakpoints are evaluated so the browser picks before layout.
+ * `sizes` measured from the list layout: a 208px thumbnail, 84px on phones.
+ * It used to describe the old three-column grid, so every thumbnail was
+ * downloaded at two to four times the size it is drawn at.
  */
-const CARD_SIZES = '(min-width: 992px) 361px, (min-width: 641px) calc(50vw - 40px), calc(100vw - 40px)';
-const FEATURED_SIZES = '(min-width: 861px) 627px, calc(100vw - 40px)';
+const CARD_SIZES = '(min-width: 641px) 208px, 84px';
+const FEATURED_SIZES = '(min-width: 1200px) 572px, (min-width: 992px) 476px, (min-width: 861px) 348px, ' +
+  '(min-width: 768px) 690px, (min-width: 576px) 510px, calc(100vw - 30px)';
 
 const DATE_LOCALE = { en: 'en-GB', tr: 'tr-TR', de: 'de-DE' };
 const fmtDate = (iso, lang) => {
@@ -121,13 +122,25 @@ const T = {
 };
 const t = (lang, k) => (T[lang] || T.en)[k];
 
-/** Indexable articles for one language, newest first. */
+/**
+ * Indexable articles for one language, newest first.
+ *
+ * Most German translations went up on the same day, so the day alone put them in
+ * alphabetical order with a 2024 legend on top. Ties follow the date of the
+ * English original.
+ */
 function collectPosts(lang) {
+  const originals = new Map(glob.sync('*.html')
+    .filter((f) => langOf(f) === 'en' && !NOT_ARTICLES.has(f))
+    .map((f) => [groupKeyOf(f), gitDate(f, 'published')]));
+  const original = (p) => Date.parse(originals.get(groupKeyOf(p.file)) || p.datePublished);
+
   return glob.sync('*.html')
     .filter((f) => !NOT_ARTICLES.has(f))
     .map((f) => readMeta(f, fs.readFileSync(f, 'utf8')))
     .filter((m) => !m.noindex && m.lang === lang && m.category)
-    .sort((a, b) => (a.datePublished < b.datePublished ? 1 : a.datePublished > b.datePublished ? -1 : a.title.localeCompare(b.title)));
+    .sort((a, b) => (a.datePublished < b.datePublished ? 1 : a.datePublished > b.datePublished ? -1
+      : original(b) - original(a) || a.title.localeCompare(b.title)));
 }
 
 /** Counts per category, plus the total. Derived, never written by hand. */
@@ -249,7 +262,8 @@ function renderFeatured(post, lang, dims) {
   const d = dims[post.file] || { width: 1600, height: 900, srcset: '' };
   const src = String(post.image).replace(/^https?:\/\/[^/]+\//, '');
   const responsive = d.srcset ? ` srcset="${esc(d.srcset)}" sizes="${esc(FEATURED_SIZES)}"` : '';
-  return `<article class="post-featured" data-cat="${esc(post.category)}">` +
+  const tagAttr = (post.tags && post.tags.length) ? ` data-tags="${esc(post.tags.join(' '))}"` : '';
+  return `<article class="post-featured" data-cat="${esc(post.category)}"${tagAttr}>` +
     `<a class="post-featured__link" href="${esc(post.file)}">` +
       `<span class="post-featured__media">` +
         `<img class="post-featured__img" src="${esc(src)}" alt="" width="${d.width}" height="${d.height}"${responsive} fetchpriority="high" decoding="async">` +

@@ -284,9 +284,13 @@ const CHECKS = [
     return main !== -1 && !srcs.slice(0, main).includes('lib/jquery/jquery.min.js');
   }), 0],
 
-  ['Search', 'Sidebar search uses the generated index, not a stale copy',
-    () => !/handleSearch/.test(read('js/main.js'))
-       && /addEventListener\('submit'/.test(read('js/blog-search.js')), true],
+  ['Search', 'Sidebar search submits to the article list of its own language',
+    () => count((s) => /id="search-form"/.test(s)
+      && !new RegExp(`action="${{ tr: 'BlogPostsTR', de: 'BlogPostsDE' }[(s.match(/<html[^>]*lang="(..)/) || [])[1]] || 'BlogPosts'}\\.html"`).test(s)), 0],
+  ['Lang', 'Blog links stay in the language of the page',
+    () => count((s) => { const l = (s.match(/<html[^>]*lang="(..)/) || [])[1]; return l !== 'en' && /class="js-scroll nav-link[^>]*href="BlogPosts\.html"|href="BlogPosts\.html" class="js-scroll nav-link/.test(s); }), 0],
+  ['Consent', 'Cookie settings can be reopened from every footer',
+    () => count((s) => !/data-cookie-settings/.test(s)), 0],
 
   ['PWA', 'theme-color pages have a manifest to belong to',
     () => count((s) => /name="theme-color"/.test(s) && !/rel="manifest"/.test(s)), 0],
