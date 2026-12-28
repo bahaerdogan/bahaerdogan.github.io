@@ -4,7 +4,7 @@
 
 - Author: Baha Erdoğan
 - Published: 2024-06-11
-- Updated: 2026-11-05
+- Updated: 2026-12-28
 - Web page: https://bahaerdogan.com/AlgorithmsExplained.html
 
 You open Netflix and the first row is exactly what you were in the mood for. Ten minutes on TikTok and the videos match your sense of humour a little too well. It's tempting to think the app knows you. What it actually has is a very large record of what people like you did, and a system that is good at finding patterns in it.

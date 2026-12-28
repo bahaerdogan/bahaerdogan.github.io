@@ -4,7 +4,7 @@
 
 - Author: Baha Erdoğan
 - Published: 2024-06-11
-- Updated: 2026-11-05
+- Updated: 2026-12-28
 - Web page: https://bahaerdogan.com/MachineLearningAnomalyDetection.html
 
 A card that has been used in Istanbul all year suddenly pays for three laptops in another country within ten minutes. A bearing in a factory motor starts vibrating at a slightly different frequency. A server that normally sends a few megabytes an hour starts sending gigabytes. In each case the interesting event is the one that doesn't look like the rest, and finding it automatically is called anomaly detection.

@@ -4,7 +4,7 @@
 
 - Autor: Baha Erdoğan
 - Veröffentlicht: 2025-08-10
-- Aktualisiert: 2026-11-05
+- Aktualisiert: 2026-12-28
 - Webseite: https://bahaerdogan.com/DistanceCalculatingMethodsDE.html
 
 Hast du dir beim Anschauen eines Videos schon einmal gefragt, wie schnell sich etwas darin bewegt? Ein Auto, das auf der Autobahn beschleunigt, ein Sprinter beim Start, ein Vogel, der durchs Bild fliegt. Ohne kalibrierte Kamera, ohne Objekt bekannter Größe und ohne Referenzmessung klingt es wie aus einem Krimi, aus solchem Material eine Zahl herauszuholen.

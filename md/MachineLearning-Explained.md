@@ -4,7 +4,7 @@
 
 - Author: Baha Erdoğan
 - Published: 2024-06-11
-- Updated: 2026-11-05
+- Updated: 2026-12-28
 - Web page: https://bahaerdogan.com/MachineLearning-Explained.html
 
 Netflix recommending a show, your inbox catching spam, a car recognising a stop sign: all three are machine learning at work. The name suggests a machine that learns the way we do. It doesn't, and once you see why, it becomes much easier to judge what these systems can and can't do.

@@ -4,7 +4,7 @@
 
 - Yazar: Baha Erdoğan
 - Yayın tarihi: 2024-06-11
-- Güncelleme: 2026-11-05
+- Güncelleme: 2026-12-28
 - Web sayfası: https://bahaerdogan.com/WhyToLearnHistoryTR.html
 
 Bugünlerde ne yapacağımızı bilemediğimiz kadar çok bilgiyle çevriliyiz. Hızlı bir arama, en azından yüzeysel olarak, lastik değiştirmeyi, akşam yemeğine ne pişireceğinizi ya da dünya siyasetinde neler olup bittiğini öğretebilir. Ama bir cevabı hızla bulmak, bilgiyi iyi kullanmakla aynı şey değil.

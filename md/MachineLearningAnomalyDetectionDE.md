@@ -4,7 +4,7 @@
 
 - Autor: Baha Erdoğan
 - Veröffentlicht: 2025-08-10
-- Aktualisiert: 2026-11-05
+- Aktualisiert: 2026-12-28
 - Webseite: https://bahaerdogan.com/MachineLearningAnomalyDetectionDE.html
 
 Eine Kreditkarte, die das ganze Jahr über in Istanbul benutzt wurde, bezahlt plötzlich innerhalb von zehn Minuten drei Laptops in einem anderen Land. Ein Lager in einem Fabrikmotor beginnt mit einer leicht veränderten Frequenz zu vibrieren. Ein Server, der normalerweise ein paar Megabyte pro Stunde verschickt, sendet auf einmal Gigabytes. Jedes Mal ist das interessante Ereignis das, was nicht zum Rest passt, und es automatisch zu finden, nennt man Anomalieerkennung.

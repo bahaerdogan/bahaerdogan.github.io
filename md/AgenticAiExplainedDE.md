@@ -4,7 +4,7 @@
 
 - Autor: Baha Erdoğan
 - Veröffentlicht: 2025-08-10
-- Aktualisiert: 2026-11-05
+- Aktualisiert: 2026-12-28
 - Webseite: https://bahaerdogan.com/AgenticAiExplainedDE.html
 
 Bittest du einen Chatbot, einen Besprechungsraum zu buchen, erklärt er dir, wie man einen Besprechungsraum bucht. Bittest du einen Agenten darum, schaut er in den Kalender, findet einen freien Termin, bucht den Raum und verschickt die Einladung. Genau dieser Unterschied zwischen einem Text über eine Aufgabe und der tatsächlich erledigten Aufgabe ist gemeint, wenn von Agentic AI die Rede ist.

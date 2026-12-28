@@ -4,7 +4,7 @@
 
 - Autor: Baha Erdoğan
 - Veröffentlicht: 2025-08-10
-- Aktualisiert: 2026-11-05
+- Aktualisiert: 2026-12-28
 - Webseite: https://bahaerdogan.com/TypesOfAgenticAiDE.html
 
 Das ist der letzte Teil der Serie. In den ersten drei ging es darum, was Agenten sind, wie sie sich von generativer KI unterscheiden und wie sie im Inneren funktionieren. Dieser Teil ist praktisch: Welche Arten von Agenten gibt es, wofür taugt jede, wo scheitert sie typischerweise, und wie gehst du beim Bau deines ersten Agenten vor?

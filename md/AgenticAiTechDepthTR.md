@@ -4,7 +4,7 @@
 
 - Yazar: Baha Erdoğan
 - Yayın tarihi: 2025-07-27
-- Güncelleme: 2026-11-05
+- Güncelleme: 2026-12-28
 - Web sayfası: https://bahaerdogan.com/AgenticAiTechDepthTR.html
 
 Serinin ilk iki bölümünde ajanın ne olduğunu ve sıradan üretken yapay zekâdan nasıl ayrıldığını anlattım. Bu bölümde kutunun içini açıyorum: agentic bir sistemi oluşturan parçalar, bu parçaları birbirine bağlamak için kullanılan başlıca mimariler ve sonucun bir demonun dışında da çalışıp çalışmayacağını belirleyen tasarım kararları.

@@ -4,7 +4,7 @@
 
 - Author: Baha Erdoğan
 - Published: 2024-06-11
-- Updated: 2026-11-05
+- Updated: 2026-12-28
 - Web page: https://bahaerdogan.com/WhyToLearnHistory.html
 
 We are surrounded by more information than we know what to do with. A quick search will teach you, at least on the surface, how to change a tyre, what to cook for dinner or what is happening in world politics. But finding an answer quickly isn't the same as using knowledge well.

@@ -4,7 +4,7 @@
 
 - Author: Baha Erdoğan
 - Published: 2025-07-27
-- Updated: 2026-11-05
+- Updated: 2026-12-28
 - Web page: https://bahaerdogan.com/AgenticAiTechDepth.html
 
 The first two parts of this series covered what an agent is and how it differs from plain generative AI. This one opens the box. I'll go through the parts an agentic system is made of, the main architectures used to wire them together, and the design choices that decide whether the result works outside a demo.

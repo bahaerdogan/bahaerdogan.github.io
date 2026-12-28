@@ -4,7 +4,7 @@
 
 - Autor: Baha Erdoğan
 - Veröffentlicht: 2025-08-10
-- Aktualisiert: 2026-11-05
+- Aktualisiert: 2026-12-28
 - Webseite: https://bahaerdogan.com/MachineLearning-ExplainedDE.html
 
 Netflix schlägt dir eine Serie vor, dein Postfach fängt Spam ab, ein Auto erkennt ein Stoppschild: In allen drei Fällen ist Machine Learning am Werk. Der Name klingt nach einer Maschine, die so lernt wie wir. Das tut sie nicht, und wenn man versteht, warum, kann man viel besser einschätzen, was solche Systeme können und was nicht.

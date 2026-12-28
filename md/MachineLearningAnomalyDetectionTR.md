@@ -4,7 +4,7 @@
 
 - Yazar: Baha Erdoğan
 - Yayın tarihi: 2024-06-11
-- Güncelleme: 2026-11-05
+- Güncelleme: 2026-12-28
 - Web sayfası: https://bahaerdogan.com/MachineLearningAnomalyDetectionTR.html
 
 Bütün yıl İstanbul'da kullanılan bir kredi kartıyla birden on dakika içinde başka bir ülkede üç dizüstü bilgisayar alınıyor. Bir fabrikadaki motorun rulmanı biraz farklı bir frekansta titreşmeye başlıyor. Normalde saatte birkaç megabayt veri gönderen bir sunucu gigabaytlarca veri göndermeye başlıyor. Her durumda önemli olan, diğerlerine benzemeyen olay. Bunu otomatik olarak bulmaya anomali tespiti deniyor.

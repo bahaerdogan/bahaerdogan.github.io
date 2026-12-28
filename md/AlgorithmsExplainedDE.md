@@ -4,7 +4,7 @@
 
 - Autor: Baha Erdoğan
 - Veröffentlicht: 2025-08-10
-- Aktualisiert: 2026-11-05
+- Aktualisiert: 2026-12-28
 - Webseite: https://bahaerdogan.com/AlgorithmsExplainedDE.html
 
 Du öffnest Netflix, und die erste Reihe ist genau das, worauf du gerade Lust hattest. Zehn Minuten TikTok, und die Videos treffen deinen Humor fast ein bisschen zu gut. Man ist versucht zu glauben, die App kenne dich. Was sie tatsächlich hat, ist eine riesige Aufzeichnung dessen, was Menschen wie du getan haben, und ein System, das darin sehr gut Muster findet.

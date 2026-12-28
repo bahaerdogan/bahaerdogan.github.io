@@ -4,7 +4,7 @@
 
 - Autor: Baha Erdoğan
 - Veröffentlicht: 2026-10-21
-- Aktualisiert: 2026-11-05
+- Aktualisiert: 2026-12-28
 - Webseite: https://bahaerdogan.com/DeservingMoneyDE.html
 
 KI verändert, wie gearbeitet wird, und das verunsichert Menschen, die jahrelang überzeugt waren, dass harte Arbeit und gerechter Lohn zusammengehören. Wenn eine Aufgabe, die früher einen Nachmittag gedauert hat, mit einem KI-Werkzeug in zehn Minuten erledigt ist, fragt man sich irgendwann: Verdiene ich das Geld, das ich bekomme, eigentlich noch?

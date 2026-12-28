@@ -4,7 +4,7 @@
 
 - Author: Baha Erdoğan
 - Published: 2026-10-21
-- Updated: 2026-11-05
+- Updated: 2026-12-28
 - Web page: https://bahaerdogan.com/on-device-ai.html
 
 A few years from now we may look back at this period and say that this is where it all started. With on-device models, a large company and a solo developer alike can build products without the privacy worries that come with sending user data to a server.

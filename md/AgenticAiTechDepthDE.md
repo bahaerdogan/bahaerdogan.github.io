@@ -4,7 +4,7 @@
 
 - Autor: Baha Erdoğan
 - Veröffentlicht: 2025-08-10
-- Aktualisiert: 2026-11-05
+- Aktualisiert: 2026-12-28
 - Webseite: https://bahaerdogan.com/AgenticAiTechDepthDE.html
 
 Die ersten beiden Teile dieser Serie haben erklärt, was ein Agent ist und worin er sich von reiner generativer KI unterscheidet. Hier öffne ich die Kiste: Ich gehe die Bausteine eines agentischen Systems durch, die wichtigsten Architekturen, mit denen sie verbunden werden, und die Designentscheidungen, die darüber bestimmen, ob das Ergebnis auch außerhalb einer Demo funktioniert.

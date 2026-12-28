@@ -4,7 +4,7 @@
 
 - Yazar: Baha Erdoğan
 - Yayın tarihi: 2024-07-25
-- Güncelleme: 2026-11-05
+- Güncelleme: 2026-12-28
 - Web sayfası: https://bahaerdogan.com/AI-DefenseTR.html
 
 Bir bilgisayar mühendisi olarak şunu rahatlıkla söyleyebilirim: savunma sistemleri, yazılım dünyasının en sağlam ve en sıkı korunan yapıları arasında. Katman katman şifreleme, dış dünyadan yalıtılmış ağlar ve sıkı denetlenen donanımlarla dışarıdan bakınca neredeyse aşılmaz görünürler. Asıl soru şu: Gerçekten öyleler mi ve yapay zekâ işin içine girdiğinde öyle kalacaklar mı?

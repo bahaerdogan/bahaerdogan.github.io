@@ -4,7 +4,7 @@
 
 - Author: Baha Erdoğan
 - Published: 2025-07-27
-- Updated: 2026-11-05
+- Updated: 2026-12-28
 - Web page: https://bahaerdogan.com/AgenticAivsGenAi.html
 
 Most agentic systems run on the same large language models that power ordinary generative AI. The weights are the same; what differs is how the model is used.

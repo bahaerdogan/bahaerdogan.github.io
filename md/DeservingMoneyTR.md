@@ -4,7 +4,7 @@
 
 - Yazar: Baha Erdoğan
 - Yayın tarihi: 2024-06-11
-- Güncelleme: 2026-11-05
+- Güncelleme: 2026-12-28
 - Web sayfası: https://bahaerdogan.com/DeservingMoneyTR.html
 
 Yapay zekâ işlerin yapılış biçimini değiştiriyor ve yıllardır "çok çalışmak hak edilmiş ücret demektir" diye inanan insanları tedirgin ediyor. Eskiden bir öğleden sonrayı alan bir iş, bir yapay zekâ aracıyla on dakikada bitince insan kendine sormaya başlıyor: Aldığım parayı hâlâ hak ediyor muyum?

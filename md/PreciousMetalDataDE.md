@@ -4,7 +4,7 @@
 
 - Autor: Baha Erdoğan
 - Veröffentlicht: 2026-10-21
-- Aktualisiert: 2026-11-05
+- Aktualisiert: 2026-12-28
 - Webseite: https://bahaerdogan.com/PreciousMetalDataDE.html
 
 Wer heute einen Fernseher kauft, erfährt aus dem Datenblatt einiges über Panel, Bildwiederholrate und Prozessor. Was dort vermutlich nicht steht: Viele Smart-TVs können erkennen, was auf dem Bildschirm läuft, und das zurückmelden. 2017 erklärte sich der US-Hersteller Vizio bereit, 2,2 Millionen Dollar zu zahlen, um Vorwürfe beizulegen, er habe von Millionen Geräten ohne Zustimmung der Besitzer Sehdaten gesammelt. Für einen Hersteller kann das Wissen, was Menschen schauen, wie lange und wann sie abschalten, mehr wert sein als die Marge auf die Hardware.

@@ -4,7 +4,7 @@
 
 - Yazar: Baha Erdoğan
 - Yayın tarihi: 2025-05-13
-- Güncelleme: 2026-11-05
+- Güncelleme: 2026-12-28
 - Web sayfası: https://bahaerdogan.com/WhatAiMeansToYouTR.html
 
 Bir harita uygulaması açtığınızda gördüğünüz varış saati bir tahmin. Bir akışta gezinirken gönderilerin sırası, dikkatinizi neyin tutacağına dair bir tahmin. Kartla ödeme yaptığınızda, saniyenin çok küçük bir kesrinde bir model bu ödemenin dolandırıcılık olma ihtimalini hesaplamış oluyor. Etrafınızdaki yapay zekânın çoğu böyle, arka planda yapılan küçük tahminlerle çalışıyor ve bunlar bir araya gelince dijital dünyanın size nasıl davrandığının büyük bölümünü belirliyor.

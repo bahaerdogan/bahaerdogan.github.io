@@ -4,7 +4,7 @@
 
 - Yazar: Baha Erdoğan
 - Yayın tarihi: 2025-07-29
-- Güncelleme: 2026-11-05
+- Güncelleme: 2026-12-28
 - Web sayfası: https://bahaerdogan.com/TypesOfAgenticAiTR.html
 
 Serinin son bölümüne geldik. İlk üç bölümde ajanların ne olduğunu, üretken yapay zekâdan nasıl ayrıldıklarını ve içeride nasıl çalıştıklarını anlattım. Bu bölüm pratik: hangi tür ajanlar var, her biri neye yarıyor, genellikle nerede tökezliyor ve ilk ajanınızı kurmaya nasıl başlamalısınız?

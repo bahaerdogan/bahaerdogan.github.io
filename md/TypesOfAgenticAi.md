@@ -4,7 +4,7 @@
 
 - Author: Baha Erdoğan
 - Published: 2025-07-29
-- Updated: 2026-11-05
+- Updated: 2026-12-28
 - Web page: https://bahaerdogan.com/TypesOfAgenticAi.html
 
 This is the last part of the series. The first three covered what agents are, how they differ from generative AI and how they work on the inside. This one is practical: what kinds of agents exist, what each is good for, where each tends to fail, and how to go about building your first one.

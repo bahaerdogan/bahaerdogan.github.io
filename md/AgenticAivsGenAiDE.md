@@ -4,7 +4,7 @@
 
 - Autor: Baha Erdoğan
 - Veröffentlicht: 2025-08-10
-- Aktualisiert: 2026-11-05
+- Aktualisiert: 2026-12-28
 - Webseite: https://bahaerdogan.com/AgenticAivsGenAiDE.html
 
 Die meisten agentischen Systeme laufen auf denselben großen Sprachmodellen wie gewöhnliche generative KI. Die Gewichte sind dieselben, anders ist, wie das Modell eingesetzt wird.

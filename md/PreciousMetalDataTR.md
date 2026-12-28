@@ -4,7 +4,7 @@
 
 - Yazar: Baha Erdoğan
 - Yayın tarihi: 2024-06-11
-- Güncelleme: 2026-11-05
+- Güncelleme: 2026-12-28
 - Web sayfası: https://bahaerdogan.com/PreciousMetalDataTR.html
 
 Bugün bir televizyon aldığınızda teknik özellikler listesi size panelden, yenileme hızından ve işlemciden bahseder. Muhtemelen bahsetmediği şey, pek çok akıllı televizyonun ekranda ne olduğunu tanıyıp bunu geri raporlayabilmesidir. 2017'de ABD'li üretici Vizio, milyonlarca televizyondan sahiplerinin rızası olmadan izleme verisi topladığı suçlamalarını kapatmak için 2,2 milyon dolar ödemeyi kabul etti. Bir üretici için insanların ne izlediğini, ne kadar izlediğini ve ne zaman kapattığını bilmek, donanımdan elde ettiği kârdan daha değerli olabiliyor.

@@ -4,7 +4,7 @@
 
 - Author: Baha Erdoğan
 - Published: 2024-06-11
-- Updated: 2026-11-05
+- Updated: 2026-12-28
 - Web page: https://bahaerdogan.com/PreciousMetalData.html
 
 Buy a television today and the specification sheet will tell you about the panel, the refresh rate and the processor. What it probably won't mention is that many smart TVs can recognise what is on the screen and report it back. In 2017 the US manufacturer Vizio agreed to pay 2.2 million dollars to settle charges that it had collected viewing data from millions of sets without their owners' consent. For a manufacturer, knowing what people watch, for how long and when they switch off can be worth more than the margin on the hardware.

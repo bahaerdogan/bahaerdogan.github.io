@@ -4,7 +4,7 @@
 
 - Autor: Baha Erdoğan
 - Veröffentlicht: 2026-10-21
-- Aktualisiert: 2026-11-05
+- Aktualisiert: 2026-12-28
 - Webseite: https://bahaerdogan.com/WhatAiMeansToYouDE.html
 
 Öffnest du eine Karten-App, ist die angezeigte Ankunftszeit eine Vorhersage. Scrollst du durch einen Feed, ist die Reihenfolge der Beiträge eine Vorhersage darüber, was deine Aufmerksamkeit hält. Zahlst du mit Karte, hat ein Modell in Sekundenbruchteilen geschätzt, wie wahrscheinlich es sich um Betrug handelt. Die meiste KI um dich herum arbeitet so, mit kleinen Vorhersagen im Hintergrund, und zusammen entscheiden sie über einen großen Teil dessen, wie die digitale Welt mit dir umgeht.

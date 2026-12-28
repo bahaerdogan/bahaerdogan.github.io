@@ -4,7 +4,7 @@
 
 - Yazar: Baha Erdoğan
 - Yayın tarihi: 2024-06-11
-- Güncelleme: 2026-11-05
+- Güncelleme: 2026-12-28
 - Web sayfası: https://bahaerdogan.com/DistanceCalculatingMethodsTR.html
 
 Bir videoya bakıp "Bu şey ne kadar hızlı gidiyor?" diye düşündüğünüz oldu mu? Otoyolda hızlanan bir araba, startı alan bir sprinter, kadrajı geçen bir kuş. Kalibre edilmiş bir kamera, boyutu bilinen bir nesne ya da referans bir ölçüm yokken o görüntüden bir sayı çıkarmak, bir polisiye dizisinden fırlamış gibi geliyor.

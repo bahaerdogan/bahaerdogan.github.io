@@ -4,7 +4,7 @@
 
 - Autor: Baha Erdoğan
 - Veröffentlicht: 2025-08-10
-- Aktualisiert: 2026-11-05
+- Aktualisiert: 2026-12-28
 - Webseite: https://bahaerdogan.com/AI-DefenseDE.html
 
 Als Informatikingenieur kann ich mit einiger Überzeugung sagen, dass Verteidigungssysteme zu den robustesten und am sorgfältigsten geschützten Softwareumgebungen überhaupt gehören. Von außen wirken sie mit ihren vielen Verschlüsselungsschichten, abgeschotteten Netzen und streng kontrollierter Hardware nahezu undurchdringlich. Die eigentliche Frage ist, ob sie es wirklich sind, und ob sie es bleiben, sobald künstliche Intelligenz ins Spiel kommt.

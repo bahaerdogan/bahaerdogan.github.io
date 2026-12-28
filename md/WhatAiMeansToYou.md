@@ -4,7 +4,7 @@
 
 - Author: Baha Erdoğan
 - Published: 2025-05-13
-- Updated: 2026-11-05
+- Updated: 2026-12-28
 - Web page: https://bahaerdogan.com/WhatAiMeansToYou.html
 
 Open a map app and the arrival time you see is a prediction. Scroll through a feed and the order of the posts is a prediction about what will hold your attention. Pay by card and, within a fraction of a second, a model has estimated how likely the payment is to be fraud. Most of the AI around you works like this, as small predictions made in the background, and together they decide a large part of how the digital world treats you.

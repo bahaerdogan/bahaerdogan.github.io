@@ -4,7 +4,7 @@
 
 - Author: Baha Erdoğan
 - Published: 2024-06-11
-- Updated: 2026-11-05
+- Updated: 2026-12-28
 - Web page: https://bahaerdogan.com/DistanceCalculatingMethods.html
 
 Have you ever watched a video and wondered how fast something in it was moving? A car accelerating on the motorway, a sprinter coming out of the blocks, a bird crossing the frame. With no calibrated camera, no object of known size and no reference measurement, getting a number out of that footage sounds like something from a crime drama.

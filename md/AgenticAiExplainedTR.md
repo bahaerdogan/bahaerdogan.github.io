@@ -4,7 +4,7 @@
 
 - Yazar: Baha Erdoğan
 - Yayın tarihi: 2025-07-27
-- Güncelleme: 2026-11-05
+- Güncelleme: 2026-12-28
 - Web sayfası: https://bahaerdogan.com/AgenticAiExplainedTR.html
 
 Bir sohbet botundan toplantı odası ayırtmasını isterseniz size toplantı odasının nasıl ayırtılacağını anlatır. Aynı şeyi bir ajandan isterseniz takvime bakar, boş bir saat bulur, odayı ayırtır ve davetleri gönderir. Bir iş hakkında metin üretmekle o işi gerçekten yapmak arasındaki bu fark, "agentic AI" denince kastedilen şeyin ta kendisi.

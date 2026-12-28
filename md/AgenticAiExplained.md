@@ -4,7 +4,7 @@
 
 - Author: Baha Erdoğan
 - Published: 2025-07-27
-- Updated: 2026-11-05
+- Updated: 2026-12-28
 - Web page: https://bahaerdogan.com/AgenticAiExplained.html
 
 Ask a chatbot to book a meeting room and it will tell you how to book a meeting room. Ask an agent and it will check the calendar, find a free slot, make the booking and send the invite. That gap, between producing text about a task and actually carrying it out, is what people mean when they talk about agentic AI.

@@ -4,7 +4,7 @@
 
 - Yazar: Baha Erdoğan
 - Yayın tarihi: 2025-03-23
-- Güncelleme: 2026-11-05
+- Güncelleme: 2026-12-28
 - Web sayfası: https://bahaerdogan.com/MachineLearning-ExplainedTR.html
 
 Netflix'in size dizi önermesi, e-posta kutunuzun spam'i yakalaması, bir otomobilin dur tabelasını tanıması: üçü de iş başındaki makine öğrenimi. İsmi, bizim gibi öğrenen bir makineyi çağrıştırıyor. Öyle değil ve nedenini gördüğünüzde bu sistemlerin neyi yapıp neyi yapamayacağını değerlendirmek çok daha kolaylaşıyor.

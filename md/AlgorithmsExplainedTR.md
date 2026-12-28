@@ -4,7 +4,7 @@
 
 - Yazar: Baha Erdoğan
 - Yayın tarihi: 2024-06-11
-- Güncelleme: 2026-11-05
+- Güncelleme: 2026-12-28
 - Web sayfası: https://bahaerdogan.com/AlgorithmsExplainedTR.html
 
 Netflix'i açıyorsunuz ve ilk sıradaki içerik tam da o an canınızın istediği şey. TikTok'ta on dakika geçiriyorsunuz ve videolar mizah anlayışınıza biraz fazla iyi uyuyor. Uygulamanın sizi tanıdığını düşünmek cazip. Aslında elinde olan şey, sizin gibi insanların neler yaptığına dair devasa bir kayıt ve bu kayıttaki örüntüleri bulmakta çok başarılı bir sistem.

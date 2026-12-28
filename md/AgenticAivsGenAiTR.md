@@ -4,7 +4,7 @@
 
 - Yazar: Baha Erdoğan
 - Yayın tarihi: 2025-07-27
-- Güncelleme: 2026-11-05
+- Güncelleme: 2026-12-28
 - Web sayfası: https://bahaerdogan.com/AgenticAivsGenAiTR.html
 
 Agentic sistemlerin çoğu, sıradan üretken yapay zekâyı çalıştıran büyük dil modellerinin aynısıyla çalışır. Ağırlıklar aynıdır; değişen, modelin nasıl kullanıldığıdır.

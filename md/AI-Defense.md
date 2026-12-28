@@ -4,7 +4,7 @@
 
 - Author: Baha Erdoğan
 - Published: 2024-07-25
-- Updated: 2026-11-05
+- Updated: 2026-12-28
 - Web page: https://bahaerdogan.com/AI-Defense.html
 
 As a computer engineer, I can say with some confidence that defense systems are among the most robust and carefully protected software anywhere. From the outside, with layer upon layer of encryption, isolated networks and tightly controlled hardware, they look close to impenetrable. The real question is whether they are, and whether they will stay that way once artificial intelligence enters the picture.

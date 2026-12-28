@@ -4,7 +4,7 @@
 
 - Author: Baha Erdoğan
 - Published: 2024-06-11
-- Updated: 2026-11-05
+- Updated: 2026-12-28
 - Web page: https://bahaerdogan.com/DeservingMoney.html
 
 AI is changing how work gets done, and it is unsettling people who have spent years believing that hard work and fair pay belong together. When a task that used to take an afternoon now takes ten minutes with an AI tool, people start asking themselves: am I still earning the money I'm paid?
