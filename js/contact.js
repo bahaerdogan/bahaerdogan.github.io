@@ -3,6 +3,41 @@ document.addEventListener('DOMContentLoaded', function() {
     // Worker URL (same as comments system)
     const API_BASE_URL = 'https://comment-handler.baha-erdogann.workers.dev';
     
+    // Visitor-facing text follows the page language (German "du", Turkish "siz").
+    const TEXT = {
+        en: {
+            name: 'Name must be between 2 and 100 characters.',
+            email: 'Please enter a valid email address.',
+            subject: 'Subject must be between 2 and 200 characters.',
+            message: 'Message must be between 10 and 5000 characters.',
+            sending: 'Sending...',
+            sent: 'Your message has been sent. Thank you!',
+            rate: 'Too many messages in a short time. Please try again later.',
+            failed: 'Your message could not be sent. Please try again later.',
+        },
+        tr: {
+            name: 'Ad 2 ile 100 karakter arasında olmalı.',
+            email: 'Geçerli bir e-posta adresi girin.',
+            subject: 'Konu 2 ile 200 karakter arasında olmalı.',
+            message: 'Mesaj 10 ile 5000 karakter arasında olmalı.',
+            sending: 'Gönderiliyor...',
+            sent: 'Mesajınız gönderildi. Teşekkürler!',
+            rate: 'Kısa sürede çok fazla mesaj gönderildi. Lütfen daha sonra tekrar deneyin.',
+            failed: 'Mesajınız gönderilemedi. Lütfen daha sonra tekrar deneyin.',
+        },
+        de: {
+            name: 'Dein Name muss zwischen 2 und 100 Zeichen lang sein.',
+            email: 'Bitte gib eine gültige E-Mail-Adresse ein.',
+            subject: 'Der Betreff muss zwischen 2 und 200 Zeichen lang sein.',
+            message: 'Deine Nachricht muss zwischen 10 und 5000 Zeichen lang sein.',
+            sending: 'Wird gesendet...',
+            sent: 'Deine Nachricht wurde gesendet. Danke!',
+            rate: 'Zu viele Nachrichten in kurzer Zeit. Bitte versuche es später erneut.',
+            failed: 'Deine Nachricht konnte nicht gesendet werden. Bitte versuche es später erneut.',
+        },
+    };
+    const t = TEXT[(document.documentElement.lang || 'en').slice(0, 2).toLowerCase()] || TEXT.en;
+
     // Get the form element
     const form = document.getElementById('contact-form');
     const sendMessageDiv = document.getElementById('sendmessage');
@@ -28,26 +63,26 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // Client-side validation
             if (formData.name.length < 2 || formData.name.length > 100) {
-                errorMessageDiv.textContent = 'Name must be between 2-100 characters.';
+                errorMessageDiv.textContent = t.name;
                 errorMessageDiv.classList.remove('d-none');
                 return;
             }
             
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailPattern.test(formData.email)) {
-                errorMessageDiv.textContent = 'Please enter a valid email address.';
+                errorMessageDiv.textContent = t.email;
                 errorMessageDiv.classList.remove('d-none');
                 return;
             }
             
             if (formData.subject.length < 2 || formData.subject.length > 200) {
-                errorMessageDiv.textContent = 'Subject must be between 2-200 characters.';
+                errorMessageDiv.textContent = t.subject;
                 errorMessageDiv.classList.remove('d-none');
                 return;
             }
             
             if (formData.message.length < 10 || formData.message.length > 5000) {
-                errorMessageDiv.textContent = 'Message must be between 10-5000 characters.';
+                errorMessageDiv.textContent = t.message;
                 errorMessageDiv.classList.remove('d-none');
                 return;
             }
@@ -56,7 +91,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const submitButton = form.querySelector('button[type="submit"]');
             const originalButtonText = submitButton.textContent;
             submitButton.disabled = true;
-            submitButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon icon-spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Sending...`;
+            submitButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon icon-spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> ${t.sending}`;
             
             try {
                 const response = await fetch(`${API_BASE_URL}/contact`, {
@@ -67,17 +102,11 @@ document.addEventListener('DOMContentLoaded', function() {
                     body: JSON.stringify(formData),
                 });
                 
-                const result = await response.json();
-                
                 if (!response.ok) {
-                    // The Worker's errors are written for visitors (validation, rate
-                    // limit, spam check), so they are shown as sent. Only a failure
-                    // without one falls back to the generic message.
-                    throw Object.assign(new Error(result.error || `HTTP ${response.status}`), { forVisitor: Boolean(result.error) });
+                    throw Object.assign(new Error(`HTTP ${response.status}`), { rateLimited: response.status === 429 });
                 }
                 
-                // Success!
-                sendMessageDiv.textContent = result.message || 'Your message has been sent successfully!';
+                sendMessageDiv.textContent = t.sent;
                 sendMessageDiv.classList.remove('d-none');
                 form.reset();
                 
@@ -86,7 +115,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
             } catch (error) {
                 console.error('Contact form error:', error);
-                errorMessageDiv.textContent = error.forVisitor ? error.message : 'Failed to send message. Please try again later.';
+                errorMessageDiv.textContent = error.rateLimited ? t.rate : t.failed;
                 errorMessageDiv.classList.remove('d-none');
                 
             } finally {

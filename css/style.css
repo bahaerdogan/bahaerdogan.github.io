@@ -701,19 +701,6 @@ a:hover {
 //--//-->   ABOUT
 ======================================*/
 
-.about-mf .box-shadow-full {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
-}
-
-.about-mf .about-img {
-  margin-bottom: 2rem;
-}
-
-.about-mf .about-img img {
-  margin-left: 10px;
-}
-
 .skill-mf span {
   color: #4e4e4e;
 }
@@ -1211,11 +1198,6 @@ footer .credits a {
 }
 
 @media (min-width: 767px) {
-  .about-mf .box-pl2 {
-    margin-top: 3rem;
-    padding-left: 0rem;
-  }
-
   .card-blog {
     margin-bottom: 3rem;
   }
@@ -1634,11 +1616,6 @@ footer .credits a {
 .blog-sidebar .widget-sidebar { margin-bottom: 3rem; padding: 1.5rem; background-color: #fff; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
 
 /* Blog Preview Section Styles */
-.blog-mf {
-  background-color: #f8f9fa;
-  padding: 80px 0;
-}
-
 .blog-preview-box {
   background: white;
   border-radius: 15px;
@@ -1887,12 +1864,6 @@ footer .credits a {
   }
   
   /* About section improvements */
-  .about-mf .box-shadow-full {
-    padding: 2rem 1.5rem;
-    margin: 0;
-    border-radius: 15px;
-  }
-  
   .about-img {
     text-align: center;
     margin-bottom: 2rem;
@@ -1925,10 +1896,6 @@ footer .credits a {
   }
   
   /* Blog preview improvements */
-  .blog-mf {
-    padding: 60px 0;
-  }
-  
   .blog-preview-box {
     margin-bottom: 25px;
     border-radius: 15px;
@@ -2073,10 +2040,6 @@ footer .credits a {
   .container {
     padding-left: 15px;
     padding-right: 15px;
-  }
-  
-  .about-mf .box-shadow-full {
-    padding: 1.5rem 1rem;
   }
   
   .blog-preview-content {
@@ -2980,7 +2943,6 @@ footer .credits a { color: var(--brand-ink); }
   color: var(--text);
 }
 
-.blog-mf,
 .blog-grid,
 .view-all-posts,
 .blog-hero {
@@ -3128,7 +3090,6 @@ footer .credits a { color: var(--brand-ink); }
 ----------------------------------------------------------------------*/
 
 section.route, .sect-4, .sect-pt4 { padding-top: var(--space-2xl); padding-bottom: var(--space-xl); }
-#about, #about .container { padding-top: var(--space-lg); }
 .about-me, .about-info { padding-bottom: var(--space-md); }
 .title-box, .title-box-2 { margin-bottom: var(--space-lg); }
 .post-grid { gap: var(--space-lg) var(--space-md); }
@@ -3640,20 +3601,6 @@ section.route, .sect-4, .sect-pt4 { padding-top: var(--space-2xl); padding-botto
   gap: 1.25rem;
 }
 
-.about-mf .about-img {
-  margin-bottom: 0;
-  flex: 0 0 112px;
-}
-
-.about-mf .about-img img {
-  margin-left: 0;
-  width: 112px;
-  height: 112px;
-  object-fit: cover;
-  border-radius: 16px !important;
-  border: 1px solid rgba(16, 185, 129, 0.28);
-}
-
 .about-info {
   padding-bottom: 0;
 }
@@ -4147,6 +4094,7 @@ section.route, .sect-4, .sect-pt4 { padding-top: var(--space-xl); padding-bottom
   margin: 0 0 1.25rem;
   padding: 0;
   font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem);
+  font-weight: 600;
 }
 
 .section-head .title-a { margin: 0; }
@@ -4170,10 +4118,10 @@ section.route, .sect-4, .sect-pt4 { padding-top: var(--space-xl); padding-bottom
 }
 
 .home-head__lede {
-  max-width: 42ch;
+  max-width: 58ch;
   margin: 0 0 1.25rem;
-  font-size: clamp(1.2rem, 1.05rem + .65vw, 1.55rem);
-  line-height: 1.42;
+  font-size: clamp(1.1rem, 1rem + .25vw, 1.25rem);
+  line-height: 1.45;
   color: var(--text);
 }
 
@@ -4281,8 +4229,22 @@ section.route, .sect-4, .sect-pt4 { padding-top: var(--space-xl); padding-bottom
   color: var(--text-muted);
 }
 
-@media (max-width: 640px) {
-  .post-card__link { grid-template-columns: minmax(0, 1fr) 84px; gap: 1rem; padding: 1.25rem 0; }
+/* Up to 767px the container stays 540px wide at most, too narrow for the
+   208px picture beside the text. */
+@media (max-width: 767.98px) {
+  .post-card__link {
+    grid-template-columns: minmax(0, 1fr) max(84px, 24%);
+    grid-template-rows: auto auto 1fr;
+    gap: 0 1rem;
+    padding: 1.25rem 0;
+  }
+  /* The date line gets the full width; next to the picture it broke in two.
+     The body gives up its own box so its parts can sit in the card's grid. */
+  .post-card__body { display: contents; }
+  .post-card__meta { grid-column: 1 / -1; }
+  .post-card__title,
+  .post-card__excerpt { grid-column: 1; }
+  .post-card__media { grid-column: 2; grid-row: 2 / span 2; }
   .post-card__excerpt {
     display: -webkit-box;
     -webkit-line-clamp: 3;
@@ -4317,7 +4279,8 @@ section.route, .sect-4, .sect-pt4 { padding-top: var(--space-xl); padding-bottom
 .post-featured__title {
   margin: 0 0 .7rem;
   font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.5rem);
-  line-height: 1.12;
+  font-weight: 600;
+  line-height: 1.18;
   color: var(--text);
 }
 
@@ -4431,12 +4394,13 @@ section.route, .sect-4, .sect-pt4 { padding-top: var(--space-xl); padding-bottom
 .about-me { max-width: 66ch; padding: 0; }
 .about-me p { font-size: 1.075rem; line-height: 1.7; color: var(--text-muted); }
 
-.contact-section { padding-bottom: 0; background: none; }
-
 .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
 .contact-intro p { max-width: 34ch; font-size: 1.075rem; color: var(--text-muted); }
 
 .contactForm .form-control { height: auto; padding: .7rem .8rem; font-size: 1rem; }
+
+/* An older phone rule indented the comment form away from the article's edge. */
+.comment-form { padding: 0; }
 
 @media (max-width: 767.98px) {
   .about-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
@@ -4522,7 +4486,8 @@ footer {
 .post-meta .article-title {
   margin: 0 0 .9rem;
   font-size: clamp(2rem, 1.35rem + 2.7vw, 3.2rem);
-  line-height: 1.08;
+  /* Below this, the dot of an İ touches the tail of a ğ or ş one line up. */
+  line-height: 1.18;
   letter-spacing: -0.022em;
   text-wrap: balance;
 }
@@ -4666,6 +4631,11 @@ footer {
   border-radius: 0;
   box-shadow: none;
 }
+
+/* The newest and the oldest article have one neighbour only. The empty half
+   keeps its column on wide screens and draws nothing. */
+.post-nav__link--empty { border: 0; }
+@media (max-width: 640px) { .post-nav__link--empty { display: none; } }
 
 .post-nav__dir { font-size: .78rem; color: var(--text-subtle); }
 
@@ -4858,10 +4828,8 @@ a.sr-only-focusable:active {
 
 /* The section below opens with its own rule; two lines with a gap between
    them read as an empty section. */
-.blog-mf .post-card:last-child,
+.folder-panel .post-card:last-child,
 .post-related .post-card:last-child { border-bottom: 0; }
-
-#about .container { padding-top: 0; }
 
 .blog-hero { padding-top: clamp(2rem, 6vw, 4.5rem); }
 
@@ -4879,8 +4847,14 @@ a.sr-only-focusable:active {
   #mainNav .language-switcher .dropdown-toggle .icon { margin-right: .3rem; }
 }
 
-/* The active filter is underlined; its count is not. */
-.blog-filter__count { display: inline-block; }
+/* The active filter is underlined; its count is not. The button is a flex box,
+   so an underline on the button itself reaches both. */
+.blog-filter__btn.is-active { text-decoration: none; }
+.blog-filter__btn.is-active .blog-filter__label {
+  text-decoration: underline;
+  text-decoration-color: var(--brand);
+  text-underline-offset: .4em;
+}
 
 .copyright-box, .legal-link { align-items: baseline; }
 .legal-link { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; }
@@ -4898,3 +4872,257 @@ a.sr-only-focusable:active {
 .not-found { padding: clamp(2.75rem, 7vw, 6rem) 0 0; }
 .not-found h1 { font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem); }
 .not-found p { max-width: 52ch; font-size: 1.15rem; color: var(--text-muted); }
+
+/* Homepage: the folders start on the first screen. The header and the band used
+   to fill it on their own. */
+.home-head { padding-top: clamp(2rem, 4.5vw, 3.75rem); }
+.home-band { height: clamp(120px, 15vw, 200px); margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+/* Keeps the sun and the bust inside the lower crop. */
+.home-band img { object-position: 50% 47%; }
+
+/* Blog index: the toolbar's ink rule closes the featured article; a second,
+   lighter line just above it read as a mistake. */
+.post-featured { border-bottom: 0; }
+.blog-toolbar { margin-top: 0; }
+
+/* Author note at the end of an article. */
+.post-author {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.post-author__photo { width: 64px; height: 64px; border-radius: var(--radius-sm); }
+.post-author p { max-width: 60ch; margin: 0; font-size: 1rem; line-height: 1.6; color: var(--text-muted); }
+.post-author strong { color: var(--text); font-weight: 600; }
+
+/*--------------------------------------
+  Homepage folders, December 2026
+
+  Work, writing, about and contact sit behind four glass folders. They are the
+  one place on the site with glass, shadows and round corners; the rest stays
+  paper and ink. Each folder is a link to the panel that follows it.
+--------------------------------------*/
+
+/* The page is short while the folders are closed: the footer keeps to the
+   bottom of the window. */
+.home { display: flex; flex-direction: column; min-height: 100vh; }
+.home main { flex: 1 0 auto; }
+
+/* The artwork moves beside the text, which brings the folders up. */
+@media (min-width: 992px) {
+  .home-head { padding-top: 2.25rem; }
+  .home-head .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 46%;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 3rem;
+  }
+  .home-head__name, .home-head__lede, .home-head__links { grid-column: 1; }
+  .home-head__links { align-self: end; }
+  .home-band { position: relative; grid-column: 2; grid-row: 1 / span 3; height: auto; min-height: 290px; margin-top: 0; }
+  .home-band img { position: absolute; top: 0; left: 0; object-position: 50% 50%; }
+}
+/* Keeps the name on one line in the narrower column. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .home-head__name { font-size: 4.25rem; }
+}
+
+.home-folders { padding-top: clamp(.5rem, 1.6vw, 1.25rem); }
+.folder-shapes { position: absolute; }
+
+.folder-grid {
+  --columns: 4;
+  --gap: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 1.25rem var(--gap);
+  container-type: inline-size;
+}
+
+/* The open panel follows the address: :target alone without scripts, .is-open
+   once js/folders.js runs. The margin is the height of a folder, so that the
+   folder stays in view above its panel. */
+.folder-panel {
+  display: none;
+  grid-column: 1 / -1;
+  padding-top: .75rem;
+  scroll-margin-top: calc((100cqi - (var(--columns) - 1) * var(--gap)) / var(--columns) * 232 / 260 + 1.25rem);
+}
+.folder-panel:target,
+.folder-panel.is-open { display: block; }
+.folder-grid.is-live .folder-panel:not(.is-open) { display: none; }
+
+/* The glass is light in both themes, and so is the text on it dark. */
+.folder { display: block; color: #141416; -webkit-tap-highlight-color: transparent; }
+.folder:hover { color: #141416; text-decoration: none; }
+
+.folder__stage { position: relative; display: block; aspect-ratio: 260 / 232; }
+.folder__stage::before {
+  content: "";
+  position: absolute;
+  right: 6%;
+  bottom: -2%;
+  left: 6%;
+  height: 22%;
+  border-radius: 40px;
+  background: rgba(16, 18, 24, .34);
+  filter: blur(18px);
+}
+
+.folder__back,
+.folder__front { position: absolute; right: 0; bottom: 0; left: 0; }
+
+.folder__back {
+  height: 80.17%;
+  clip-path: url(#folder-back);
+  background-image: url(../img/hero-home-960.webp);
+  background-position: var(--art-at);
+  background-size: var(--art-width) auto;
+}
+
+/* Four parts of the header artwork: the sun, the columns, the bust, the sea. */
+.folder--work { --art-width: 177%; --art-at: 20% 50%; }
+.folder--blog { --art-width: 238.5%; --art-at: 69.4% 4.4%; }
+.folder--about { --art-width: 238.5%; --art-at: 91.7% 26.4%; }
+.folder--contact { --art-width: 216%; --art-at: 69.5% 99.6%; }
+
+.folder__front {
+  z-index: 2;
+  height: 44.83%;
+  clip-path: url(#folder-front);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .5) 42%, rgba(252, 252, 252, .93) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  transform: perspective(700px) rotateX(var(--hinge, 0deg));
+  transform-origin: 50% 100%;
+  transition: transform .45s var(--ease);
+}
+
+.folder__edge { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.folder__edge path { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.folder__back .folder__edge path { stroke: rgba(255, 255, 255, .45); }
+
+.folder__label { position: absolute; right: 7%; bottom: 15%; left: 7%; }
+.folder__name { display: block; font-size: clamp(1.1rem, .9rem + .7vw, 1.4rem); font-weight: 600; line-height: 1.2; letter-spacing: -.012em; }
+/* One line always: a second one would push the name out of the glass. */
+.folder__meta { display: block; overflow: hidden; margin-top: .15rem; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+.folder__meta,
+.folder__act { font-family: var(--font-mono); font-size: .76rem; color: rgba(20, 20, 22, .68); }
+.folder__act { position: absolute; right: 7%; bottom: 15%; }
+.folder__close,
+.folder[aria-expanded="true"] .folder__open { display: none; }
+.folder[aria-expanded="true"] .folder__close { display: inline; }
+
+/* What sticks out of the folder. --i is the place in its row. */
+.folder__files { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; isolation: isolate; pointer-events: none; }
+.file {
+  --i: 0;
+  position: absolute;
+  transform: translateY(var(--lift, 0%)) rotate(var(--tilt, 0deg));
+  transition: transform .5s var(--ease);
+}
+.file:nth-child(4n + 2) { --i: 1; }
+.file:nth-child(4n + 3) { --i: 2; }
+.file:nth-child(4n + 4) { --i: 3; }
+.file img,
+.letter { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .1), 0 10px 20px -8px rgba(10, 12, 20, .4); }
+
+.file--logo { top: 24%; left: calc(3% + var(--i) * 24.2%); width: 21.5%; }
+.file--logo:nth-child(n + 5) { top: 38%; left: calc(15.1% + var(--i) * 24.2%); }
+.file--logo img,
+.work__logo { border-radius: 18%; }
+
+.file--print { --tilt: calc((var(--i) - 1) * 5deg); top: 28%; left: calc(4% + var(--i) * 24%); width: 47%; }
+.file--photo { --tilt: -3deg; top: 24%; left: 32%; width: 36%; }
+.file--letter { --tilt: 3deg; top: 27%; left: 24%; width: 52%; }
+.letter { overflow: hidden; }
+.letter path { fill: #fdfdfc; stroke: rgba(20, 20, 22, .3); }
+.letter path + path { fill: none; }
+
+/* Pointing at a folder leans its front forward a little, opening leans it further. */
+.folder:focus-visible { --hinge: -9deg; --lift: -9%; }
+@media (hover: hover) {
+  .folder:hover { --hinge: -9deg; --lift: -9%; }
+}
+.folder[aria-expanded="true"] { --hinge: -22deg; --lift: -46%; }
+.folder[aria-expanded="true"] .file--logo { --lift: -92%; }
+.folder[aria-expanded="true"] .file--logo:nth-child(n + 5) { --lift: -34%; }
+.folder[aria-expanded="true"] .file--print { --tilt: calc((var(--i) - 1) * 8deg); }
+.folder[aria-expanded="true"] .file--photo { --tilt: 2deg; }
+.folder[aria-expanded="true"] .file--letter { --tilt: -2deg; }
+
+/* Without the blur the pictures would show through the text. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .folder__front { background: #f3f2ef; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .folder__front { background: #f3f2ef; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .folder__front { background: Canvas; }
+}
+
+.logos-toggle { padding: .25rem 0; border: 0; background: none; font-size: .85rem; color: var(--brand-ink); cursor: pointer; }
+.logos-toggle[hidden] { display: none; }
+.logos-toggle:hover { text-decoration: underline; }
+.folder-note { min-height: 2rem; margin: .75rem 0 0; }
+
+/* The works: a logo, a name and where it leads. */
+.works {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.work__main { display: block; color: var(--text); }
+.work__main:hover { text-decoration: none; }
+.work__logo { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
+.work__name { margin: .8rem 0 0; font-size: 1.05rem; line-height: 1.25; }
+.work__to {
+  display: block;
+  width: fit-content;
+  font-family: var(--font-mono);
+  font-size: .76rem;
+  line-height: 2;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  white-space: nowrap;
+}
+.work__main:hover .work__name { color: var(--brand-ink); text-decoration: underline; }
+.work__main:hover .work__to,
+a.work__to:hover { color: var(--brand-ink); text-decoration-color: currentColor; }
+
+/* "Open" needs the width of a large screen next to the longest subline. */
+@media (max-width: 1199.98px) {
+  .folder__act { display: none; }
+}
+
+@media (max-width: 991.98px) {
+  .folder__label { bottom: 12%; }
+  .folder__meta { font-size: .7rem; }
+  .works { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767.98px) {
+  .folder-grid { --columns: 2; --gap: 1rem; }
+}
+
+/* On phones the works are a list, with the store links beside the logo. */
+@media (max-width: 575.98px) {
+  .works { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: .25rem; }
+  .work { position: relative; padding: .8rem 0; border-bottom: 1px solid var(--border); }
+  .work:last-child { border-bottom: 0; }
+  .work__main { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: 32px 32px; column-gap: 1rem; }
+  .work__logo { grid-row: 1 / span 2; }
+  .work__name { align-self: end; margin: 0; }
+  .work__stores { position: absolute; top: calc(.8rem + 32px); left: 80px; display: flex; gap: 1.25rem; }
+}

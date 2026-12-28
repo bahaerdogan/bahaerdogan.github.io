@@ -27,6 +27,8 @@ const EXCLUDED = new Set([
 
 const NOT_ARTICLES = new Set([
   'index.html',
+  'index-tr.html',
+  'index-de.html',
   'BlogPosts.html',
   'BlogPostsTR.html',
   'BlogPostsDE.html',
@@ -37,6 +39,11 @@ const NOT_ARTICLES = new Set([
   'privacy-tr.html',
   'privacy-de.html',
 ]);
+
+/** The homepage of each language, and its public address. */
+const HOME = { en: 'index.html', tr: 'index-tr.html', de: 'index-de.html' };
+const isHomePage = (file) => Object.values(HOME).includes(file);
+const urlOf = (file) => (file === 'index.html' ? `${BASE_URL}/` : `${BASE_URL}/${file}`);
 
 /** The article list of each language. */
 const BLOG_INDEX = { en: 'BlogPosts.html', tr: 'BlogPostsTR.html', de: 'BlogPostsDE.html' };
@@ -55,6 +62,7 @@ const PERSON = {
   sameAs: [
     'https://www.linkedin.com/in/bahaerdogan/',
     'https://github.com/bahaerdogan',
+    'https://www.youtube.com/@bahaerdogan',
   ],
   knowsAbout: [
     'Artificial Intelligence', 'Computer Vision', 'Machine Learning',
@@ -204,7 +212,7 @@ function contentDate(file) {
   const GENERATED = [
     'script', 'style', 'noscript',
     '.widget-toc', '.toc-inline', '.post-share', '.post-nav', '.post-related',
-    '.post-grid', '.blog-toolbar', '.stats-container',
+    '.post-grid', '.post-author', '.blog-toolbar', '.stats-container',
     // Page chrome: renaming a sidebar heading or a footer link is not an edit
     // to the article.
     'nav', 'footer', '.skip-nav', '.widget-sidebar', '.post-meta__line', '.card',
@@ -319,7 +327,7 @@ function readMeta(file, html) {
     // Build-generated furniture. These carry other articles' titles and
     // excerpts, so counting them inflates both the reading-time estimate and
     // the llms-full.txt body with navigation text that is not this article.
-    '.post-share', '.post-nav', '.post-related', '.widget-toc', '.toc-inline', '.intro-eyebrow',
+    '.post-share', '.post-author', '.post-nav', '.post-related', '.widget-toc', '.toc-inline', '.intro-eyebrow',
   ].join(', ')).forEach((n) => n.remove());
 
   // Insert real separators: node-html-parser concatenates text nodes with no
@@ -349,7 +357,9 @@ function readMeta(file, html) {
     if (!s) return '';
     if (s.length <= 180) return s;
     let out = '';
-    for (const part of s.split(/(?<=[.!?…])\s+/)) {
+    // "3. bölümü" and "3. Teil" are ordinals, not sentence ends. Splitting there
+    // published "Agentic AI serisinin 3." as a whole excerpt.
+    for (const part of s.split(/(?<=[.!?…])(?<!\b\d{1,2}\.)\s+/)) {
       if (!out) { out = part; if (out.length >= 140) break; continue; }
       if ((out + ' ' + part).length > 180) break;
       out += ' ' + part;
@@ -379,7 +389,7 @@ function readMeta(file, html) {
 
   return {
     file,
-    url: file === 'index.html' ? `${BASE_URL}/` : `${BASE_URL}/${file}`,
+    url: urlOf(file),
     title,
     rawTitle,
     description,
@@ -404,7 +414,7 @@ function readMeta(file, html) {
 }
 
 module.exports = {
-  BASE_URL, EXCLUDED, NOT_ARTICLES, BLOG_INDEX, PERSON,
+  BASE_URL, EXCLUDED, NOT_ARTICLES, HOME, isHomePage, urlOf, BLOG_INDEX, PERSON,
   CATEGORIES, CATEGORY_OF_GROUP, CATEGORY_LABELS, categoryLabel, WPM,
   langOf, groupKeyOf, gitDate, contentDate, dateOnly, readMeta,
 };

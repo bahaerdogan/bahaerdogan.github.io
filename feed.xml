@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Baha Erdoğan: Engineering Notes</title>
+    <title>Baha Erdoğan: Articles</title>
     <link>https://bahaerdogan.com/</link>
     <atom:link href="https://bahaerdogan.com/feed.xml" rel="self" type="application/rss+xml" />
-    <description>Articles on AI, computer vision, engineering and technology.</description>
+    <description>Articles on AI, technology, history and economics.</description>
     <language>en</language>
     <lastBuildDate>Thu, 05 Nov 2026 00:00:00 GMT</lastBuildDate>
     <item>
@@ -36,13 +36,6 @@
       <description><![CDATA[The five common types of AI agents, what each one is good for and where each one breaks, plus a practical path to building your first agent.]]></description>
     </item>
     <item>
-      <title><![CDATA[What Are AI Agents or Agentic AI?]]></title>
-      <link>https://bahaerdogan.com/AgenticAiExplained.html</link>
-      <guid isPermaLink="true">https://bahaerdogan.com/AgenticAiExplained.html</guid>
-      <pubDate>Sun, 27 Jul 2025 00:00:00 GMT</pubDate>
-      <description><![CDATA[An AI agent doesn't just answer questions. It plans, uses tools and checks its own work. How agentic AI works, where it helps, and where it breaks.]]></description>
-    </item>
-    <item>
       <title><![CDATA[Agentic AI in Depth: Planning Models, Memory and Orchestration]]></title>
       <link>https://bahaerdogan.com/AgenticAiTechDepth.html</link>
       <guid isPermaLink="true">https://bahaerdogan.com/AgenticAiTechDepth.html</guid>
@@ -57,25 +50,18 @@
       <description><![CDATA[Generative AI writes an answer; agentic AI runs a loop until a task is done. The architectural differences, the trade-offs in production, and what changes for chatbots.]]></description>
     </item>
     <item>
+      <title><![CDATA[What Are AI Agents or Agentic AI?]]></title>
+      <link>https://bahaerdogan.com/AgenticAiExplained.html</link>
+      <guid isPermaLink="true">https://bahaerdogan.com/AgenticAiExplained.html</guid>
+      <pubDate>Sun, 27 Jul 2025 00:00:00 GMT</pubDate>
+      <description><![CDATA[An AI agent doesn't just answer questions. It plans, uses tools and checks its own work. How agentic AI works, where it helps, and where it breaks.]]></description>
+    </item>
+    <item>
       <title><![CDATA[From Prediction to Impact: What Artificial Intelligence Actually Means for You]]></title>
       <link>https://bahaerdogan.com/WhatAiMeansToYou.html</link>
       <guid isPermaLink="true">https://bahaerdogan.com/WhatAiMeansToYou.html</guid>
       <pubDate>Tue, 13 May 2025 00:00:00 GMT</pubDate>
       <description><![CDATA[AI already shapes your feed, your bank's fraud checks and your doctor's scans. What machine learning actually does in everyday life, what it costs, and how to stay in control.]]></description>
-    </item>
-    <item>
-      <title><![CDATA[The Role of Artificial Intelligence in Defense Technologies]]></title>
-      <link>https://bahaerdogan.com/AI-Defense.html</link>
-      <guid isPermaLink="true">https://bahaerdogan.com/AI-Defense.html</guid>
-      <pubDate>Thu, 25 Jul 2024 00:00:00 GMT</pubDate>
-      <description><![CDATA[Defense software is among the best-protected in the world. What happens to that protection when attackers, and defenders, have AI? Passwords, encryption and a shifting balance of power.]]></description>
-    </item>
-    <item>
-      <title><![CDATA[The Ergenekon Epic: An Ancient Turkish Legend]]></title>
-      <link>https://bahaerdogan.com/ErgenekonEpic.html</link>
-      <guid isPermaLink="true">https://bahaerdogan.com/ErgenekonEpic.html</guid>
-      <pubDate>Thu, 25 Jul 2024 00:00:00 GMT</pubDate>
-      <description><![CDATA[The Ergenekon epic retold in plain English: a defeated people hidden in a mountain valley for four hundred years, an iron mountain melted with seventy bellows, and a grey wolf that leads them out.]]></description>
     </item>
     <item>
       <title><![CDATA[Mac Keyboard Shortcuts: A Practical Guide for macOS]]></title>
@@ -85,6 +71,13 @@
       <description><![CDATA[The Mac keyboard shortcuts worth learning first, especially if you're coming from Windows: editing, Finder, screenshots, windows, text navigation, Terminal and code editors.]]></description>
     </item>
     <item>
+      <title><![CDATA[The Ergenekon Epic: An Ancient Turkish Legend]]></title>
+      <link>https://bahaerdogan.com/ErgenekonEpic.html</link>
+      <guid isPermaLink="true">https://bahaerdogan.com/ErgenekonEpic.html</guid>
+      <pubDate>Thu, 25 Jul 2024 00:00:00 GMT</pubDate>
+      <description><![CDATA[The Ergenekon epic retold in plain English: a defeated people hidden in a mountain valley for four hundred years, an iron mountain melted with seventy bellows, and a grey wolf that leads them out.]]></description>
+    </item>
+    <item>
       <title><![CDATA[The Oğuz Kağan Epic: An Ancient Turkish Legend]]></title>
       <link>https://bahaerdogan.com/OguzKaganEpic.html</link>
       <guid isPermaLink="true">https://bahaerdogan.com/OguzKaganEpic.html</guid>
@@ -92,32 +85,11 @@
       <description><![CDATA[The legend of Oğuz Kağan, the mythical ancestor of the Oghuz Turks, retold in plain English: a child who refused milk, the beast in the forest, two wives from the sky and the lake, the grey wolf, and the golden bow and silver arrows.]]></description>
     </item>
     <item>
-      <title><![CDATA[From Netflix to TikTok: How AI Knows What You Like]]></title>
-      <link>https://bahaerdogan.com/AlgorithmsExplained.html</link>
-      <guid isPermaLink="true">https://bahaerdogan.com/AlgorithmsExplained.html</guid>
-      <pubDate>Tue, 11 Jun 2024 00:00:00 GMT</pubDate>
-      <description><![CDATA[How recommendation systems at Netflix, TikTok and Spotify decide what to show you, explained without math: collaborative filtering, content-based filtering, and why your feed gets repetitive.]]></description>
-    </item>
-    <item>
-      <title><![CDATA[Are AI Models Making Us Earn Money We Don't Deserve?]]></title>
-      <link>https://bahaerdogan.com/DeservingMoney.html</link>
-      <guid isPermaLink="true">https://bahaerdogan.com/DeservingMoney.html</guid>
-      <pubDate>Tue, 11 Jun 2024 00:00:00 GMT</pubDate>
-      <description><![CDATA[When AI does in minutes what used to take a day, is your salary still deserved? Why that feeling is understandable, and why tools have never made skilled work worth less.]]></description>
-    </item>
-    <item>
-      <title><![CDATA[How to Estimate Object Speed from Video]]></title>
-      <link>https://bahaerdogan.com/DistanceCalculatingMethods.html</link>
-      <guid isPermaLink="true">https://bahaerdogan.com/DistanceCalculatingMethods.html</guid>
-      <pubDate>Tue, 11 Jun 2024 00:00:00 GMT</pubDate>
-      <description><![CDATA[Can you measure how fast something moves in a video without a calibrated camera or a known reference? Structure from Motion, depth networks and tracking, and where the missing scale comes from.]]></description>
-    </item>
-    <item>
-      <title><![CDATA[What's Machine Learning, Really?]]></title>
-      <link>https://bahaerdogan.com/MachineLearning-Explained.html</link>
-      <guid isPermaLink="true">https://bahaerdogan.com/MachineLearning-Explained.html</guid>
-      <pubDate>Tue, 11 Jun 2024 00:00:00 GMT</pubDate>
-      <description><![CDATA[Machine learning doesn't learn the way people do. It fits a mathematical function to data. A plain explanation of how that works, the three main types, and why the limits matter.]]></description>
+      <title><![CDATA[The Role of Artificial Intelligence in Defense Technologies]]></title>
+      <link>https://bahaerdogan.com/AI-Defense.html</link>
+      <guid isPermaLink="true">https://bahaerdogan.com/AI-Defense.html</guid>
+      <pubDate>Thu, 25 Jul 2024 00:00:00 GMT</pubDate>
+      <description><![CDATA[Defense software is among the best-protected in the world. What happens to that protection when attackers, and defenders, have AI? Passwords, encryption and a shifting balance of power.]]></description>
     </item>
     <item>
       <title><![CDATA[Anomaly Detection in Machine Learning: Methods and Math]]></title>
@@ -127,11 +99,39 @@
       <description><![CDATA[How machine learning finds the rare data points that don't fit: supervised, unsupervised and semi-supervised methods, the math behind them, and the problems you run into in practice.]]></description>
     </item>
     <item>
+      <title><![CDATA[Are AI Models Making Us Earn Money We Don't Deserve?]]></title>
+      <link>https://bahaerdogan.com/DeservingMoney.html</link>
+      <guid isPermaLink="true">https://bahaerdogan.com/DeservingMoney.html</guid>
+      <pubDate>Tue, 11 Jun 2024 00:00:00 GMT</pubDate>
+      <description><![CDATA[When AI does in minutes what used to take a day, is your salary still deserved? Why that feeling is understandable, and why tools have never made skilled work worth less.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[From Netflix to TikTok: How AI Knows What You Like]]></title>
+      <link>https://bahaerdogan.com/AlgorithmsExplained.html</link>
+      <guid isPermaLink="true">https://bahaerdogan.com/AlgorithmsExplained.html</guid>
+      <pubDate>Tue, 11 Jun 2024 00:00:00 GMT</pubDate>
+      <description><![CDATA[How recommendation systems at Netflix, TikTok and Spotify decide what to show you, explained without math: collaborative filtering, content-based filtering, and why your feed gets repetitive.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[How to Estimate Object Speed from Video]]></title>
+      <link>https://bahaerdogan.com/DistanceCalculatingMethods.html</link>
+      <guid isPermaLink="true">https://bahaerdogan.com/DistanceCalculatingMethods.html</guid>
+      <pubDate>Tue, 11 Jun 2024 00:00:00 GMT</pubDate>
+      <description><![CDATA[Can you measure how fast something moves in a video without a calibrated camera or a known reference? Structure from Motion, depth networks and tracking, and where the missing scale comes from.]]></description>
+    </item>
+    <item>
       <title><![CDATA[One of the Precious Metals: Data]]></title>
       <link>https://bahaerdogan.com/PreciousMetalData.html</link>
       <guid isPermaLink="true">https://bahaerdogan.com/PreciousMetalData.html</guid>
       <pubDate>Tue, 11 Jun 2024 00:00:00 GMT</pubDate>
       <description><![CDATA[Why data has become one of the most valuable resources of our time: what makes it different from oil or gold, why AI depends on it, and who gets to own it.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[What's Machine Learning, Really?]]></title>
+      <link>https://bahaerdogan.com/MachineLearning-Explained.html</link>
+      <guid isPermaLink="true">https://bahaerdogan.com/MachineLearning-Explained.html</guid>
+      <pubDate>Tue, 11 Jun 2024 00:00:00 GMT</pubDate>
+      <description><![CDATA[Machine learning doesn't learn the way people do. It fits a mathematical function to data. A plain explanation of how that works, the three main types, and why the limits matter.]]></description>
     </item>
     <item>
       <title><![CDATA[Why High Value-Per-Kilogram Exports Are the Key to National Prosperity]]></title>

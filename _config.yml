@@ -7,12 +7,18 @@
 include:
   - .well-known
 
+# GitHub Pages turns every .md file into an HTML page by default. The files in
+# md/ are Markdown copies of the articles and have to be served as they are.
+optional_front_matter:
+  enabled: false
+
 # Build tooling, internal notes and vendor source maps. Without this list every
 # one of these could be downloaded from bahaerdogan.com.
 exclude:
   - AUDIT-REPORT.md
   - REMEDIATION.md
   - MAINTENANCE_GUIDELINES.md
+  - docs
   - build.js
   - package.json
   - package-lock.json

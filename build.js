@@ -10,9 +10,10 @@ const readFileAsync = promisify(fs.readFile);
 const writeFileAsync = promisify(fs.writeFile);
 
 const {
-    BASE_URL, EXCLUDED, NOT_ARTICLES, BLOG_INDEX, PERSON,
+    BASE_URL, EXCLUDED, NOT_ARTICLES, HOME, isHomePage, urlOf, BLOG_INDEX, PERSON,
     groupKeyOf, langOf, readMeta,
 } = require('./tools/site-meta');
+const { MD_DIR, mdPathOf, mdUrlOf, hasMarkdown, renderMarkdown } = require('./tools/markdown-render');
 
 const GA_ID = 'G-ZGTWHSMVV7';
 
@@ -215,11 +216,10 @@ async function renderBlogSurfaces() {
     const { parse } = require('node-html-parser');
     const { CATEGORIES, categoryLabel } = require('./tools/site-meta.js');
 
-    const HOME = { 'index.html': 'en' };
     const INDEXES = Object.fromEntries(Object.entries(BLOG_INDEX).map(([lang, file]) => [file, lang]));
 
     // --- Home page: newest six, in the existing #blog section ---
-    for (const [file, lang] of Object.entries(HOME)) {
+    for (const [lang, file] of Object.entries(HOME)) {
         if (!fs.existsSync(file)) continue;
         const html = await readFileAsync(file, 'utf8');
         const root = parse(html);
@@ -452,7 +452,7 @@ async function unifyBlogTemplates() {
         const introInner =
             `<div class="container">` +
                 `<ol class="breadcrumb">` +
-                    `<li class="breadcrumb-item"><a href="index.html">${B.esc(homeLabel)}</a></li>` +
+                    `<li class="breadcrumb-item"><a href="${HOME[meta.lang]}">${B.esc(homeLabel)}</a></li>` +
                     `<li class="breadcrumb-item"><a href="${BLOG_INDEX[meta.lang]}">Blog</a></li>` +
                     `<li class="breadcrumb-item active" aria-current="page">${B.esc(meta.title)}</li>` +
                 `</ol>` +
@@ -613,6 +613,9 @@ async function unifyBlogTemplates() {
  * post-meta was the same story — "Technology" on AI articles, "Economy" on a
  * Turkish page, and a comment count hardcoded to 0 that nothing ever updated.
  */
+// The Agentic AI series, in reading order, as translation-group keys.
+const SERIES = ['agenticaiexplained', 'agenticaivsgenai', 'agenticaitechdepth', 'typesofagenticai'];
+
 async function localiseArticleChrome() {
     const B = require('./tools/blog-render.js');
     const { parse } = require('node-html-parser');
@@ -642,8 +645,6 @@ async function localiseArticleChrome() {
         },
     };
 
-    // The Agentic AI series, in reading order, as translation-group keys.
-    const SERIES = ['agenticaiexplained', 'agenticaivsgenai', 'agenticaitechdepth', 'typesofagenticai'];
     const SERIES_TITLES = new Set(Object.values(L).map((l) => l.series.toLowerCase()));
 
     const byGroup = new Map();
@@ -666,7 +667,7 @@ async function localiseArticleChrome() {
         const postMeta = root.querySelector('.post-meta');
         if (postMeta) {
             postMeta.querySelectorAll('ul, .post-meta__line').forEach((n) => n.remove());
-            const parts = [`<a href="index.html#about">Baha Erdoğan</a>`];
+            const parts = [`<a href="${HOME[meta.lang]}#about">Baha Erdoğan</a>`];
             if (meta.datePublished) {
                 parts.push(`<time datetime="${B.esc(meta.datePublished)}">${B.esc(B.fmtDate(meta.datePublished, meta.lang))}</time>`);
             }
@@ -721,6 +722,15 @@ async function localiseArticleChrome() {
             seriesBox.remove();
         }
 
+        // "Next in the series: Part 2 compares..." named the part without linking it.
+        const nextPart = pos >= 0 && byGroup.get(`${SERIES[pos + 1]}:${meta.lang}`);
+        if (nextPart) {
+            root.querySelectorAll('.article-content p').forEach((p) => {
+                if (!/^(Next in the series|Nächster Teil der Serie|Serinin devamı):/.test(p.text.trim()) || p.querySelector('a')) return;
+                p.set_content(p.innerHTML.replace(/(Part|Teil) \d|\d\. bölüm(de)?/, (m) => `<a href="${B.esc(nextPart.file)}">${m}</a>`));
+            });
+        }
+
         const form = root.querySelector('#comment-form');
         if (form) {
             const h = form.parentNode.querySelector('h3');
@@ -766,6 +776,16 @@ async function localiseArticleChrome() {
  * a plain anchor list and a visible URL if the script never loads.
  */
 async function enhanceArticlePages() {
+    // Who wrote this, in the author's own words, at the end of every article.
+    const AUTHOR = {
+        en: { label: 'About the author', more: 'More about me', text: "I'm a computer engineer and AI consultant, and I've been building applied AI systems since 2021. If you spot a mistake here, write to me at <a href=\"mailto:baha@bahaerdogan.com\">baha@bahaerdogan.com</a>." },
+        tr: { label: 'Yazar hakkında', more: 'Hakkımda daha fazlası', text: "Bilgisayar mühendisi ve yapay zekâ danışmanıyım, 2021'den beri uygulamalı yapay zekâ sistemleri geliştiriyorum. Yazıda bir hata görürseniz <a href=\"mailto:baha@bahaerdogan.com\">baha@bahaerdogan.com</a> adresine yazın." },
+        de: { label: 'Über den Autor', more: 'Mehr über mich', text: 'Ich bin Computeringenieur und KI-Berater und entwickle seit 2021 angewandte KI-Systeme. Wenn dir hier ein Fehler auffällt, schreib mir an <a href="mailto:baha@bahaerdogan.com">baha@bahaerdogan.com</a>.' },
+    };
+    // Drawn at 64px; the original is a 731px photo.
+    const photo = 'img/testimonial-2-160.webp';
+    if (!fs.existsSync(photo)) await require('sharp')('img/testimonial-2.webp').resize(160, 160).webp({ quality: 80 }).toFile(photo);
+
     const B = require('./tools/blog-render.js');
     const { parse } = require('node-html-parser');
     const { categoryLabel } = require('./tools/site-meta.js');
@@ -821,6 +841,7 @@ async function enhanceArticlePages() {
 
             const sidebar = root.querySelector('.col-md-4');
             const L = LBL[lang] || LBL.en;
+            const A = AUTHOR[lang];
 
             if (sidebar) {
                 // Remove duplicate "Archives" widget and trim "Recent Post" to 5 newest items
@@ -912,12 +933,23 @@ async function enhanceArticlePages() {
             if (oldShare) oldShare.replaceWith(parse(shareBlock));
             else box.insertAdjacentHTML('beforeend', shareBlock);
 
-            root.querySelectorAll('.post-nav, .post-related').forEach((n) => n.remove());
+            root.querySelectorAll('.post-author, .post-nav, .post-related').forEach((n) => n.remove());
+            box.insertAdjacentHTML('beforeend',
+                `<aside class="post-author" aria-label="${B.esc(A.label)}">` +
+                    `<img class="post-author__photo" src="img/testimonial-2-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async">` +
+                    `<p><strong>Baha Erdoğan</strong><br>${A.text} ` +
+                    `<a href="${HOME[lang]}#about">${A.more}</a></p>` +
+                `</aside>`);
 
             if (idx >= 0) {
-                // --- Previous / next, in the same reading order as the index ---
-                const prev = posts[idx - 1]; // newer
-                const next = posts[idx + 1]; // older
+                // --- Previous / next in time: "next" is the newer article ---
+                // It used to follow the newest-first list, so Part 1 of the
+                // agentic AI series named Part 2 as the previous article. The
+                // series keeps its own order whatever the dates say.
+                const at = SERIES.indexOf(groupKeyOf(file));
+                const part = (i) => posts.find((p) => SERIES[i] && groupKeyOf(p.file) === SERIES[i]);
+                const prev = (at > 0 && part(at - 1)) || posts[idx + 1];
+                const next = (at >= 0 && part(at + 1)) || posts[idx - 1];
                 const navLink = (p, dir, label) => p
                     ? `<a class="post-nav__link post-nav__link--${dir}" href="${B.esc(p.file)}" rel="${dir}">` +
                           `<span class="post-nav__dir">${B.esc(label)}</span>` +
@@ -1094,6 +1126,84 @@ async function applyThemeSystem() {
  *
  * Idempotent: once `.home-head` exists the step does nothing.
  */
+/**
+ * The Turkish and German homepages.
+ *
+ * The site introduced its author only in English, so a Turkish or German search
+ * for the name had no page in that language to land on, and "Türkçe" on the
+ * homepage opened the article list. Both pages are rebuilt from index.html on
+ * every build, so the layout has one source; only the text below differs.
+ * The English text lives in index.html itself.
+ */
+async function ensureHomePages() {
+    const { parse } = require('node-html-parser');
+    const MAIL = '<a href="mailto:baha@bahaerdogan.com">baha@bahaerdogan.com</a>';
+    const TEXT = {
+        tr: {
+            title: 'Baha Erdoğan | Yapay Zekâ ve Bilgisayar Mühendisi',
+            description: 'Baha Erdoğan, bilgisayarlı görüden dil modellerine uygulamalı yapay zekâ sistemleri geliştiren bir bilgisayar mühendisi. Yapay zekâ, teknoloji, tarih ve ekonomi yazıları.',
+            skip: 'Ana içeriğe atla',
+            lede: 'Bilgisayar mühendisiyim. Riga Teknik Üniversitesi\'nde Baxter robotu için derin öğrenme, Huawei\'nin yapay zekâ Ar-Ge ekibinde dil ve görü modelleri üzerine çalıştım. Uygulamalı yapay zekâ sistemleri, otomasyon çözümleri, robotik projeleri, nöron mimarisi üzerine çalışıyorum. Burada yapay zekâ, teknoloji, tarih ve ekonomi üzerine Türkçe, İngilizce ve Almanca yazıyorum.',
+            latest: 'Son yazılar', all: 'Tüm yazılar',
+            aboutTitle: 'Hakkımda',
+            about: [
+                "Bilgisayar mühendisiyim ve 2021'den beri uygulamalı yapay zekâ sistemleri geliştiriyorum. İlki, büyük dil modelleri yaygınlaşmadan önce tek başıma yaptığım metin özetleme sitesi Toolongtoread.com'du. Bahçeşehir Üniversitesi'nde Bilgisayar Mühendisliği okudum, İşletme yan dalı yaptım. Testinium, GroupM ve Halkbank'ta staj yaptım; 2023'te Riga Teknik Üniversitesi'nde Baxter robotu için derin öğrenme üzerine çalıştım.",
+                "2024'ten 2025'e kadar Huawei'nin İstanbul'daki yapay zekâ Ar-Ge ekibinde bilgisayarlı görü ve dil modelleri üzerine çalıştım. Ekibin projeleri arasında bugün Birleşik Arap Emirlikleri hükûmetinin kullandığı bir kimlik kartı doğrulama sistemi ve Atina Limanı'nda trafik, yangın ve güvenlik takibi için bilgisayarlı görü vardı. 2025'ten beri AkademiSa'da yapay zekâ ve yazılım danışmanıyım; erken aşama girişimlerin fikirden çalışan bir ürüne ulaşmasına yardım ediyorum.",
+                "Bu sitede yapay zekâ, teknoloji, tarih ve ekonomi üzerine Türkçe, İngilizce ve Almanca yazıyorum. İş dışında TOG ve TEMA'da gönüllüyüm, YouTube'da yazılım ve yapay zekâ videoları çekiyorum.",
+            ],
+            contactTitle: 'İletişim',
+            contact: `Bana ${MAIL} adresinden veya formdan yazabilirsiniz. İstanbul ve Antalya'dayım.`,
+            name: 'Ad *', email: 'E-posta *', subject: 'Konu *', message: 'Mesaj *', send: 'Mesajı gönder',
+            sent: 'Mesajınız gönderildi. Teşekkürler!',
+        },
+        de: {
+            title: 'Baha Erdoğan | KI- und Computeringenieur',
+            description: 'Baha Erdoğan ist Computeringenieur und entwickelt angewandte KI-Systeme, von Computer Vision bis zu Sprachmodellen. Artikel über KI, Technologie, Geschichte und Wirtschaft.',
+            skip: 'Zum Hauptinhalt springen',
+            lede: 'Ich bin Computeringenieur. An der Technischen Universität Riga habe ich an Deep Learning für den Roboter Baxter gearbeitet, im KI-Forschungs- und Entwicklungsteam von Huawei an Sprach- und Bildmodellen. Ich arbeite an angewandten KI-Systemen, Automatisierungslösungen, Robotikprojekten und neuronalen Architekturen. Hier schreibe ich über KI, Technologie, Geschichte und Wirtschaft, auf Deutsch, Englisch und Türkisch.',
+            latest: 'Neueste Artikel', all: 'Alle Artikel',
+            aboutTitle: 'Über mich',
+            about: [
+                'Ich bin Computeringenieur und entwickle seit 2021 angewandte KI-Systeme. Angefangen hat es mit Toolongtoread.com, einer Website zum Zusammenfassen von Texten, die ich allein gebaut habe, bevor große Sprachmodelle in aller Munde waren. Studiert habe ich Computer Engineering an der Bahçeşehir-Universität, mit Betriebswirtschaft im Nebenfach. Praktika habe ich bei Testinium, GroupM und der Halkbank gemacht, und 2023 habe ich an der Technischen Universität Riga an Deep Learning für den Baxter-Roboter gearbeitet.',
+                'Von 2024 bis 2025 war ich im KI-Forschungs- und Entwicklungsteam von Huawei in Istanbul und habe an Computer Vision und Sprachmodellen gearbeitet. Zu den Projekten des Teams gehörten ein System zur Prüfung von Ausweisen, das heute die Regierung der Vereinigten Arabischen Emirate einsetzt, und Computer Vision zur Überwachung von Verkehr, Bränden und Sicherheit im Hafen von Athen. Seit 2025 bin ich Berater für KI und Software bei AkademiSa und begleite junge Start-ups von der Idee bis zum funktionierenden Produkt.',
+                'Auf dieser Website schreibe ich über KI, Technologie, Geschichte und Wirtschaft, auf Deutsch, Englisch und Türkisch. Neben der Arbeit engagiere ich mich ehrenamtlich bei TOG und TEMA und mache auf YouTube Videos über Software und KI.',
+            ],
+            contactTitle: 'Kontakt',
+            contact: `Schreib mir an ${MAIL} oder über das Formular. Ich lebe in Istanbul und Antalya.`,
+            name: 'Name *', email: 'E-Mail *', subject: 'Betreff *', message: 'Nachricht *', send: 'Nachricht senden',
+            sent: 'Deine Nachricht wurde gesendet. Danke!',
+        },
+    };
+
+    const source = await readFileAsync(HOME.en, 'utf8');
+    for (const [lang, t] of Object.entries(TEXT)) {
+        const root = parse(source);
+        // A selector that stops matching must fail the build, not leave English
+        // text on a Turkish page.
+        const need = (sel) => {
+            const n = root.querySelector(sel);
+            if (!n) throw new Error(`${HOME[lang]}: "${sel}" not found in index.html`);
+            return n;
+        };
+        need('html').setAttribute('lang', lang);
+        need('title').set_content(t.title);
+        need('meta[name="description"]').setAttribute('content', t.description);
+        root.querySelector('meta[name="keywords"]')?.remove();
+        need('.skip-nav a').set_content(t.skip);
+        need('.home-head__lede').set_content(t.lede);
+        need('#blog .title-a').set_content(t.latest);
+        const more = need('#blog .section-head__more');
+        more.set_content(t.all);
+        more.setAttribute('href', BLOG_INDEX[lang]);
+        need('.about-me').set_content(`<h2 class="title-left">${t.aboutTitle}</h2>` + t.about.map((p) => `<p>${p}</p>`).join(''));
+        need('.contact-intro').set_content(`<h2 class="title-left">${t.contactTitle}</h2><p>${t.contact}</p>`);
+        for (const f of ['name', 'email', 'subject', 'message']) need(`#contact-form label[for="${f}"]`).set_content(t[f]);
+        need('#contact-form button[type="submit"]').set_content(t.send);
+        need('#sendmessage').set_content(t.sent);
+        await writeFileAsync(HOME[lang], root.toString(), 'utf8');
+    }
+}
+
 const HOME_BAND_IMG = { src: 'img/hero-home.webp', width: 1536, height: 1024 };
 
 async function renderHomeHeader() {
@@ -1109,8 +1219,7 @@ async function renderHomeHeader() {
     intro.replaceWith(parse(
         '<header class="home-head" id="home"><div class="container">' +
             '<h1 class="home-head__name">Baha Erdoğan</h1>' +
-            "<p class=\"home-head__lede\">I'm a computer engineer building applied AI systems. " +
-            'I write here about AI, technology, history and economics, in English, Turkish and German.</p>' +
+            "<p class=\"home-head__lede\">I'm a computer engineer. I worked on deep learning for the Baxter robot at Riga Technical University, and on language and vision models in Huawei's AI R&amp;D team. I work on applied AI systems, automation solutions, robotics projects and neural architectures. I write here about AI, technology, history and economics, in English, Turkish and German.</p>" +
             '<p class="home-head__links">' +
                 '<a href="mailto:baha@bahaerdogan.com">baha@bahaerdogan.com</a>' +
                 '<a href="https://www.linkedin.com/in/bahaerdogan/" rel="noopener noreferrer" target="_blank">LinkedIn</a>' +
@@ -1149,14 +1258,15 @@ async function renderHomeHeader() {
  * images. Runs every build (renderHomeHeader only runs once), so a replaced
  * artwork regenerates its variants.
  */
-// The band spans the Bootstrap container at every breakpoint.
-const HOME_BAND_SIZES = '(min-width: 1200px) 1110px, (min-width: 992px) 930px, ' +
-    '(min-width: 768px) 690px, (min-width: 576px) 510px, calc(100vw - 30px)';
+// A little under the real widths (511 and 428px beside the text, 510 and 345px
+// above it), so that sharp screens settle for the 960 file. The folders below
+// use that same file (css/style.css), so it is downloaded once.
+const HOME_BAND_SIZES = '(min-width: 992px) 480px, (min-width: 768px) 690px, (min-width: 576px) 480px, 320px';
 
 async function responsiveHomeBand() {
     const { parse } = require('node-html-parser');
     const B = require('./tools/blog-render.js');
-    const file = 'index.html';
+    const file = HOME.en; // the other homepages are copies of it
     if (!fs.existsSync(file)) return;
 
     const html = await readFileAsync(file, 'utf8');
@@ -1167,7 +1277,7 @@ async function responsiveHomeBand() {
     const dims = (await B.probeDims([{ file: 'band', image: img.getAttribute('src') }])).band;
     if (!dims || !dims.srcset) return;
 
-    img.setAttribute('srcset', dims.srcset);
+    img.setAttribute('srcset', dims.srcset.split(', ').filter((s) => /-(960|1440)\.webp /.test(s)).join(', '));
     img.setAttribute('sizes', HOME_BAND_SIZES);
 
     const out = root.toString();
@@ -1175,6 +1285,35 @@ async function responsiveHomeBand() {
         await writeFileAsync(file, out, 'utf8');
         console.log('  homepage band: srcset added');
     }
+}
+
+/**
+ * Fill the four folders on the homepages. index.html holds the skeleton; the
+ * labels, counts, pictures and the list of works come from tools/home-folders.js
+ * in the language of the page.
+ */
+async function renderHomeFolders() {
+    const { parse } = require('node-html-parser');
+    const B = require('./tools/blog-render.js');
+    const F = require('./tools/home-folders.js');
+
+    for (const [lang, file] of Object.entries(HOME)) {
+        const root = parse(await readFileAsync(file, 'utf8'));
+        const fill = (sel, inner) => {
+            const n = root.querySelector(sel);
+            if (!n) throw new Error(`${file}: "${sel}" not found`);
+            n.set_content(inner);
+        };
+        const posts = B.collectPosts(lang);
+        const dims = await B.probeDims(posts);
+
+        fill('.folder-shapes', F.renderShapes());
+        for (const id of F.FOLDERS) fill(`.folder--${id}`, F.renderFolder(id, lang, { posts, dims }));
+        fill('#work', F.renderWorks(lang));
+        fill('.folder-note', F.renderNote(lang));
+        await writeFileAsync(file, root.toString(), 'utf8');
+    }
+    console.log(`  homepage folders: ${F.WORKS.length} works`);
 }
 
 /**
@@ -1343,25 +1482,19 @@ async function generateSitemapAndRobots() {
     // the old /TR\.html$/i test silently split the -tr pages into their own group.
     const groups = new Map();
     for (const [file, meta] of pages) {
-        if (file === 'index.html') continue;
         if (meta.noindex) continue;
         const key = groupKeyOf(file);
         if (!groups.has(key)) groups.set(key, {});
         groups.get(key)[meta.lang] = meta;
     }
 
+    // The homepages lead the file.
     const entries = [];
-    const home = pages.get('index.html');
-    if (home) {
-        entries.push({
-            loc: `${BASE_URL}/`,
-            lastmod: home.lastmod,
-            priority: '1.0',
-            alternates: [{ hreflang: 'en', href: `${BASE_URL}/` }, { hreflang: 'x-default', href: `${BASE_URL}/` }],
-        });
-    }
+    const homeKey = groupKeyOf(HOME.en);
+    const ordered = [...groups.keys()].sort((a, b) => (b === homeKey) - (a === homeKey));
 
-    for (const langs of groups.values()) {
+    for (const key of ordered) {
+        const langs = groups.get(key);
         const alternates = [];
         for (const l of ['en', 'tr', 'de']) if (langs[l]) alternates.push({ hreflang: l, href: langs[l].url });
         const xDefault = (langs.en || langs.tr || langs.de);
@@ -1369,7 +1502,7 @@ async function generateSitemapAndRobots() {
 
         for (const l of ['en', 'tr', 'de']) {
             if (!langs[l]) continue;
-            entries.push({ loc: langs[l].url, lastmod: langs[l].lastmod, priority: '0.7', alternates });
+            entries.push({ loc: langs[l].url, lastmod: langs[l].lastmod, priority: key === homeKey ? '1.0' : '0.7', alternates });
         }
     }
 
@@ -1400,37 +1533,45 @@ async function generateSitemapAndRobots() {
     console.log(`Generated sitemap.xml (${entries.length} urls, ${skipped} excluded) and robots.txt`);
 }
 
-// Generate RSS feed
-async function generateRSS() {
-    const pages = collectPages();
-    const items = [...pages.values()]
-        .filter(m => !NOT_ARTICLES.has(m.file) && !m.noindex && m.lang === 'en')
-        .sort((a, b) => (a.datePublished < b.datePublished ? 1 : -1));
+// One RSS feed per language. Turkish and German pages used to announce the
+// English feed as their own.
+const FEED = { en: 'feed.xml', tr: 'feed-tr.xml', de: 'feed-de.xml' };
 
+async function generateRSS() {
+    const { collectPosts } = require('./tools/blog-render.js');
+    const TEXT = {
+        en: ['Baha Erdoğan: Articles', 'Articles on AI, technology, history and economics.'],
+        tr: ['Baha Erdoğan: Yazılar', 'Yapay zekâ, teknoloji, tarih ve ekonomi yazıları.'],
+        de: ['Baha Erdoğan: Artikel', 'Artikel über KI, Technologie, Geschichte und Wirtschaft.'],
+    };
     const rfc822 = (iso) => new Date(iso).toUTCString();
 
-    const rss = [
-        '<?xml version="1.0" encoding="UTF-8"?>',
-        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
-        '  <channel>',
-        '    <title>Baha Erdoğan: Engineering Notes</title>',
-        `    <link>${BASE_URL}/</link>`,
-        `    <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />`,
-        '    <description>Articles on AI, computer vision, engineering and technology.</description>',
-        '    <language>en</language>',
-        `    <lastBuildDate>${rfc822(items[0] ? items[0].dateModified : new Date())}</lastBuildDate>`,
-        ...items.map(i => (
-            `    <item>\n      <title><![CDATA[${i.title}]]></title>\n      <link>${xmlEscape(i.url)}</link>\n      <guid isPermaLink="true">${xmlEscape(i.url)}</guid>\n` +
-            // pubDate is the real first-commit date, so subscribers stop seeing
-            // the entire archive republished on every deploy.
-            `      <pubDate>${rfc822(i.datePublished)}</pubDate>\n      <description><![CDATA[${i.description}]]></description>\n    </item>`
-        )),
-        '  </channel>',
-        '</rss>'
-    ].join('\n');
+    for (const [lang, file] of Object.entries(FEED)) {
+        const items = collectPosts(lang);
+        const [title, description] = TEXT[lang];
+        const rss = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+            '  <channel>',
+            `    <title>${title}</title>`,
+            `    <link>${urlOf(HOME[lang])}</link>`,
+            `    <atom:link href="${BASE_URL}/${file}" rel="self" type="application/rss+xml" />`,
+            `    <description>${description}</description>`,
+            `    <language>${lang}</language>`,
+            `    <lastBuildDate>${rfc822(items[0] ? items[0].dateModified : new Date())}</lastBuildDate>`,
+            ...items.map(i => (
+                `    <item>\n      <title><![CDATA[${i.title}]]></title>\n      <link>${xmlEscape(i.url)}</link>\n      <guid isPermaLink="true">${xmlEscape(i.url)}</guid>\n` +
+                // pubDate is the real first-commit date, so subscribers stop seeing
+                // the entire archive republished on every deploy.
+                `      <pubDate>${rfc822(i.datePublished)}</pubDate>\n      <description><![CDATA[${i.description}]]></description>\n    </item>`
+            )),
+            '  </channel>',
+            '</rss>'
+        ].join('\n');
 
-    fs.writeFileSync('feed.xml', rss + '\n');
-    console.log(`Generated feed.xml (${items.length} English articles)`);
+        fs.writeFileSync(file, rss + '\n');
+        console.log(`Generated ${file} (${items.length} articles)`);
+    }
 }
 
 // Inject hreflang, canonical, OG meta, and language toggle links
@@ -1498,12 +1639,12 @@ async function updateI18nHeadsAndToggle() {
         const enHref = enFile || null;
         const buildDropdownLinks = (currentLang) => {
             if (!trFile && !deFile) {
-                // Pages without translations (index.html, 404.html): the other
-                // languages lead to that language's article list.
+                // Pages without translations (404.html): the other languages lead
+                // to that language's homepage.
                 return [
-                    { href: enHref || 'index.html', label: 'English', active: currentLang === 'en' },
-                    { href: BLOG_INDEX.tr, label: 'Türkçe', active: false },
-                    { href: BLOG_INDEX.de, label: 'Deutsch', active: false },
+                    { href: enHref || HOME.en, label: 'English', active: currentLang === 'en' },
+                    { href: HOME.tr, label: 'Türkçe', active: false },
+                    { href: HOME.de, label: 'Deutsch', active: false },
                 ];
             }
             return [
@@ -1606,6 +1747,36 @@ async function imageDims(url) {
     return dims;
 }
 
+/** Structured data of the three homepages: who the site is about. */
+function homeGraph(meta) {
+    return [
+        {
+            ...PERSON,
+            "email": "baha@bahaerdogan.com",
+            "alumniOf": [PERSON.alumniOf, { "@type": "CollegeOrUniversity", "name": "Riga Technical University" }],
+        },
+        {
+            "@type": "WebSite",
+            "@id": `${BASE_URL}/#website`,
+            "url": `${BASE_URL}/`,
+            "name": "Baha Erdoğan",
+            "publisher": { "@id": `${BASE_URL}/#person` },
+            "inLanguage": ["en", "tr", "de"],
+        },
+        {
+            "@type": "ProfilePage",
+            "@id": `${meta.url}#webpage`,
+            "url": meta.url,
+            "name": meta.title,
+            "description": meta.description,
+            "inLanguage": meta.lang,
+            "dateModified": meta.dateModified,
+            "isPartOf": { "@id": `${BASE_URL}/#website` },
+            "mainEntity": { "@id": `${BASE_URL}/#person` },
+        },
+    ];
+}
+
 async function enrichBlogSEOAndSchema() {
     const pages = collectPages();
 
@@ -1617,8 +1788,7 @@ async function enrichBlogSEOAndSchema() {
         // to be skipped entirely, so they carried og:image and nothing else and
         // LinkedIn and X had to guess a title and description.
         const isArticle = !NOT_ARTICLES.has(file);
-        // The home page keeps its hand-authored Person/WebSite/ProfilePage schema.
-        const keepOwnSchema = file === 'index.html';
+        const isHome = isHomePage(file);
         const isBlogIndex = file === BLOG_INDEX[meta.lang];
         try {
             let html = await readFileAsync(file, 'utf8');
@@ -1627,7 +1797,7 @@ async function enrichBlogSEOAndSchema() {
             // blog's default card). Without this, twitter:image on the home page
             // pointed at a different picture than og:image.
             let image = meta.image;
-            if (keepOwnSchema || isBlogIndex) {
+            if (isHome || isBlogIndex) {
                 const og = html.match(/<meta\b(?=[^>]*\bproperty=["']og:image["'])[^>]*\bcontent=["']([^"']+)["'][^>]*>/i);
                 if (og) image = og[1];
             }
@@ -1662,6 +1832,9 @@ async function enrichBlogSEOAndSchema() {
                     "image": meta.image,
                     "inLanguage": meta.lang,
                     "mainEntityOfPage": meta.url,
+                    ...(meta.categoryLabel ? { "articleSection": meta.categoryLabel } : {}),
+                    ...(meta.tags.length ? { "keywords": meta.tags } : {}),
+                    "wordCount": meta.words,
                     // Real dates, from git history. Never hardcode these again.
                     "datePublished": meta.datePublished,
                     "dateModified": meta.dateModified,
@@ -1682,19 +1855,19 @@ async function enrichBlogSEOAndSchema() {
                     "publisher": PERSON
                 };
 
-            const graph = [
+            const graph = isHome ? homeGraph(meta) : [
                 primary,
                 {
                     "@type": "BreadcrumbList",
                     "@id": `${meta.url}#breadcrumb`,
                     "itemListElement": isArticle
                         ? [
-                            { "@type": "ListItem", "position": 1, "name": crumbHome, "item": `${BASE_URL}/` },
+                            { "@type": "ListItem", "position": 1, "name": crumbHome, "item": urlOf(HOME[meta.lang]) },
                             { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${BASE_URL}/${BLOG_INDEX[meta.lang]}` },
                             { "@type": "ListItem", "position": 3, "name": meta.title, "item": meta.url }
                         ]
                         : [
-                            { "@type": "ListItem", "position": 1, "name": crumbHome, "item": `${BASE_URL}/` },
+                            { "@type": "ListItem", "position": 1, "name": crumbHome, "item": urlOf(HOME[meta.lang]) },
                             { "@type": "ListItem", "position": 2, "name": isBlogIndex ? 'Blog' : meta.title, "item": meta.url }
                         ]
                 }
@@ -1732,13 +1905,17 @@ async function enrichBlogSEOAndSchema() {
             for (const [attr, key] of social) {
                 html = html.replace(new RegExp(`<meta[^>]*${attr}=["']${key.replace(/:/g, '\\:')}["'][^>]*>`, 'gi'), '');
             }
-            if (!keepOwnSchema) {
-                html = html.replace(/<script[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
-            }
+            html = html.replace(/<script[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
 
             // RSS discovery: feed.xml existed but no page pointed to it.
             html = html.replace(/<link\b[^>]*application\/rss\+xml[^>]*>/gi, '');
-            const feedLink = `<link href="${BASE_URL}/feed.xml" rel="alternate" title="Baha Erdoğan" type="application/rss+xml">`;
+            const feedLink = `<link href="${BASE_URL}/${FEED[meta.lang]}" rel="alternate" title="Baha Erdoğan" type="application/rss+xml">`;
+
+            // The Markdown copy written by generateMarkdownCopies().
+            html = html.replace(/<link\b[^>]*text\/markdown[^>]*>/gi, '');
+            const markdownLink = hasMarkdown(meta)
+                ? `<link href="${mdUrlOf(file)}" rel="alternate" type="text/markdown">`
+                : '';
 
             const socialTags = social
                 .filter(([, , value]) => value)
@@ -1748,7 +1925,7 @@ async function enrichBlogSEOAndSchema() {
                 })
                 .join('');
 
-            html = html.replace('</head>', `${feedLink}${socialTags}${keepOwnSchema ? '' : jsonLdTag}</head>`);
+            html = html.replace('</head>', `${feedLink}${markdownLink}${socialTags}${jsonLdTag}</head>`);
 
             html = html.replace(/<h5([^>]*class=["'][^"']*sidebar-title[^"']*["'][^>]*)>([\s\S]*?)<\/h5>/gi, '<h3$1>$2</h3>');
 
@@ -1783,11 +1960,18 @@ async function generateLlmsTxt() {
     // llms.txt: a link index.
     const index = [
         ...header,
+        'The links below open Markdown copies. Each copy names its web page, which is the address to cite.',
+        '',
         '## Publications & Engineering Notes',
         '',
         // "- [name](url): notes" is the list format the llms.txt proposal specifies.
-        ...articles.map(a => `- [${a.title}](${a.url}): ${a.description || 'No description available.'}`),
-        ''
+        ...[['en', 'English'], ['tr', 'Türkçe'], ['de', 'Deutsch']].flatMap(([lang, name]) => [
+            `### ${name}`,
+            '',
+            ...require('./tools/blog-render.js').collectPosts(lang)
+                .map(a => `- [${a.title}](${mdUrlOf(a.file)}): ${a.description || 'No description available.'}`),
+            '',
+        ])
     ].join('\n');
     await writeFileAsync('llms.txt', index, 'utf8');
 
@@ -1816,6 +2000,26 @@ async function generateLlmsTxt() {
 
     const kb = (s) => `${Math.round(Buffer.byteLength(s) / 1024)} KB`;
     console.log(`Generated llms.txt (${articles.length} entries, ${kb(index)}) and llms-full.txt (${kb(full)} of article text)`);
+}
+
+/**
+ * Write md/<page>.md for every published article, from the finished HTML.
+ */
+async function generateMarkdownCopies() {
+    fs.mkdirSync(MD_DIR, { recursive: true });
+
+    const wanted = new Set();
+    for (const meta of collectPages().values()) {
+        if (!hasMarkdown(meta)) continue;
+        const out = mdPathOf(meta.file);
+        wanted.add(out);
+        await writeFileAsync(out, renderMarkdown(await readFileAsync(meta.file, 'utf8'), meta), 'utf8');
+    }
+    // A renamed or withdrawn article must not leave its old copy online.
+    for (const f of glob.sync(`${MD_DIR}/*.md`)) {
+        if (!wanted.has(f)) fs.unlinkSync(f);
+    }
+    console.log(`Generated ${wanted.size} Markdown copies in ${MD_DIR}/`);
 }
 
 /**
@@ -1935,13 +2139,13 @@ async function removeDeadAnchors() {
  */
 async function normaliseNavigation() {
     const LABELS = {
-        en: ['Home', 'About', 'Blog', 'Contact'],
-        tr: ['Ana Sayfa', 'Hakkında', 'Blog', 'İletişim'],
-        de: ['Startseite', 'Über mich', 'Blog', 'Kontakt'],
+        en: ['Home', 'Work', 'About', 'Blog', 'Contact'],
+        tr: ['Ana Sayfa', 'İşler', 'Hakkında', 'Blog', 'İletişim'],
+        de: ['Startseite', 'Projekte', 'Über mich', 'Blog', 'Kontakt'],
     };
     // The CV sections (experience, projects, skills, education, voluntary) were
     // replaced by a career summary in #about, so they no longer get nav entries.
-    const SECTIONS = ['home', 'about', 'blog', 'contact'];
+    const SECTIONS = ['home', 'work', 'about', 'blog', 'contact'];
 
     // Operated on the raw string, not a parsed tree: node-html-parser re-serialises
     // the switcher's inline SVG (`<circle/>` becomes `<circle></circle>`), so the
@@ -1956,7 +2160,8 @@ async function normaliseNavigation() {
         const m = html.match(NAV_RE);
         if (!m) continue;
 
-        const isHome = file === 'index.html';
+        const isHome = isHomePage(file);
+        const home = HOME[langOf(file)];
         const isBlogIndex = file === BLOG_INDEX[langOf(file)];
         // Articles sit under Blog; the privacy pages sit under nothing in the nav.
         const underBlog = !isHome && !/^(privacy|404)/.test(file);
@@ -1970,7 +2175,7 @@ async function normaliseNavigation() {
             let href;
             if (section === 'blog') href = isHome ? '#blog' : BLOG_INDEX[langOf(file)];
             else if (isHome) href = `#${section}`;
-            else href = section === 'home' ? 'index.html' : `index.html#${section}`;
+            else href = section === 'home' ? home : `${home}#${section}`;
 
             const active = (isHome && section === 'home') || (underBlog && section === 'blog') ? ' active' : '';
             // aria-current only where the link points at the page itself.
@@ -1985,8 +2190,8 @@ async function normaliseNavigation() {
         // works across file://, subdirectory previews, and root servers alike
         // (js/main.js cleans /index.html in the address bar via history.replaceState on HTTP/S).
         if (!isHome) {
-            updated = updated.replace(/(<a[^>]*class="[^"]*navbar-brand[^"]*"[^>]*href=")[^"]*(")/gi, '$1index.html$2');
-            updated = updated.replace(/(<a[^>]*href=")[^"]*("[^>]*class="[^"]*navbar-brand[^"]*")/gi, '$1index.html$2');
+            updated = updated.replace(/(<a[^>]*class="[^"]*navbar-brand[^"]*"[^>]*href=")[^"]*(")/gi, `$1${home}$2`);
+            updated = updated.replace(/(<a[^>]*href=")[^"]*("[^>]*class="[^"]*navbar-brand[^"]*")/gi, `$1${home}$2`);
         }
         updated = updated.replace(/href="\/#([^"]+)"/gi, 'href="index.html#$1"');
         updated = updated.replace(/href="\/"/gi, 'href="index.html"');
@@ -2323,7 +2528,8 @@ async function verify() {
  */
 async function withRollback(run) {
     const tracked = glob.sync('*.html')
-        .concat(glob.sync('{sitemap.xml,feed.xml,llms.txt,llms-full.txt,robots.txt}'));
+        .concat(glob.sync('{sitemap.xml,feed*.xml,llms.txt,llms-full.txt,robots.txt}'))
+        .concat(glob.sync(`${MD_DIR}/*.md`));
 
     const snapshot = new Map();
     for (const f of tracked) {
@@ -2359,7 +2565,8 @@ async function build() {
         console.log('Converting images to WebP...');
         await convertToWebP();
 
-        console.log('Preparing the article lists (en, tr, de)...');
+        console.log('Preparing the homepages and article lists (en, tr, de)...');
+        await ensureHomePages();
         await ensureBlogIndexes();
 
         console.log('Unifying blog post templates...');
@@ -2393,6 +2600,7 @@ async function build() {
         console.log('Restoring photo hero...');
         await renderHomeHeader();
         await responsiveHomeBand();
+        await renderHomeFolders();
         await responsiveArticleHeroes();
 
         console.log('Applying theme system (font preload, theme bootstrap, toggle)...');
@@ -2424,6 +2632,9 @@ async function build() {
 
         console.log('Regenerating Content-Security-Policy...');
         await generateCSP();
+
+        console.log('Generating Markdown copies...');
+        await generateMarkdownCopies();
 
         console.log('Verifying output...');
         await verify();

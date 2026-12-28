@@ -100,11 +100,12 @@ async function probeDims(posts) {
 }
 
 /**
- * `sizes` measured from the list layout: a 208px thumbnail, 84px on phones.
+ * `sizes` measured from the list layout: a 208px thumbnail, and below 768px a
+ * quarter of the row, never under 84px.
  * It used to describe the old three-column grid, so every thumbnail was
  * downloaded at two to four times the size it is drawn at.
  */
-const CARD_SIZES = '(min-width: 641px) 208px, 84px';
+const CARD_SIZES = '(min-width: 768px) 208px, (min-width: 576px) 122px, 84px';
 const FEATURED_SIZES = '(min-width: 1200px) 572px, (min-width: 992px) 476px, (min-width: 861px) 348px, ' +
   '(min-width: 768px) 690px, (min-width: 576px) 510px, calc(100vw - 30px)';
 
@@ -118,7 +119,7 @@ const fmtDate = (iso, lang) => {
 const T = {
   en: { read: 'Read article', min: 'min read', featured: 'Featured', all: 'All', more: 'Load more articles', latest: 'Latest articles', none: 'No articles match that filter.', search: 'Search articles', total: 'Total Posts' },
   tr: { read: 'Yazıyı oku', min: 'dk okuma', featured: 'Öne çıkan', all: 'Tümü', more: 'Daha fazla yazı', latest: 'Son yazılar', none: 'Bu filtreye uyan yazı yok.', search: 'Yazılarda ara', total: 'Toplam Yazı' },
-  de: { read: 'Artikel lesen', min: 'Min. Lesezeit', featured: 'Empfohlen', all: 'Alle', more: 'Mehr Artikel laden', latest: 'Neueste Artikel', none: 'Keine Artikel entsprechen diesem Filter.', search: 'Artikel suchen', total: 'Beiträge' },
+  de: { read: 'Artikel lesen', min: 'Min.', featured: 'Empfohlen', all: 'Alle', more: 'Mehr Artikel laden', latest: 'Neueste Artikel', none: 'Keine Artikel entsprechen diesem Filter.', search: 'Artikel suchen', total: 'Beiträge' },
 };
 const t = (lang, k) => (T[lang] || T.en)[k];
 
@@ -282,7 +283,7 @@ function renderFilters(posts, lang) {
   const s = statsFor(posts);
   const btn = (cat, label, count, active) =>
     `<button type="button" class="blog-filter__btn${active ? ' is-active' : ''}" data-filter="${esc(cat)}" aria-pressed="${active}">` +
-      `${esc(label)}<span class="blog-filter__count">${count}</span>` +
+      `<span class="blog-filter__label">${esc(label)}</span><span class="blog-filter__count">${count}</span>` +
     `</button>`;
   const present = CATEGORIES.filter((c) => s[c] > 0);
   return `<div class="blog-filter" role="group" aria-label="${esc(t(lang, 'latest'))}">` +

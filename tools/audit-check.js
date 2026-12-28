@@ -15,6 +15,8 @@ const html = Object.fromEntries(
   glob.sync('*.html', { cwd: ROOT }).map((f) => [f, fs.readFileSync(path.join(ROOT, f), 'utf8')])
 );
 const pages = Object.entries(html);
+const { NOT_ARTICLES, HOME, isHomePage, langOf } = require('./site-meta.js');
+const { PARSE_OPTIONS, mdPathOf, mdUrlOf } = require('./markdown-render.js');
 const exists = (p) => fs.existsSync(path.join(ROOT, p));
 const read = (p) => (exists(p) ? fs.readFileSync(path.join(ROOT, p), 'utf8') : '');
 
@@ -96,6 +98,33 @@ const CHECKS = [
     () => read('llms.txt') !== read('llms-full.txt') && read('llms-full.txt').length > 50000, true],
   ['M1b', 'llms.txt entries have descriptions',
     () => read('llms.txt').split('\n').filter((l) => l.startsWith('- [') && !l.includes('): ')).length, 0],
+  ['M1c', 'llms.txt links open files that exist',
+    () => [...read('llms.txt').matchAll(/\]\(https:\/\/bahaerdogan\.com\/([^)]+)\)/g)].filter((m) => !exists(m[1])).length, 0],
+  ['Md1', 'Every published article has a linked Markdown copy, and no others exist', () => {
+    const articles = pages.filter(([f, s]) => !NOT_ARTICLES.has(f) && !/<meta[^>]*noindex/.test(s));
+    const bad = articles.filter(([f, s]) => {
+      const links = s.match(/<link[^>]*text\/markdown[^>]*>/g) || [];
+      return links.length !== 1 || !links[0].includes(`"${mdUrlOf(f)}"`) || !exists(mdPathOf(f));
+    }).length;
+    return bad + Math.abs(glob.sync('md/*', { cwd: ROOT }).length - articles.length);
+  }, 0],
+  // Compared as bare letters and digits, so only lost, added or reordered text counts.
+  ['Md2', 'Markdown copies carry the whole article text', () => {
+    const { parse } = require('node-html-parser');
+    const bare = (t) => t.replace(/[^\p{L}\p{N}]/gu, '');
+    return glob.sync('md/*.md', { cwd: ROOT }).filter((f) => {
+      const body = parse(html[path.basename(f, '.md') + '.html'] || '', PARSE_OPTIONS).querySelector('.article-content');
+      const md = read(f)
+        .replace(/^[\s\S]*?\n- [^\n]+\.html\n/, '')   // title, description, dates
+        .replace(/^```text$/gm, '')
+        .replace(/\]\(https?:[^)\s]*\)/g, '')
+        .replace(/^( *)\d+\. /gm, '$1');               // list numbers
+      return !body || bare(md) !== bare(body.text);
+    }).length;
+  }, 0],
+  ['Md3', 'Jekyll serves the Markdown copies as they are',
+    () => /^optional_front_matter:\n  enabled: false$/m.test(read('_config.yml'))
+       && glob.sync('md/*.md', { cwd: ROOT }).every((f) => read(f).startsWith('# ')), true],
 
   // The real invariant is that every lastmod is a *commit* date, not a clock
   // reading. "More than one distinct value" was only a proxy, and it is wrong:
@@ -129,7 +158,7 @@ const CHECKS = [
     () => /id="blogGrid"/.test(read('BlogPosts.html'))
       && !/loadingSpinner|Loading articles/.test(read('BlogPosts.html'))
       && (read('BlogPosts.html').match(/class="post-card"/g) || []).length > 5, true],
-  ['Blog4', 'Excerpts end on a sentence boundary within 140-180 characters',
+  ['Blog4', 'Excerpts are whole sentences: none over 185 characters or cut to a stub',
     () => {
       const { readMeta, NOT_ARTICLES } = require('./site-meta.js');
       const fs2 = require('fs');
@@ -137,7 +166,7 @@ const CHECKS = [
         .filter((f) => !NOT_ARTICLES.has(f))
         .map((f) => readMeta(f, fs2.readFileSync(f, 'utf8')))
         .filter((m) => !m.noindex)
-        .filter((m) => m.excerpt && m.excerpt.length > 185).length;
+        .filter((m) => !m.excerpt || m.excerpt.length > 185 || m.excerpt.length < 60).length;
     }, 0],
 
   // Inline scripts were invisible to the 'duplicate <script src>' check, so a
@@ -172,8 +201,7 @@ const CHECKS = [
     () => count((s) => !/<body/i.test(s)), 0],
 
   ['SEO', 'OpenGraph complete on article pages',
-    () => count((s, f) => !['index.html', 'BlogPosts.html'].includes(f)
-      && !(/og:title/.test(s) && /og:description/.test(s) && /og:type/.test(s) && /og:url/.test(s))), 0],
+    () => count((s, f) => !(/og:title/.test(s) && /og:description/.test(s) && /og:type/.test(s) && /og:url/.test(s))), 0],
   ['SEO2', 'No broken local asset references',
     () => pages.flatMap(([, s]) => [...s.matchAll(/(?:src|href)=["'](img\/[^"']+)["']/gi)].map((m) => m[1]))
       .filter((p) => !exists(decodeURIComponent(p))).length, 0],
@@ -289,6 +317,82 @@ const CHECKS = [
       && !new RegExp(`action="${{ tr: 'BlogPostsTR', de: 'BlogPostsDE' }[(s.match(/<html[^>]*lang="(..)/) || [])[1]] || 'BlogPosts'}\\.html"`).test(s)), 0],
   ['Lang', 'Blog links stay in the language of the page',
     () => count((s) => { const l = (s.match(/<html[^>]*lang="(..)/) || [])[1]; return l !== 'en' && /class="js-scroll nav-link[^>]*href="BlogPosts\.html"|href="BlogPosts\.html" class="js-scroll nav-link/.test(s); }), 0],
+  ['Home', 'Each language links to its own homepage',
+    () => count((s) => { const l = (s.match(/<html[^>]*lang="(..)/) || [])[1]; return l !== 'en' && /href="index\.html(#[a-z]+)?"/.test(s.replace(/<li class="nav-item dropdown language-switcher"[\s\S]*?<\/li>/, '')); }), 0],
+  // --- Homepage folders, December 2026 ---
+  ['Folder', 'Each homepage has four folders, named in its language, that open the section after them', () => {
+    const { parse } = require('node-html-parser');
+    const NAMES = {
+      en: 'Work|Writing|About me|Contact',
+      tr: 'İşlerim|Yazılarım|Hakkımda|İletişim',
+      de: 'Projekte|Blog|Über mich|Kontakt',
+    };
+    return Object.entries(HOME).filter(([lang, f]) => {
+      const folders = parse(html[f]).querySelectorAll('.folder-grid > a.folder');
+      return folders.map((a) => a.getAttribute('href')).join() !== '#work,#blog,#about,#contact'
+        || folders.map((a) => a.querySelector('.folder__name').text).join('|') !== NAMES[lang]
+        || folders.some((a) => `#${a.nextElementSibling.getAttribute('id')}` !== a.getAttribute('href')
+          || !a.nextElementSibling.classList.contains('folder-panel'));
+    }).length;
+  }, 0],
+  ['Folder2', 'The folders count the real works and articles', () => {
+    const { parse } = require('node-html-parser');
+    const { collectPosts } = require('./blog-render.js');
+    return Object.entries(HOME).filter(([lang, f]) => {
+      const root = parse(html[f]);
+      const shown = (id) => parseInt(root.querySelector(`.folder--${id} .folder__meta`)?.text, 10);
+      return shown('work') !== root.querySelectorAll('#work .work').length || shown('blog') !== collectPosts(lang).length;
+    }).length;
+  }, 0],
+  ['Folder3', 'The turning logos have a stop button with the folders closed and with the works open', () => {
+    const { parse } = require('node-html-parser');
+    return Object.values(HOME).filter((f) => {
+      const buttons = parse(html[f]).querySelectorAll('button.logos-toggle[data-stop][data-start]');
+      return buttons.length !== 2 || buttons.filter((b) => b.closest('#work')).length !== 1;
+    }).length;
+  }, 0],
+  ['Folder4', 'folders.min.js runs on the homepages and nowhere else',
+    () => count((s, f) => /src="js\/folders\.min\.js"/.test(s) !== isHomePage(f)), 0],
+  // Written out on purpose: read from the renderer, a wrong address would pass.
+  ['Works', 'The homepages list the seven published works with their store and site links', () => {
+    const { parse } = require('node-html-parser');
+    const ios = (id) => `https://apps.apple.com/app/id${id}`;
+    const play = (id) => `https://play.google.com/store/apps/details?id=${id}`;
+    const WANT = [
+      ['diKey', ios(6753873918), play('com.dikey.discounturkey')],
+      ['Bumerang', ios(6763122787), play('com.bumeranglobal.app')],
+      ['Bebeji Design', 'https://bebejidesign.com/'],
+      ['MarisAI', 'https://marismind.com/'],
+      ['Wolf and Ibex', ios(6846742804)],
+      ['Ibex Tower', ios(6851803457)],
+      ['Baahem', ios(6851780260)],
+    ];
+    return Object.values(HOME).filter((f) => {
+      const works = parse(html[f]).querySelectorAll('#work .work').map((li) => {
+        const main = li.querySelector('a.work__main');
+        const links = li.querySelectorAll('a').map((a) => a.getAttribute('href'));
+        const android = main.getAttribute('data-android');
+        return [li.querySelector('h3').text, ...new Set([...links, ...(android ? [android] : [])])];
+      });
+      return JSON.stringify(works) !== JSON.stringify(WANT);
+    }).length;
+  }, 0],
+  ['Works2', 'Works in both stores send Android phones to Google Play', () => {
+    const { parse } = require('node-html-parser');
+    return Object.values(HOME).filter((f) => parse(html[f]).querySelectorAll('#work .work')
+      .filter((li) => {
+        const google = li.querySelectorAll('.work__stores a').map((a) => a.getAttribute('href')).find((u) => /play\.google/.test(u));
+        return li.querySelector('a.work__main').getAttribute('data-android') !== google;
+      }).length || !parse(html[f]).querySelector('#work .work')).length;
+  }, 0],
+  ['Nav2', 'Every navigation links to the works on the homepage of its language',
+    () => count((s, f) => {
+      const nav = (s.match(/<ul class="navbar-nav">([\s\S]*?)<\/ul>/) || [])[1];
+      return nav && !nav.includes(`href="${isHomePage(f) ? '' : HOME[langOf(f)]}#work"`);
+    }), 0],
+
+  ['Series', 'Previous/next follow the reading order of the series',
+    () => ['', 'TR', 'DE'].filter((x) => !new RegExp(`post-nav__link--next"[^>]*href="AgenticAivsGenAi${x}|href="AgenticAivsGenAi${x}\\.html"[^>]*post-nav__link--next`).test(html[`AgenticAiExplained${x}.html`] || '')).length, 0],
   ['Consent', 'Cookie settings can be reopened from every footer',
     () => count((s) => !/data-cookie-settings/.test(s)), 0],
 

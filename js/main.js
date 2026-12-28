@@ -1,8 +1,5 @@
 (function ($) {
 	"use strict";
-	var nav = $('#mainNav');
-	if (!nav.length) nav = $('nav').first();
-	var navHeight = nav.outerHeight() || 70;
 	var calmMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	// Keep the address bar clean (/ and /#section) when served over HTTP(S),
@@ -65,21 +62,6 @@
 		menu.collapse('hide');
 	});
 
-	// Only initialize scrollspy on pages whose navbar has in-page section anchors
-	// (index.html). On blog pages, scrollspy has 0 targets and its _clear()
-	// strips the .active class from the Blog nav item and Language dropdown.
-	const hasInPageNav = $('#mainNav a.nav-link[href^="#"]:not([href="#"])').length > 0;
-	if (hasInPageNav && $.fn && $.fn.scrollspy) {
-		try {
-			$('body').scrollspy({
-				target: '#mainNav',
-				offset: 90 // just past scroll-padding-top, so the clicked section is the active one
-			});
-		} catch (e) {
-			console.warn('Scrollspy initialization failed:', e);
-		}
-	}
-
 	// Improved navbar animation
 	$(window).trigger('scroll');
 	$(window).on('scroll', function () {
@@ -91,18 +73,6 @@
 		} else {
 			$('#mainNav').addClass('navbar-trans').removeClass('navbar-reduce');
 		}
-	});
-
-	// Handle window resize events
-	let resizeTimer;
-	$(window).on('resize', function() {
-		clearTimeout(resizeTimer);
-		resizeTimer = setTimeout(function() {
-			navHeight = nav.outerHeight() || 70;
-			if (hasInPageNav && $.fn && $.fn.scrollspy && $('body').data('bs.scrollspy')) {
-				$('body').scrollspy('refresh');
-			}
-		}, 250);
 	});
 
 	// Cookie Consent System
