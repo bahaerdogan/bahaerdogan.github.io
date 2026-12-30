@@ -1148,7 +1148,7 @@ async function ensureHomePages() {
             aboutTitle: 'Hakkımda',
             about: [
                 "Bilgisayar mühendisiyim ve 2021'den beri uygulamalı yapay zekâ sistemleri geliştiriyorum. İlki, büyük dil modelleri yaygınlaşmadan önce tek başıma yaptığım metin özetleme sitesi Toolongtoread.com'du. Bahçeşehir Üniversitesi'nde Bilgisayar Mühendisliği okudum, İşletme yan dalı yaptım. Testinium, GroupM ve Halkbank'ta staj yaptım; 2023'te Riga Teknik Üniversitesi'nde Baxter robotu için derin öğrenme üzerine çalıştım.",
-                "2024'ten 2025'e kadar Huawei'nin İstanbul'daki yapay zekâ Ar-Ge ekibinde bilgisayarlı görü ve dil modelleri üzerine çalıştım. Ekibin projeleri arasında bugün Birleşik Arap Emirlikleri hükûmetinin kullandığı bir kimlik kartı doğrulama sistemi ve Atina Limanı'nda trafik, yangın ve güvenlik takibi için bilgisayarlı görü vardı. 2025'ten beri AkademiSa'da yapay zekâ ve yazılım danışmanıyım; erken aşama girişimlerin fikirden çalışan bir ürüne ulaşmasına yardım ediyorum.",
+                "2024'ten 2025'e kadar Huawei'nin İstanbul'daki yapay zekâ Ar-Ge ekibinde bilgisayarlı görü ve dil modelleri üzerine çalıştım. 2025'ten beri AkademiSa'da yapay zekâ ve yazılım danışmanıyım; erken aşama girişimlerin fikirden çalışan bir ürüne ulaşmasına yardım ediyorum.",
                 "Bu sitede yapay zekâ, teknoloji, tarih ve ekonomi üzerine Türkçe, İngilizce ve Almanca yazıyorum. İş dışında TOG ve TEMA'da gönüllüyüm, YouTube'da yazılım ve yapay zekâ videoları çekiyorum.",
             ],
             contactTitle: 'İletişim',
@@ -1165,7 +1165,7 @@ async function ensureHomePages() {
             aboutTitle: 'Über mich',
             about: [
                 'Ich bin Computeringenieur und entwickle seit 2021 angewandte KI-Systeme. Angefangen hat es mit Toolongtoread.com, einer Website zum Zusammenfassen von Texten, die ich allein gebaut habe, bevor große Sprachmodelle in aller Munde waren. Studiert habe ich Computer Engineering an der Bahçeşehir-Universität, mit Betriebswirtschaft im Nebenfach. Praktika habe ich bei Testinium, GroupM und der Halkbank gemacht, und 2023 habe ich an der Technischen Universität Riga an Deep Learning für den Baxter-Roboter gearbeitet.',
-                'Von 2024 bis 2025 war ich im KI-Forschungs- und Entwicklungsteam von Huawei in Istanbul und habe an Computer Vision und Sprachmodellen gearbeitet. Zu den Projekten des Teams gehörten ein System zur Prüfung von Ausweisen, das heute die Regierung der Vereinigten Arabischen Emirate einsetzt, und Computer Vision zur Überwachung von Verkehr, Bränden und Sicherheit im Hafen von Athen. Seit 2025 bin ich Berater für KI und Software bei AkademiSa und begleite junge Start-ups von der Idee bis zum funktionierenden Produkt.',
+                'Von 2024 bis 2025 war ich im KI-Forschungs- und Entwicklungsteam von Huawei in Istanbul und habe an Computer Vision und Sprachmodellen gearbeitet. Seit 2025 bin ich Berater für KI und Software bei AkademiSa und begleite junge Start-ups von der Idee bis zum funktionierenden Produkt.',
                 'Auf dieser Website schreibe ich über KI, Technologie, Geschichte und Wirtschaft, auf Deutsch, Englisch und Türkisch. Neben der Arbeit engagiere ich mich ehrenamtlich bei TOG und TEMA und mache auf YouTube Videos über Software und KI.',
             ],
             contactTitle: 'Kontakt',
